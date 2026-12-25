@@ -22,6 +22,7 @@ internal class AndroidScheduleWorkProfileController(
     private val workProfileRepository: WorkProfileRepository,
     private val quietModeController: QuietModeController,
     private val actionDispatcher: WorkProfileActionDispatcher,
+    private val userInitiated: Boolean = false,
 ) : ScheduleWorkProfileController {
     override fun resolveSelectedProfile(): ScheduleWorkProfileResolution {
         val discovery = workProfileRepository.discoverProfiles()
@@ -46,7 +47,7 @@ internal class AndroidScheduleWorkProfileController(
         val result = actionDispatcher.dispatch(
             userHandle = handle.androidHandle().userHandle,
             requestedAction = requestedAction,
-            userInitiated = false,
+            userInitiated = userInitiated,
         )
         return when (result) {
             WorkProfileActionResult.Ignored -> ScheduleWorkProfileDispatchResult.Ignored

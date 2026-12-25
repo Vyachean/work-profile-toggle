@@ -3,7 +3,7 @@
     <string name="setup_title">Thiết lập</string>
     <string name="setup_required">Cần thiết lập</string>
     <string name="check_again">Kiểm tra lại</string>
-    <string name="schedule_title">Lịch</string>
+    <string name="schedule_title">Giờ làm việc</string>
     <string name="schedule_exact_alarm_missing_description">Để bật tắt hồ sơ công việc đúng giờ, lịch cần quyền \"Chuông báo và lời nhắc\".</string>
     <string name="schedule_exact_alarm_settings_unavailable">Không mở được phần cài đặt ứng dụng.</string>
     <string name="copy_schedule_diagnostics">Sao chép thông tin chẩn đoán lịch</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">Đang chờ lần cập nhật lịch tiếp theo.</string>
     <string name="home_screen_issue_schedule_disabled">Lịch đang tắt.</string>
     <string name="home_screen_issue_schedule_incomplete">Lịch chưa đầy đủ.</string>
-    <string name="home_screen_issue_schedule_invalid">Giờ bật lại và giờ tạm dừng phải khác nhau.</string>
+    <string name="home_screen_issue_schedule_invalid">Giờ bắt đầu và kết thúc phải khác nhau.</string>
     <string name="home_screen_issue_selected_profile_missing">Hồ sơ công việc đã chọn không còn. Hãy chọn hồ sơ khác.</string>
     <string name="home_screen_issue_work_profile_unavailable">Hồ sơ công việc không khả dụng ở lần thay đổi theo lịch gần nhất.</string>
     <string name="home_screen_issue_permission_missing">Thiếu quyền ở lần thay đổi theo lịch gần nhất.</string>
@@ -71,19 +71,12 @@
     <string name="change_profile">Đổi hồ sơ</string>
     <string name="toggle_action">Bật/tắt</string>
     <string name="profile_details">Mã định danh: %1$s\nSố sê-ri: %2$s\nChế độ yên lặng: %3$s</string>
-    <string name="schedule_resume_label">Bật lại</string>
-    <string name="schedule_pause_label">Tạm dừng</string>
     <string name="schedule_switch_description">Chạy theo lịch</string>
     <string name="schedule_allow_alarms">Cho phép chuông báo</string>
-    <string name="schedule_summary_not_set">Đặt cả hai giờ để bật lịch.</string>
-    <string name="schedule_summary_incomplete">Đặt cả hai giờ và ít nhất một ngày.</string>
+    <string name="schedule_summary_not_set">Đặt giờ bắt đầu và kết thúc để bật.</string>
+    <string name="schedule_summary_incomplete">Đặt giờ bắt đầu, kết thúc và ít nhất một ngày.</string>
     <string name="schedule_summary_off">Tắt</string>
-    <string name="schedule_summary_on">Bật</string>
     <string name="schedule_summary_blocked">Đang chờ quyền chuông báo</string>
-    <string name="schedule_summary_next_pause">Tạm dừng: %1$s, %2$s</string>
-    <string name="schedule_summary_next_resume">Bật lại: %1$s, %2$s</string>
-    <string name="schedule_summary_postponed">Đã hoãn tạm dừng. %1$s</string>
-    <string name="schedule_summary_skipped">Hôm nay không tạm dừng. %1$s</string>
     <string name="pause_warning_channel">Cảnh báo trước khi tạm dừng</string>
     <string name="pause_warning_title">Hồ sơ công việc sẽ tạm dừng lúc %1$s</string>
     <string name="pause_warning_postpone">Hoãn 30 phút</string>
@@ -143,4 +136,14 @@
     <string name="permission_details_what">Quyền này tên là MODIFY_QUIET_MODE, cho phép ứng dụng tạm dừng và bật lại hồ sơ công việc. Android cấp quyền này cho ứng dụng hệ thống, không cấp cho ứng dụng bạn cài.</string>
     <string name="permission_details_limits">Quyền này không cho truy cập ứng dụng, tệp hay tin nhắn của bạn.</string>
     <string name="permission_details_shizuku">Shizuku là một ứng dụng miễn phí riêng, chạy được lệnh giống như máy tính kết nối qua ADB. Ứng dụng này chỉ dùng nó cho một lệnh cấp quyền. Sau đó bạn có thể dừng hoặc gỡ Shizuku: quyền vẫn giữ nguyên.</string>
+    <string name="work_hours_start">Bắt đầu</string>
+    <string name="work_hours_end">Kết thúc</string>
+    <string name="work_hours_end_next_day">Kết thúc, hôm sau</string>
+    <string name="work_hours_outside">Ngoài giờ này hồ sơ được tạm dừng.</string>
+    <string name="status_working_until">Giờ làm việc đến %1$s</string>
+    <string name="status_paused_until">Tạm dừng đến %1$s</string>
+    <string name="status_resumed_by_hand_until">Đã bật lại thủ công đến %1$s</string>
+    <string name="status_paused_by_hand_until">Đã tạm dừng thủ công đến %1$s</string>
+    <string name="status_postponed_until">Đã hoãn tạm dừng đến %1$s</string>
+    <string name="status_skipped_until">Hôm nay không tạm dừng. Bật đến %1$s</string>
 </resources>

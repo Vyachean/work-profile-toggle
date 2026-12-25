@@ -76,6 +76,7 @@ internal class PauseWarningHandler(
     private val replan: () -> Unit,
     private val clock: Clock,
     private val settings: PauseWarningSettings,
+    private val planner: PauseWarningPlanner,
 ) {
     fun warn() {
         val lead = settings.leadMinutes()
@@ -85,6 +86,11 @@ internal class PauseWarningHandler(
         if (Duration.between(now.toInstant(), pauseAt) > Duration.ofMinutes(lead.toLong())) return
         if (shownWarning.load() == pauseAt || !canStillPause()) return
         if (notifier.show(pauseAt)) shownWarning.save(pauseAt)
+    }
+
+    /** Plans the warning again; one that came due while the profile was paused is shown now. */
+    fun profileResumed() {
+        planner.plan(evaluate(ZonedDateTime.now(clock))?.pauseToWarnAbout() ?: return)
     }
 
     /**

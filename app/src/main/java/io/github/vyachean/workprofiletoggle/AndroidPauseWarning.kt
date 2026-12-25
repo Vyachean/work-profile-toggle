@@ -66,7 +66,7 @@ internal class AndroidPauseWarningPlanner(
             alarmManager.cancel(operation)
             if (warnedPause == null) return
             // Inside the last minutes before a pause the warning is due at once.
-            val warnAt = maxOf(warnedPause.minus(Duration.ofMinutes(lead.toLong())), clock.instant().plusSeconds(1))
+            val warnAt = maxOf(warnedPause.minus(Duration.ofMinutes(lead.toLong())), clock.instant().plusSeconds(5))
             alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, warnAt.toEpochMilli(), operation)
         } catch (_: RuntimeException) {
             // The warning is optional; the pause itself is planned separately.

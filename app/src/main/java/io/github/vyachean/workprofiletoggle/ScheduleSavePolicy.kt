@@ -12,6 +12,8 @@ internal object ScheduleSavePolicy {
     fun isComplete(schedule: WorkProfileSchedule): Boolean {
         return schedule.pauseAt != null &&
             schedule.resumeAt != null &&
+            // Work hours that start and end at the same time are no hours at all.
+            schedule.pauseAt != schedule.resumeAt &&
             schedule.activeDays.isNotEmpty()
     }
 }

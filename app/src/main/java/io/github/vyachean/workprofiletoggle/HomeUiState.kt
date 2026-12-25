@@ -43,6 +43,7 @@ internal data class HomeScheduleUiState(
     val editor: ScheduleEditorUiState,
     val pauseWarningsBlocked: Boolean = false,
     val pauseWarningLeadMinutes: Int = PAUSE_WARNING_DEFAULT_LEAD,
+    val status: ScheduleStatus? = null,
 )
 
 internal enum class HomeScheduleSavedState {
@@ -101,19 +102,35 @@ internal object HomeUiStateFactory {
 
     private fun scheduleState(input: HomeUiStateInput, now: ZonedDateTime): HomeScheduleUiState {
         val configured = input.schedule != WorkProfileSchedule()
+        val savedState = savedState(input.schedule, input.exactAlarmAccessState, configured)
+        val paused = input.selectedProfileQuietMode
+        var runtimeStatus = ScheduleRuntimeStatusSummary.from(
+            schedule = input.schedule,
+            result = input.scheduleRuntimeResult,
+            now = now,
+            postponement = input.pausePostponement,
+        )
+        // The profile is on again, so there is nothing left to unlock.
+        if (runtimeStatus?.issue == ScheduleRuntimeIssue.CREDENTIAL_REQUIRED && paused == false) {
+            runtimeStatus = runtimeStatus.copy(issue = null)
+        }
+        val status = if (savedState == HomeScheduleSavedState.ENABLED && paused != null && input.permissionGranted) {
+            ScheduleStatus.from(input.schedule, paused, input.pausePostponement, now)
+        } else {
+            null
+        }
+        val byHand = status?.kind == ScheduleStatus.Kind.PAUSED_BY_HAND ||
+            status?.kind == ScheduleStatus.Kind.RESUMED_BY_HAND
         return HomeScheduleUiState(
             configured = configured,
-            savedState = savedState(input.schedule, input.exactAlarmAccessState, configured),
+            savedState = savedState,
             pauseAt = input.schedule.pauseAt,
             resumeAt = input.schedule.resumeAt,
             activeDays = input.schedule.activeDays,
             exactAlarmAccessState = input.exactAlarmAccessState,
-            runtimeStatus = ScheduleRuntimeStatusSummary.from(
-                schedule = input.schedule,
-                result = input.scheduleRuntimeResult,
-                now = now,
-                postponement = input.pausePostponement,
-            ),
+            runtimeStatus = runtimeStatus,
+            // A failed change is not a choice somebody made; the card explains it instead.
+            status = status.takeUnless { byHand && runtimeStatus?.issue != null },
             canCopyDiagnostics = configured,
             editor = ScheduleEditorUiStateFactory.from(input.schedule),
             pauseWarningsBlocked = input.schedule.enabled && !input.pauseWarningsAllowed &&

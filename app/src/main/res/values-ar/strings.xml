@@ -3,7 +3,7 @@
     <string name="setup_title">الإعداد</string>
     <string name="setup_required">يلزم الإعداد</string>
     <string name="check_again">التحقق مجددًا</string>
-    <string name="schedule_title">الجدول</string>
+    <string name="schedule_title">ساعات العمل</string>
     <string name="schedule_exact_alarm_missing_description">لتبديل ملف العمل في الوقت المحدد، يحتاج الجدول إلى إذن \"المنبّهات والتذكيرات\".</string>
     <string name="schedule_exact_alarm_settings_unavailable">تعذّر فتح إعدادات التطبيق.</string>
     <string name="copy_schedule_diagnostics">نسخ تشخيص الجدول</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">في انتظار التحديث التالي للجدول.</string>
     <string name="home_screen_issue_schedule_disabled">الجدول متوقف.</string>
     <string name="home_screen_issue_schedule_incomplete">الجدول غير مكتمل.</string>
-    <string name="home_screen_issue_schedule_invalid">يجب أن يختلف وقت التشغيل عن وقت الإيقاف.</string>
+    <string name="home_screen_issue_schedule_invalid">يجب أن تختلف البداية عن النهاية.</string>
     <string name="home_screen_issue_selected_profile_missing">ملف العمل المحدد لم يعد موجودًا. اختر غيره.</string>
     <string name="home_screen_issue_work_profile_unavailable">كان ملف العمل غير متاح عند آخر تغيير مجدول.</string>
     <string name="home_screen_issue_permission_missing">كان الإذن مفقودًا عند آخر تغيير مجدول.</string>
@@ -71,19 +71,12 @@
     <string name="change_profile">تغيير الملف</string>
     <string name="toggle_action">تبديل</string>
     <string name="profile_details">المعرّف: %1$s\nالرقم التسلسلي: %2$s\nالوضع الصامت: %3$s</string>
-    <string name="schedule_resume_label">التشغيل في</string>
-    <string name="schedule_pause_label">الإيقاف في</string>
     <string name="schedule_switch_description">تشغيل الجدول</string>
     <string name="schedule_allow_alarms">السماح بالمنبّهات</string>
-    <string name="schedule_summary_not_set">اضبط الوقتين لتفعيله.</string>
-    <string name="schedule_summary_incomplete">اضبط الوقتين ويومًا واحدًا على الأقل.</string>
+    <string name="schedule_summary_not_set">حدّد البداية والنهاية لتشغيله.</string>
+    <string name="schedule_summary_incomplete">حدّد البداية والنهاية ويومًا واحدًا على الأقل.</string>
     <string name="schedule_summary_off">متوقف</string>
-    <string name="schedule_summary_on">مفعّل</string>
     <string name="schedule_summary_blocked">في انتظار إذن المنبّهات</string>
-    <string name="schedule_summary_next_pause">الإيقاف التالي: %1$s، %2$s</string>
-    <string name="schedule_summary_next_resume">التشغيل التالي: %1$s، %2$s</string>
-    <string name="schedule_summary_postponed">تم تأجيل الإيقاف. %1$s</string>
-    <string name="schedule_summary_skipped">لا إيقاف اليوم. %1$s</string>
     <string name="pause_warning_channel">تنبيه قبل الإيقاف المؤقت</string>
     <string name="pause_warning_title">سيتوقف ملف العمل مؤقتًا في %1$s</string>
     <string name="pause_warning_postpone">تأجيل 30 دقيقة</string>
@@ -143,4 +136,14 @@
     <string name="permission_details_what">اسمه MODIFY_QUIET_MODE، ويتيح للتطبيق إيقاف ملف العمل مؤقتًا وتشغيله. يمنحه Android لتطبيقات النظام، لا للتطبيقات التي تثبّتها.</string>
     <string name="permission_details_limits">لا يتيح هذا الإذن الوصول إلى تطبيقاتك أو ملفاتك أو رسائلك.</string>
     <string name="permission_details_shizuku">Shizuku تطبيق مجاني منفصل يستطيع تنفيذ الأوامر كما يفعل حاسوب متصل عبر ADB. يستخدمه هذا التطبيق لأمر واحد يمنح الإذن. بعد ذلك يمكنك إيقاف Shizuku أو إزالته، ويبقى الإذن.</string>
+    <string name="work_hours_start">البداية</string>
+    <string name="work_hours_end">النهاية</string>
+    <string name="work_hours_end_next_day">النهاية، اليوم التالي</string>
+    <string name="work_hours_outside">خارج هذه الساعات يكون ملف العمل متوقفًا مؤقتًا.</string>
+    <string name="status_working_until">ساعات العمل حتى %1$s</string>
+    <string name="status_paused_until">متوقف مؤقتًا حتى %1$s</string>
+    <string name="status_resumed_by_hand_until">شُغّل يدويًا حتى %1$s</string>
+    <string name="status_paused_by_hand_until">أُوقف يدويًا حتى %1$s</string>
+    <string name="status_postponed_until">أُجّل الإيقاف حتى %1$s</string>
+    <string name="status_skipped_until">لا إيقاف اليوم. يعمل حتى %1$s</string>
 </resources>

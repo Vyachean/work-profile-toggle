@@ -7,6 +7,7 @@ internal class WorkProfileActionDispatcher(
     private val workProfileRepository: WorkProfileRepository,
     private val quietModeController: QuietModeController,
     private val shortcutToken: ShortcutToken,
+    private val onResumedByHand: () -> Unit = {},
 ) {
     fun dispatchShortcut(intent: Intent): WorkProfileActionResult {
         val requestedAction = QuietModeAction.fromIntentAction(intent.action)
@@ -51,6 +52,7 @@ internal class WorkProfileActionDispatcher(
         return quietModeController.requestQuietMode(userHandle, executionAction, userInitiated)
             .fold(
                 onSuccess = { result ->
+                    if (userInitiated && executionAction == QuietModeAction.Disable) onResumedByHand()
                     WorkProfileActionResult.Completed(
                         requestedAction = requestedAction,
                         userHandle = userHandle,

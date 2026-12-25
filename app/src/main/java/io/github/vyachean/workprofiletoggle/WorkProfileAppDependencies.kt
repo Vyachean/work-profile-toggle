@@ -89,6 +89,8 @@ internal class WorkProfileAppDependencies(
         workProfileRepository = workProfileRepository,
         quietModeController = quietModeController,
         shortcutToken = shortcutToken,
+        // A profile resumed by hand may be due a warning that was not shown while it was paused.
+        onResumedByHand = { pauseWarningHandler.profileResumed() },
     )
 
     private val scheduleWorkProfileController: ScheduleWorkProfileController by lazy {
@@ -114,6 +116,25 @@ internal class WorkProfileAppDependencies(
         )
     }
 
+    /** For a change made on the screen: Android may ask to unlock the profile to resume it. */
+    private val applyScheduleNow: ScheduleBoundaryHandler by lazy {
+        ScheduleBoundaryRuntimeHandler(
+            scheduleStore = scheduleStore,
+            runtimeResultStore = scheduleRuntimeResultStore,
+            workProfileReconciler = DefaultScheduleWorkProfileReconciler(
+                AndroidScheduleWorkProfileController(
+                    workProfileRepository = workProfileRepository,
+                    quietModeController = quietModeController,
+                    actionDispatcher = actionDispatcher,
+                    userInitiated = true,
+                ),
+            ),
+            refreshBoundaryPlan = { scheduleBoundaryPlanner.refresh() },
+            clock = clock,
+            postponementStore = pausePostponementStore,
+        )
+    }
+
     val scheduleResync: ScheduleResync by lazy {
         ScheduleResync(
             scheduleStore = scheduleStore,
@@ -130,7 +151,7 @@ internal class WorkProfileAppDependencies(
             scheduleStore = scheduleStore,
             postponementStore = pausePostponementStore,
             replan = { scheduleBoundaryPlanner.refresh() },
-            boundaryHandler = scheduleBoundaryHandler,
+            applyNow = applyScheduleNow,
             clock = clock,
         )
     }
@@ -145,6 +166,7 @@ internal class WorkProfileAppDependencies(
             replan = { scheduleBoundaryPlanner.refresh() },
             clock = clock,
             settings = pauseWarningSettings,
+            planner = AndroidPauseWarningPlanner(appContext, shownPauseWarning, clock, pauseWarningSettings),
         )
     }
 

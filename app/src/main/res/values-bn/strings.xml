@@ -3,7 +3,7 @@
     <string name="setup_title">সেটআপ</string>
     <string name="setup_required">সেটআপ দরকার</string>
     <string name="check_again">আবার দেখুন</string>
-    <string name="schedule_title">সময়সূচি</string>
+    <string name="schedule_title">কাজের সময়</string>
     <string name="schedule_exact_alarm_missing_description">নির্ধারিত সময়ে অফিস প্রোফাইল বদলাতে সময়সূচির \"অ্যালার্ম এবং রিমাইন্ডার\" অনুমতি দরকার।</string>
     <string name="schedule_exact_alarm_settings_unavailable">অ্যাপের সেটিংস খোলা যায়নি।</string>
     <string name="copy_schedule_diagnostics">সময়সূচির ডায়াগনস্টিক তথ্য কপি করুন</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">সময়সূচির পরের আপডেটের অপেক্ষা চলছে।</string>
     <string name="home_screen_issue_schedule_disabled">সময়সূচি বন্ধ আছে।</string>
     <string name="home_screen_issue_schedule_incomplete">সময়সূচি অসম্পূর্ণ।</string>
-    <string name="home_screen_issue_schedule_invalid">চালু ও বিরতির সময় আলাদা হতে হবে।</string>
+    <string name="home_screen_issue_schedule_invalid">শুরু ও শেষ আলাদা হতে হবে।</string>
     <string name="home_screen_issue_selected_profile_missing">বাছা অফিস প্রোফাইলটি আর নেই। অন্য একটি বাছুন।</string>
     <string name="home_screen_issue_work_profile_unavailable">শেষ নির্ধারিত বদলের সময় অফিস প্রোফাইল পাওয়া যায়নি।</string>
     <string name="home_screen_issue_permission_missing">শেষ নির্ধারিত বদলের সময় অনুমতি ছিল না।</string>
@@ -71,19 +71,12 @@
     <string name="change_profile">প্রোফাইল বদলান</string>
     <string name="toggle_action">চালু/বন্ধ</string>
     <string name="profile_details">হ্যান্ডেল: %1$s\nসিরিয়াল: %2$s\nনীরব মোড: %3$s</string>
-    <string name="schedule_resume_label">চালু হবে</string>
-    <string name="schedule_pause_label">থামবে</string>
     <string name="schedule_switch_description">সময়সূচি চালান</string>
     <string name="schedule_allow_alarms">অ্যালার্মের অনুমতি দিন</string>
-    <string name="schedule_summary_not_set">চালু করতে দুটি সময়ই দিন।</string>
-    <string name="schedule_summary_incomplete">দুটি সময় ও অন্তত একটি দিন দিন।</string>
+    <string name="schedule_summary_not_set">চালু করতে শুরু ও শেষ দিন।</string>
+    <string name="schedule_summary_incomplete">শুরু, শেষ ও অন্তত একটি দিন দিন।</string>
     <string name="schedule_summary_off">বন্ধ</string>
-    <string name="schedule_summary_on">চালু</string>
     <string name="schedule_summary_blocked">অ্যালার্মের অনুমতির অপেক্ষায়</string>
-    <string name="schedule_summary_next_pause">পরের বিরতি: %1$s, %2$s</string>
-    <string name="schedule_summary_next_resume">পরের চালু: %1$s, %2$s</string>
-    <string name="schedule_summary_postponed">বিরতি পিছানো হয়েছে। %1$s</string>
-    <string name="schedule_summary_skipped">আজ বিরতি নেই। %1$s</string>
     <string name="pause_warning_channel">বিরতির আগে সতর্কবার্তা</string>
     <string name="pause_warning_title">অফিস প্রোফাইল %1$s-এ থামবে</string>
     <string name="pause_warning_postpone">30 মিনিট পিছান</string>
@@ -143,4 +136,14 @@
     <string name="permission_details_what">এর নাম MODIFY_QUIET_MODE। এটি দিয়ে অ্যাপ অফিস প্রোফাইল থামাতে ও চালু করতে পারে। Android এটি সিস্টেম অ্যাপকে দেয়, আপনার ইনস্টল করা অ্যাপকে নয়।</string>
     <string name="permission_details_limits">এটি আপনার অ্যাপ, ফাইল বা মেসেজে কোনো অ্যাক্সেস দেয় না।</string>
     <string name="permission_details_shizuku">Shizuku একটি আলাদা বিনামূল্যের অ্যাপ, যা ADB দিয়ে যুক্ত কম্পিউটারের মতো কমান্ড চালাতে পারে। এই অ্যাপ শুধু অনুমতি দেওয়ার একটি কমান্ডের জন্য এটি ব্যবহার করে। এরপর Shizuku বন্ধ করতে বা সরিয়ে ফেলতে পারেন, অনুমতি থেকে যাবে।</string>
+    <string name="work_hours_start">শুরু</string>
+    <string name="work_hours_end">শেষ</string>
+    <string name="work_hours_end_next_day">শেষ, পরের দিন</string>
+    <string name="work_hours_outside">এই সময়ের বাইরে প্রোফাইল থামানো থাকে।</string>
+    <string name="status_working_until">কাজের সময় %1$s পর্যন্ত</string>
+    <string name="status_paused_until">%1$s পর্যন্ত থামানো</string>
+    <string name="status_resumed_by_hand_until">হাতে চালু, %1$s পর্যন্ত</string>
+    <string name="status_paused_by_hand_until">হাতে থামানো, %1$s পর্যন্ত</string>
+    <string name="status_postponed_until">বিরতি পিছানো হয়েছে: %1$s</string>
+    <string name="status_skipped_until">আজ বিরতি নেই। %1$s পর্যন্ত চালু</string>
 </resources>

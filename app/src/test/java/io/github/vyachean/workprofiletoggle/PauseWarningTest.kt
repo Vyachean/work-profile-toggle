@@ -195,13 +195,12 @@ class PauseWarningTest {
     }
 
     @Test
-    fun movingThePauseLaterDoesNotTouchTheProfile() {
+    fun movingThePauseLaterAppliesTheNewHoursAtOnce() {
         handler(at(2, 17, 50)).postpone(at(2, 18, 0).toInstant())
 
-        // The new schedule wants the profile on, which must not undo a manual pause.
         val handled = change(at(2, 18, 10), workDays.copy(pauseAt = ScheduleTime(hour = 20, minute = 0)))
 
-        assertEquals(0, handled)
+        assertEquals(1, handled)
         assertNull(postponements.load())
     }
 
@@ -212,7 +211,7 @@ class PauseWarningTest {
         val before = change(at(2, 17, 55), workDays.copy(resumeAt = ScheduleTime(hour = 8, minute = 0)))
         val after = change(at(2, 20, 0), workDays.copy(resumeAt = ScheduleTime(hour = 7, minute = 0)))
 
-        assertEquals(0, before + after)
+        assertEquals(2, before + after)
         assertEquals(at(2, 18, 0).toInstant(), postponements.load()?.pauseAt)
         assertEquals(WorkProfileScheduleExpectedState.ACTIVE, ready(at(2, 20, 0)).expectedState)
     }
@@ -254,14 +253,22 @@ class PauseWarningTest {
         assertEquals(WorkProfileScheduleExpectedState.PAUSED, ready(east).expectedState)
     }
 
+    @Test
+    fun savingUnchangedHoursLeavesAChoiceMadeByHandAlone() {
+        assertEquals(0, change(at(2, 20, 0), workDays))
+    }
+
     /** @return how often the boundary was applied at once. */
     private fun change(now: ZonedDateTime, schedule: WorkProfileSchedule): Int {
         var handled = 0
         ScheduleChange(
             scheduleStore = schedules,
             postponementStore = postponements,
-            replan = { replans += 1 },
-            boundaryHandler = object : ScheduleBoundaryHandler {
+            replan = {
+                replans += 1
+                ScheduleBoundaryPlanResult.Scheduled(ready(now).nextBoundary)
+            },
+            applyNow = object : ScheduleBoundaryHandler {
                 override fun handleBoundary() {
                     handled += 1
                 }
@@ -298,6 +305,7 @@ class PauseWarningTest {
         replan = { replans += 1 },
         clock = Clock.fixed(now.toInstant(), zone),
         settings = PauseWarningSettings(store),
+        planner = NoPauseWarnings,
     )
 
     private fun at(day: Int, hour: Int, minute: Int): ZonedDateTime =
