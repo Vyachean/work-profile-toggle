@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">Configuration</string>
+    <string name="setup_required">Configuration requise</string>
+    <string name="check_again">Vérifier à nouveau</string>
+    <string name="schedule_title">Planning</string>
+    <string name="schedule_exact_alarm_missing_description">Pour basculer le profil professionnel à l\'heure prévue, le planning a besoin de l\'accès « Alarmes et rappels ».</string>
+    <string name="schedule_exact_alarm_settings_unavailable">Impossible d\'ouvrir les paramètres de l\'application.</string>
+    <string name="copy_schedule_diagnostics">Copier le diagnostic du planning</string>
+    <string name="schedule_diagnostics_clip_label">Diagnostic du planning</string>
+    <string name="schedule_time_not_set">Non définie</string>
+    <string name="schedule_set_pause_time">Heure de mise en pause</string>
+    <string name="schedule_set_resume_time">Heure de reprise</string>
+    <string name="schedule_save">Enregistrer</string>
+    <string name="diagnostics_title">Diagnostic</string>
+    <string name="adb_setup_description">Exécutez cette commande depuis un ordinateur avec ADB :</string>
+    <string name="shortcut_enable_short_label">Pause : %1$s</string>
+    <string name="shortcut_disable_short_label">Activer : %1$s</string>
+    <string name="shortcut_toggle_short_label">Basculer : %1$s</string>
+    <string name="shortcut_enable_long_label">Mettre en pause le profil pro : %1$s</string>
+    <string name="shortcut_disable_long_label">Réactiver le profil pro : %1$s</string>
+    <string name="shortcut_toggle_long_label">Basculer le profil pro : %1$s</string>
+    <string name="legacy_shortcut_picker_title">Choisir l\'action du raccourci</string>
+    <string name="legacy_shortcut_picker_description">Sélectionnez le profil et l\'action pour créer un raccourci Android classique destiné aux applications d\'automatisation.</string>
+    <string name="legacy_shortcut_picker_empty">Aucun profil activable n\'est disponible pour créer un raccourci.</string>
+    <string name="shortcuts_updated">Raccourcis de l\'icône : %1$d sur %2$d utilisés.</string>
+    <string name="no_action_executed">Aucune action effectuée pour l\'instant.</string>
+    <string name="last_result">Dernier résultat :\n%1$s</string>
+    <string name="profiles_found">Profils activables trouvés : %1$d</string>
+    <string name="no_switchable_profiles">Aucun profil activable. Le profil principal est masqué, car Android ne permet pas de le désactiver.</string>
+    <string name="profile_fallback_label">Profil %1$d (série %2$d)</string>
+    <string name="profile_serial_diagnostic_label">Profil avec erreur de numéro de série</string>
+    <string name="profile_serial_invalid">numéro de série non valide -1</string>
+    <string name="operation_enable_quiet_mode">mise en pause du profil pro</string>
+    <string name="operation_disable_quiet_mode">réactivation du profil pro</string>
+    <string name="operation_toggle_quiet_mode">bascule du profil pro</string>
+    <string name="operation_returned">L\'opération « %1$s » pour %2$s a renvoyé %3$s à %4$s.</string>
+    <string name="operation_failed">L\'opération « %1$s » a échoué avec %2$s : %3$s</string>
+    <string name="home_screen_pause_action">Mettre en pause</string>
+    <string name="home_screen_resume_action">Réactiver</string>
+    <string name="home_screen_choose_profile_action">Choisir un profil</string>
+    <string name="home_screen_clear_schedule_action">Effacer le planning</string>
+    <string name="home_screen_no_work_profile_title">Aucun profil professionnel</string>
+    <string name="home_screen_choose_work_profile_title">Choisissez le profil professionnel</string>
+    <string name="home_screen_work_profile_paused_title">Profil professionnel en pause</string>
+    <string name="home_screen_work_profile_active_title">Profil professionnel actif</string>
+    <string name="home_screen_work_profile_unknown_title">État du profil inconnu</string>
+    <string name="home_screen_no_work_profile_description">Créez ou activez un profil professionnel, puis vérifiez à nouveau.</string>
+    <string name="home_screen_choose_work_profile_description">Sélectionnez le profil que cette application doit contrôler.</string>
+    <string name="home_screen_setup_required_description">Il manque une autorisation.</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s est en pause.</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s est actif.</string>
+    <string name="home_screen_work_profile_unknown_description">L\'application n\'a pas pu savoir s\'il est actif ou en pause.</string>
+    <string name="home_screen_issue_pending">En attente de la prochaine mise à jour du planning.</string>
+    <string name="home_screen_issue_schedule_disabled">Le planning est désactivé.</string>
+    <string name="home_screen_issue_schedule_incomplete">Le planning est incomplet.</string>
+    <string name="home_screen_issue_schedule_invalid">Les heures de reprise et de pause doivent être différentes.</string>
+    <string name="home_screen_issue_selected_profile_missing">Le profil professionnel choisi n\'existe plus. Choisissez-en un autre.</string>
+    <string name="home_screen_issue_work_profile_unavailable">Le profil professionnel était indisponible lors du dernier changement prévu.</string>
+    <string name="home_screen_issue_permission_missing">L\'autorisation manquait lors du dernier changement prévu.</string>
+    <string name="home_screen_issue_credential_required">Pour terminer la dernière reprise prévue, déverrouillez le profil professionnel.</string>
+    <string name="home_screen_issue_android_request_rejected">Android a refusé le dernier changement prévu.</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">L\'accès aux alarmes manque.</string>
+    <string name="home_screen_issue_runtime_exception">Le dernier changement prévu a échoué. Voir le diagnostic.</string>
+    <string name="shortcut_outdated">Ce raccourci est obsolète. Recréez-le depuis Work Profile Toggle.</string>
+    <string name="action_failed_message">Impossible de modifier le profil professionnel. Voir le diagnostic.</string>
+    <string name="action_resume_pending_message">Si Android le demande, déverrouillez le profil professionnel pour terminer la réactivation.</string>
+    <string name="action_pause_rejected_message">Android n\'a pas mis le profil professionnel en pause.</string>
+    <string name="permission_card_title">Accorder l\'autorisation</string>
+    <string name="copy_command">Copier la commande</string>
+    <string name="copied">Copié.</string>
+    <string name="details">Détails</string>
+    <string name="back">Retour</string>
+    <string name="change_profile">Changer de profil</string>
+    <string name="toggle_action">Basculer</string>
+    <string name="profile_details">Identifiant : %1$s\nSérie : %2$s\nMode silencieux : %3$s</string>
+    <string name="schedule_resume_label">Reprise à</string>
+    <string name="schedule_pause_label">Pause à</string>
+    <string name="schedule_switch_description">Utiliser le planning</string>
+    <string name="schedule_allow_alarms">Autoriser les alarmes</string>
+    <string name="schedule_summary_not_set">Définissez les deux heures pour l\'activer.</string>
+    <string name="schedule_summary_incomplete">Définissez les deux heures et au moins un jour.</string>
+    <string name="schedule_summary_off">Désactivé</string>
+    <string name="schedule_summary_on">Activé</string>
+    <string name="schedule_summary_blocked">Accès aux alarmes requis</string>
+    <string name="schedule_summary_next_pause">Pause : %1$s, %2$s</string>
+    <string name="schedule_summary_next_resume">Reprise : %1$s, %2$s</string>
+    <string name="clear_schedule_title">Effacer le planning ?</string>
+    <string name="clear_schedule_description">Les heures et les jours seront supprimés. Le profil professionnel reste en l\'état.</string>
+    <string name="permission_description">Android n\'autorise cette application à mettre en pause le profil professionnel qu\'après une autorisation accordée une seule fois.</string>
+    <string name="shizuku_setup_title">Sur ce téléphone, avec Shizuku</string>
+    <string name="shizuku_not_installed_description">Shizuku est une application distincte qui peut accorder l\'autorisation sans ordinateur à partir d\'Android 11.</string>
+    <string name="shizuku_not_running_description">Démarrez Shizuku, puis revenez ici.</string>
+    <string name="shizuku_running_description">Shizuku est lancé. Il vous demandera d\'autoriser cette application.</string>
+    <string name="shizuku_get_action">Obtenir Shizuku</string>
+    <string name="shizuku_open_action">Ouvrir Shizuku</string>
+    <string name="shizuku_grant_action">Accorder avec Shizuku</string>
+    <string name="adb_setup_title">Ou depuis un ordinateur</string>
+    <string name="shizuku_granted_message">Autorisation accordée.</string>
+    <string name="shizuku_not_running_message">Shizuku n\'est pas lancé.</string>
+    <string name="shizuku_unsupported_message">Mettez Shizuku à jour pour l\'utiliser ici.</string>
+    <string name="shizuku_denied_message">Autorisez cette application dans Shizuku, puis réessayez.</string>
+    <string name="shizuku_failed_message">Impossible d\'accorder l\'autorisation. Voir le diagnostic.</string>
+    <string name="shizuku_open_failed_message">Impossible d\'ouvrir Shizuku.</string>
+    <string name="shizuku_grant_failed_result">Échec de la configuration avec Shizuku : %1$s</string>
+    <string name="create_profile_title">Comment créer un profil professionnel</string>
+    <string name="create_profile_for_work">Pour le travail : votre service informatique le configure, souvent à l\'ajout de votre compte professionnel.</string>
+    <string name="create_profile_for_personal">Pour un usage personnel : une de ces applications gratuites peut le créer.</string>
+    <string name="create_profile_limit">Un téléphone ne peut avoir qu\'un seul profil professionnel.</string>
+    <string name="link_open_failed_message">Impossible d\'ouvrir le lien.</string>
+    <string name="quick_settings_tile_label">Profil pro</string>
+    <string name="quick_settings_subtitle_active">Actif</string>
+    <string name="quick_settings_subtitle_paused">En pause</string>
+    <string name="quick_settings_subtitle_setup_needed">À configurer</string>
+    <string name="section_expanded">Développé</string>
+    <string name="section_collapsed">Réduit</string>
+    <string-array name="schedule_day_initials">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>Lundi</item>
+        <item>Mardi</item>
+        <item>Mercredi</item>
+        <item>Jeudi</item>
+        <item>Vendredi</item>
+        <item>Samedi</item>
+        <item>Dimanche</item>
+    </string-array>
+</resources>

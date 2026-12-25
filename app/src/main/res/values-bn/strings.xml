@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">সেটআপ</string>
+    <string name="setup_required">সেটআপ দরকার</string>
+    <string name="check_again">আবার দেখুন</string>
+    <string name="schedule_title">সময়সূচি</string>
+    <string name="schedule_exact_alarm_missing_description">নির্ধারিত সময়ে ওয়ার্ক প্রোফাইল বদলাতে সময়সূচির \"অ্যালার্ম ও রিমাইন্ডার\" অনুমতি দরকার।</string>
+    <string name="schedule_exact_alarm_settings_unavailable">অ্যাপের সেটিংস খোলা যায়নি।</string>
+    <string name="copy_schedule_diagnostics">সময়সূচির ডায়াগনস্টিক তথ্য কপি করুন</string>
+    <string name="schedule_diagnostics_clip_label">সময়সূচির ডায়াগনস্টিক তথ্য</string>
+    <string name="schedule_time_not_set">সেট করা নেই</string>
+    <string name="schedule_set_pause_time">বিরতির সময় দিন</string>
+    <string name="schedule_set_resume_time">চালুর সময় দিন</string>
+    <string name="schedule_save">সেভ করুন</string>
+    <string name="diagnostics_title">ডায়াগনস্টিক্স</string>
+    <string name="adb_setup_description">ADB আছে এমন কম্পিউটার থেকে এই কমান্ডটি চালান:</string>
+    <string name="shortcut_enable_short_label">বিরতি: %1$s</string>
+    <string name="shortcut_disable_short_label">চালু: %1$s</string>
+    <string name="shortcut_toggle_short_label">বদল: %1$s</string>
+    <string name="shortcut_enable_long_label">ওয়ার্ক প্রোফাইল থামান: %1$s</string>
+    <string name="shortcut_disable_long_label">ওয়ার্ক প্রোফাইল চালু করুন: %1$s</string>
+    <string name="shortcut_toggle_long_label">ওয়ার্ক প্রোফাইল বদলান: %1$s</string>
+    <string name="legacy_shortcut_picker_title">শর্টকাটের কাজ বাছুন</string>
+    <string name="legacy_shortcut_picker_description">অটোমেশন অ্যাপের জন্য পুরনো ধরনের Android শর্টকাট বানাতে প্রোফাইল ও কাজ বাছুন।</string>
+    <string name="legacy_shortcut_picker_empty">শর্টকাট বানানোর মতো কোনো প্রোফাইল নেই।</string>
+    <string name="shortcuts_updated">আইকনের শর্টকাট: %2$dটির মধ্যে %1$dটি ব্যবহৃত।</string>
+    <string name="no_action_executed">এখনও কোনো কাজ করা হয়নি।</string>
+    <string name="last_result">শেষ ফলাফল:\n%1$s</string>
+    <string name="profiles_found">বদলানো যায় এমন প্রোফাইল: %1$d</string>
+    <string name="no_switchable_profiles">বদলানো যায় এমন কোনো প্রোফাইল নেই। Android মূল প্রোফাইল বন্ধ করতে দেয় না, তাই সেটি দেখানো হয় না।</string>
+    <string name="profile_fallback_label">প্রোফাইল %1$d (সিরিয়াল %2$d)</string>
+    <string name="profile_serial_diagnostic_label">সিরিয়াল নম্বরে সমস্যা থাকা প্রোফাইল</string>
+    <string name="profile_serial_invalid">ভুল সিরিয়াল নম্বর -1</string>
+    <string name="operation_enable_quiet_mode">ওয়ার্ক প্রোফাইল থামানো</string>
+    <string name="operation_disable_quiet_mode">ওয়ার্ক প্রোফাইল চালু করা</string>
+    <string name="operation_toggle_quiet_mode">ওয়ার্ক প্রোফাইল বদলানো</string>
+    <string name="operation_returned">%2$s-এর জন্য \"%1$s\" %4$s সময়ে %3$s ফেরত দিয়েছে।</string>
+    <string name="operation_failed">\"%1$s\" %2$s সহ ব্যর্থ হয়েছে: %3$s</string>
+    <string name="home_screen_pause_action">থামান</string>
+    <string name="home_screen_resume_action">চালু করুন</string>
+    <string name="home_screen_choose_profile_action">প্রোফাইল বাছুন</string>
+    <string name="home_screen_clear_schedule_action">সময়সূচি মুছুন</string>
+    <string name="home_screen_no_work_profile_title">কোনো ওয়ার্ক প্রোফাইল নেই</string>
+    <string name="home_screen_choose_work_profile_title">ওয়ার্ক প্রোফাইল বাছুন</string>
+    <string name="home_screen_work_profile_paused_title">ওয়ার্ক প্রোফাইল থামানো আছে</string>
+    <string name="home_screen_work_profile_active_title">ওয়ার্ক প্রোফাইল চালু আছে</string>
+    <string name="home_screen_work_profile_unknown_title">ওয়ার্ক প্রোফাইলের অবস্থা অজানা</string>
+    <string name="home_screen_no_work_profile_description">একটি ওয়ার্ক প্রোফাইল তৈরি বা চালু করে আবার দেখুন।</string>
+    <string name="home_screen_choose_work_profile_description">এই অ্যাপ কোন প্রোফাইল নিয়ন্ত্রণ করবে তা বাছুন।</string>
+    <string name="home_screen_setup_required_description">একটি অনুমতি বাকি আছে।</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s থামানো আছে।</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s চালু আছে।</string>
+    <string name="home_screen_work_profile_unknown_description">প্রোফাইলটি চালু না থামানো, অ্যাপ তা বুঝতে পারেনি।</string>
+    <string name="home_screen_issue_pending">সময়সূচির পরের আপডেটের অপেক্ষা চলছে।</string>
+    <string name="home_screen_issue_schedule_disabled">সময়সূচি বন্ধ আছে।</string>
+    <string name="home_screen_issue_schedule_incomplete">সময়সূচি অসম্পূর্ণ।</string>
+    <string name="home_screen_issue_schedule_invalid">চালু ও বিরতির সময় আলাদা হতে হবে।</string>
+    <string name="home_screen_issue_selected_profile_missing">বাছা ওয়ার্ক প্রোফাইলটি আর নেই। অন্য একটি বাছুন।</string>
+    <string name="home_screen_issue_work_profile_unavailable">শেষ নির্ধারিত বদলের সময় ওয়ার্ক প্রোফাইল পাওয়া যায়নি।</string>
+    <string name="home_screen_issue_permission_missing">শেষ নির্ধারিত বদলের সময় অনুমতি ছিল না।</string>
+    <string name="home_screen_issue_credential_required">শেষ নির্ধারিত চালু সম্পূর্ণ করতে ওয়ার্ক প্রোফাইল আনলক করুন।</string>
+    <string name="home_screen_issue_android_request_rejected">Android শেষ নির্ধারিত বদল প্রত্যাখ্যান করেছে।</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">অ্যালার্মের অনুমতি নেই।</string>
+    <string name="home_screen_issue_runtime_exception">শেষ নির্ধারিত বদল ব্যর্থ হয়েছে। ডায়াগনস্টিক্স দেখুন।</string>
+    <string name="shortcut_outdated">এই শর্টকাটটি পুরনো। Work Profile Toggle থেকে আবার তৈরি করুন।</string>
+    <string name="action_failed_message">ওয়ার্ক প্রোফাইল বদলানো যায়নি। ডায়াগনস্টিক্স দেখুন।</string>
+    <string name="action_resume_pending_message">Android চাইলে চালু করা শেষ করতে ওয়ার্ক প্রোফাইল আনলক করুন।</string>
+    <string name="action_pause_rejected_message">Android ওয়ার্ক প্রোফাইল থামায়নি।</string>
+    <string name="permission_card_title">অনুমতি দিন</string>
+    <string name="copy_command">কমান্ড কপি করুন</string>
+    <string name="copied">কপি হয়েছে।</string>
+    <string name="details">বিস্তারিত</string>
+    <string name="back">ফিরুন</string>
+    <string name="change_profile">প্রোফাইল বদলান</string>
+    <string name="toggle_action">বদলান</string>
+    <string name="profile_details">হ্যান্ডেল: %1$s\nসিরিয়াল: %2$s\nনীরব মোড: %3$s</string>
+    <string name="schedule_resume_label">চালু হবে</string>
+    <string name="schedule_pause_label">থামবে</string>
+    <string name="schedule_switch_description">সময়সূচি চালান</string>
+    <string name="schedule_allow_alarms">অ্যালার্মের অনুমতি দিন</string>
+    <string name="schedule_summary_not_set">চালু করতে দুটি সময়ই দিন।</string>
+    <string name="schedule_summary_incomplete">দুটি সময় ও অন্তত একটি দিন দিন।</string>
+    <string name="schedule_summary_off">বন্ধ</string>
+    <string name="schedule_summary_on">চালু</string>
+    <string name="schedule_summary_blocked">অ্যালার্মের অনুমতির অপেক্ষায়</string>
+    <string name="schedule_summary_next_pause">পরের বিরতি: %1$s, %2$s</string>
+    <string name="schedule_summary_next_resume">পরের চালু: %1$s, %2$s</string>
+    <string name="clear_schedule_title">সময়সূচি মুছবেন?</string>
+    <string name="clear_schedule_description">সময় ও দিন মুছে যাবে। ওয়ার্ক প্রোফাইল এখন যেমন আছে তেমনই থাকবে।</string>
+    <string name="permission_description">একবার অনুমতি দিলেই Android এই অ্যাপকে ওয়ার্ক প্রোফাইল থামাতে দেয়।</string>
+    <string name="shizuku_setup_title">এই ফোনেই, Shizuku দিয়ে</string>
+    <string name="shizuku_not_installed_description">Shizuku একটি আলাদা অ্যাপ, যা Android 11 ও তার পরের সংস্করণে কম্পিউটার ছাড়াই অনুমতি দিতে পারে।</string>
+    <string name="shizuku_not_running_description">Shizuku চালু করে এখানে ফিরে আসুন।</string>
+    <string name="shizuku_running_description">Shizuku চলছে। এটি আপনাকে এই অ্যাপকে অনুমতি দিতে বলবে।</string>
+    <string name="shizuku_get_action">Shizuku নিন</string>
+    <string name="shizuku_open_action">Shizuku খুলুন</string>
+    <string name="shizuku_grant_action">Shizuku দিয়ে অনুমতি দিন</string>
+    <string name="adb_setup_title">অথবা কম্পিউটার থেকে</string>
+    <string name="shizuku_granted_message">অনুমতি দেওয়া হয়েছে।</string>
+    <string name="shizuku_not_running_message">Shizuku চলছে না।</string>
+    <string name="shizuku_unsupported_message">এখানে ব্যবহার করতে Shizuku আপডেট করুন।</string>
+    <string name="shizuku_denied_message">Shizuku-তে এই অ্যাপকে অনুমতি দিয়ে আবার চেষ্টা করুন।</string>
+    <string name="shizuku_failed_message">অনুমতি দেওয়া যায়নি। ডায়াগনস্টিক্স দেখুন।</string>
+    <string name="shizuku_open_failed_message">Shizuku খোলা যায়নি।</string>
+    <string name="shizuku_grant_failed_result">Shizuku দিয়ে সেটআপ ব্যর্থ: %1$s</string>
+    <string name="create_profile_title">ওয়ার্ক প্রোফাইল কীভাবে তৈরি করবেন</string>
+    <string name="create_profile_for_work">কাজের জন্য: আপনার IT বিভাগ এটি সেট করে, সাধারণত ওয়ার্ক অ্যাকাউন্ট যোগ করার সময়।</string>
+    <string name="create_profile_for_personal">ব্যক্তিগত ব্যবহারের জন্য: এই বিনামূল্যের অ্যাপগুলোর একটি দিয়ে তৈরি করা যায়।</string>
+    <string name="create_profile_limit">একটি ফোনে শুধু একটি ওয়ার্ক প্রোফাইল থাকতে পারে।</string>
+    <string name="link_open_failed_message">লিংকটি খোলা যায়নি।</string>
+    <string name="quick_settings_tile_label">ওয়ার্ক প্রোফাইল</string>
+    <string name="quick_settings_subtitle_active">চালু</string>
+    <string name="quick_settings_subtitle_paused">থামানো</string>
+    <string name="quick_settings_subtitle_setup_needed">সেটআপ দরকার</string>
+    <string name="section_expanded">খোলা আছে</string>
+    <string name="section_collapsed">বন্ধ আছে</string>
+    <string-array name="schedule_day_initials">
+        <item>সো</item>
+        <item>ম</item>
+        <item>বু</item>
+        <item>বৃ</item>
+        <item>শু</item>
+        <item>শ</item>
+        <item>র</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>সোমবার</item>
+        <item>মঙ্গলবার</item>
+        <item>বুধবার</item>
+        <item>বৃহস্পতিবার</item>
+        <item>শুক্রবার</item>
+        <item>শনিবার</item>
+        <item>রবিবার</item>
+    </string-array>
+</resources>

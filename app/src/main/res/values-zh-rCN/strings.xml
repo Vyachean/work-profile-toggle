@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">设置</string>
+    <string name="setup_required">需要设置</string>
+    <string name="check_again">重新检查</string>
+    <string name="schedule_title">定时</string>
+    <string name="schedule_exact_alarm_missing_description">要在设定时间自动切换工作资料,定时功能需要“闹钟和提醒”权限。</string>
+    <string name="schedule_exact_alarm_settings_unavailable">无法打开应用设置。</string>
+    <string name="copy_schedule_diagnostics">复制定时诊断信息</string>
+    <string name="schedule_diagnostics_clip_label">定时诊断信息</string>
+    <string name="schedule_time_not_set">未设置</string>
+    <string name="schedule_set_pause_time">设置暂停时间</string>
+    <string name="schedule_set_resume_time">设置恢复时间</string>
+    <string name="schedule_save">保存</string>
+    <string name="diagnostics_title">诊断</string>
+    <string name="adb_setup_description">在装有 ADB 的电脑上运行此命令:</string>
+    <string name="shortcut_enable_short_label">暂停:%1$s</string>
+    <string name="shortcut_disable_short_label">恢复:%1$s</string>
+    <string name="shortcut_toggle_short_label">切换:%1$s</string>
+    <string name="shortcut_enable_long_label">暂停工作资料:%1$s</string>
+    <string name="shortcut_disable_long_label">恢复工作资料:%1$s</string>
+    <string name="shortcut_toggle_long_label">切换工作资料:%1$s</string>
+    <string name="legacy_shortcut_picker_title">选择快捷方式操作</string>
+    <string name="legacy_shortcut_picker_description">选择配置文件和操作,生成供自动化应用使用的传统 Android 快捷方式。</string>
+    <string name="legacy_shortcut_picker_empty">没有可用于创建快捷方式的可切换配置文件。</string>
+    <string name="shortcuts_updated">图标快捷方式:已使用 %1$d/%2$d 个位置。</string>
+    <string name="no_action_executed">尚未执行任何操作。</string>
+    <string name="last_result">上次结果:\n%1$s</string>
+    <string name="profiles_found">找到可切换的配置文件:%1$d</string>
+    <string name="no_switchable_profiles">未找到可切换的配置文件。由于 Android 不允许关闭主用户,因此不显示主用户。</string>
+    <string name="profile_fallback_label">配置文件 %1$d(序列号 %2$d)</string>
+    <string name="profile_serial_diagnostic_label">序列号异常的配置文件</string>
+    <string name="profile_serial_invalid">无效序列号 -1</string>
+    <string name="operation_enable_quiet_mode">暂停工作资料</string>
+    <string name="operation_disable_quiet_mode">恢复工作资料</string>
+    <string name="operation_toggle_quiet_mode">切换工作资料</string>
+    <string name="operation_returned">对 %2$s 执行“%1$s”于 %4$s 返回 %3$s。</string>
+    <string name="operation_failed">“%1$s”失败,%2$s:%3$s</string>
+    <string name="home_screen_pause_action">暂停</string>
+    <string name="home_screen_resume_action">恢复</string>
+    <string name="home_screen_choose_profile_action">选择工作资料</string>
+    <string name="home_screen_clear_schedule_action">清除定时</string>
+    <string name="home_screen_no_work_profile_title">未找到工作资料</string>
+    <string name="home_screen_choose_work_profile_title">选择工作资料</string>
+    <string name="home_screen_work_profile_paused_title">工作资料已暂停</string>
+    <string name="home_screen_work_profile_active_title">工作资料已开启</string>
+    <string name="home_screen_work_profile_unknown_title">工作资料状态未知</string>
+    <string name="home_screen_no_work_profile_description">创建或启用工作资料,然后重新检查。</string>
+    <string name="home_screen_choose_work_profile_description">选择要由本应用控制的工作资料。</string>
+    <string name="home_screen_setup_required_description">缺少一项权限。</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s 已暂停。</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s 已开启。</string>
+    <string name="home_screen_work_profile_unknown_description">应用无法判断它是开启还是暂停。</string>
+    <string name="home_screen_issue_pending">正在等待下一次定时更新。</string>
+    <string name="home_screen_issue_schedule_disabled">定时已关闭。</string>
+    <string name="home_screen_issue_schedule_incomplete">定时设置不完整。</string>
+    <string name="home_screen_issue_schedule_invalid">恢复时间和暂停时间不能相同。</string>
+    <string name="home_screen_issue_selected_profile_missing">所选工作资料已不存在,请另选一个。</string>
+    <string name="home_screen_issue_work_profile_unavailable">上次定时切换时工作资料不可用。</string>
+    <string name="home_screen_issue_permission_missing">上次定时切换时缺少权限。</string>
+    <string name="home_screen_issue_credential_required">请解锁工作资料,以完成上次定时恢复。</string>
+    <string name="home_screen_issue_android_request_rejected">Android 拒绝了上次定时切换。</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">缺少闹钟权限。</string>
+    <string name="home_screen_issue_runtime_exception">上次定时切换失败,请查看诊断。</string>
+    <string name="shortcut_outdated">此快捷方式已过期,请在 Work Profile Toggle 中重新创建。</string>
+    <string name="action_failed_message">无法切换工作资料,请查看诊断。</string>
+    <string name="action_resume_pending_message">如果 Android 提示,请解锁工作资料以完成恢复。</string>
+    <string name="action_pause_rejected_message">Android 未暂停工作资料。</string>
+    <string name="permission_card_title">授予权限</string>
+    <string name="copy_command">复制命令</string>
+    <string name="copied">已复制。</string>
+    <string name="details">详情</string>
+    <string name="back">返回</string>
+    <string name="change_profile">更换工作资料</string>
+    <string name="toggle_action">切换</string>
+    <string name="profile_details">句柄:%1$s\n序列号:%2$s\n静默模式:%3$s</string>
+    <string name="schedule_resume_label">恢复时间</string>
+    <string name="schedule_pause_label">暂停时间</string>
+    <string name="schedule_switch_description">启用定时</string>
+    <string name="schedule_allow_alarms">允许闹钟</string>
+    <string name="schedule_summary_not_set">设置好两个时间即可开启。</string>
+    <string name="schedule_summary_incomplete">请设置两个时间并至少选择一天。</string>
+    <string name="schedule_summary_off">已关闭</string>
+    <string name="schedule_summary_on">已开启</string>
+    <string name="schedule_summary_blocked">等待闹钟权限</string>
+    <string name="schedule_summary_next_pause">下次暂停:%1$s %2$s</string>
+    <string name="schedule_summary_next_resume">下次恢复:%1$s %2$s</string>
+    <string name="clear_schedule_title">要清除定时吗?</string>
+    <string name="clear_schedule_description">时间和日期将被删除。工作资料保持当前状态。</string>
+    <string name="permission_description">本应用需要一次性授权,Android 才允许它暂停工作资料。</string>
+    <string name="shizuku_setup_title">在本机用 Shizuku 授权</string>
+    <string name="shizuku_not_installed_description">Shizuku 是一个独立应用,在 Android 11 及以上版本无需电脑即可授予权限。</string>
+    <string name="shizuku_not_running_description">启动 Shizuku,然后返回这里。</string>
+    <string name="shizuku_running_description">Shizuku 正在运行,它会请你允许本应用。</string>
+    <string name="shizuku_get_action">获取 Shizuku</string>
+    <string name="shizuku_open_action">打开 Shizuku</string>
+    <string name="shizuku_grant_action">用 Shizuku 授权</string>
+    <string name="adb_setup_title">或使用电脑</string>
+    <string name="shizuku_granted_message">已授予权限。</string>
+    <string name="shizuku_not_running_message">Shizuku 未运行。</string>
+    <string name="shizuku_unsupported_message">请更新 Shizuku 后在此使用。</string>
+    <string name="shizuku_denied_message">请在 Shizuku 中允许本应用,然后重试。</string>
+    <string name="shizuku_failed_message">无法授予权限,请查看诊断。</string>
+    <string name="shizuku_open_failed_message">无法打开 Shizuku。</string>
+    <string name="shizuku_grant_failed_result">Shizuku 设置失败:%1$s</string>
+    <string name="create_profile_title">如何创建工作资料</string>
+    <string name="create_profile_for_work">工作用途:通常在添加工作账号时由 IT 部门设置。</string>
+    <string name="create_profile_for_personal">个人用途:可以用以下任一免费应用创建。</string>
+    <string name="create_profile_limit">一部手机只能有一个工作资料。</string>
+    <string name="link_open_failed_message">无法打开链接。</string>
+    <string name="quick_settings_tile_label">工作资料</string>
+    <string name="quick_settings_subtitle_active">已开启</string>
+    <string name="quick_settings_subtitle_paused">已暂停</string>
+    <string name="quick_settings_subtitle_setup_needed">需要设置</string>
+    <string name="section_expanded">已展开</string>
+    <string name="section_collapsed">已收起</string>
+    <string-array name="schedule_day_initials">
+        <item>一</item>
+        <item>二</item>
+        <item>三</item>
+        <item>四</item>
+        <item>五</item>
+        <item>六</item>
+        <item>日</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>星期一</item>
+        <item>星期二</item>
+        <item>星期三</item>
+        <item>星期四</item>
+        <item>星期五</item>
+        <item>星期六</item>
+        <item>星期日</item>
+    </string-array>
+</resources>

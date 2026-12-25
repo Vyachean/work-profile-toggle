@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">Configurazione</string>
+    <string name="setup_required">Configurazione necessaria</string>
+    <string name="check_again">Controlla di nuovo</string>
+    <string name="schedule_title">Programmazione</string>
+    <string name="schedule_exact_alarm_missing_description">Per cambiare il profilo di lavoro all\'ora impostata, la programmazione richiede l\'accesso \"Sveglie e promemoria\".</string>
+    <string name="schedule_exact_alarm_settings_unavailable">Impossibile aprire le impostazioni dell\'app.</string>
+    <string name="copy_schedule_diagnostics">Copia diagnostica della programmazione</string>
+    <string name="schedule_diagnostics_clip_label">Diagnostica della programmazione</string>
+    <string name="schedule_time_not_set">Non impostata</string>
+    <string name="schedule_set_pause_time">Ora di pausa</string>
+    <string name="schedule_set_resume_time">Ora di ripresa</string>
+    <string name="schedule_save">Salva</string>
+    <string name="diagnostics_title">Diagnostica</string>
+    <string name="adb_setup_description">Esegui questo comando da un computer con ADB:</string>
+    <string name="shortcut_enable_short_label">Pausa: %1$s</string>
+    <string name="shortcut_disable_short_label">Attiva: %1$s</string>
+    <string name="shortcut_toggle_short_label">Cambia: %1$s</string>
+    <string name="shortcut_enable_long_label">Metti in pausa il profilo di lavoro: %1$s</string>
+    <string name="shortcut_disable_long_label">Riattiva il profilo di lavoro: %1$s</string>
+    <string name="shortcut_toggle_long_label">Cambia stato al profilo di lavoro: %1$s</string>
+    <string name="legacy_shortcut_picker_title">Scegli l\'azione della scorciatoia</string>
+    <string name="legacy_shortcut_picker_description">Seleziona profilo e azione per creare una scorciatoia Android classica per app di automazione.</string>
+    <string name="legacy_shortcut_picker_empty">Nessun profilo attivabile per cui creare una scorciatoia.</string>
+    <string name="shortcuts_updated">Scorciatoie dell\'icona: %1$d di %2$d usate.</string>
+    <string name="no_action_executed">Nessuna azione eseguita.</string>
+    <string name="last_result">Ultimo risultato:\n%1$s</string>
+    <string name="profiles_found">Profili attivabili trovati: %1$d</string>
+    <string name="no_switchable_profiles">Nessun profilo attivabile. Il profilo principale è nascosto perché Android non permette di disattivarlo.</string>
+    <string name="profile_fallback_label">Profilo %1$d (seriale %2$d)</string>
+    <string name="profile_serial_diagnostic_label">Profilo con errore del numero seriale</string>
+    <string name="profile_serial_invalid">numero seriale non valido -1</string>
+    <string name="operation_enable_quiet_mode">pausa del profilo di lavoro</string>
+    <string name="operation_disable_quiet_mode">riattivazione del profilo di lavoro</string>
+    <string name="operation_toggle_quiet_mode">cambio del profilo di lavoro</string>
+    <string name="operation_returned">L\'operazione \"%1$s\" per %2$s ha restituito %3$s alle %4$s.</string>
+    <string name="operation_failed">Operazione \"%1$s\" non riuscita con %2$s: %3$s</string>
+    <string name="home_screen_pause_action">Metti in pausa</string>
+    <string name="home_screen_resume_action">Riattiva</string>
+    <string name="home_screen_choose_profile_action">Scegli profilo</string>
+    <string name="home_screen_clear_schedule_action">Cancella programmazione</string>
+    <string name="home_screen_no_work_profile_title">Nessun profilo di lavoro</string>
+    <string name="home_screen_choose_work_profile_title">Scegli il profilo di lavoro</string>
+    <string name="home_screen_work_profile_paused_title">Profilo di lavoro in pausa</string>
+    <string name="home_screen_work_profile_active_title">Profilo di lavoro attivo</string>
+    <string name="home_screen_work_profile_unknown_title">Stato del profilo sconosciuto</string>
+    <string name="home_screen_no_work_profile_description">Crea o attiva un profilo di lavoro, poi controlla di nuovo.</string>
+    <string name="home_screen_choose_work_profile_description">Seleziona il profilo che questa app deve gestire.</string>
+    <string name="home_screen_setup_required_description">Manca un\'autorizzazione.</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s è in pausa.</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s è attivo.</string>
+    <string name="home_screen_work_profile_unknown_description">L\'app non è riuscita a capire se è attivo o in pausa.</string>
+    <string name="home_screen_issue_pending">In attesa del prossimo aggiornamento della programmazione.</string>
+    <string name="home_screen_issue_schedule_disabled">La programmazione è disattivata.</string>
+    <string name="home_screen_issue_schedule_incomplete">La programmazione è incompleta.</string>
+    <string name="home_screen_issue_schedule_invalid">Le ore di ripresa e di pausa devono essere diverse.</string>
+    <string name="home_screen_issue_selected_profile_missing">Il profilo di lavoro scelto non esiste più. Scegline un altro.</string>
+    <string name="home_screen_issue_work_profile_unavailable">Il profilo di lavoro non era disponibile all\'ultimo cambio programmato.</string>
+    <string name="home_screen_issue_permission_missing">L\'autorizzazione mancava all\'ultimo cambio programmato.</string>
+    <string name="home_screen_issue_credential_required">Per completare l\'ultima ripresa programmata, sblocca il profilo di lavoro.</string>
+    <string name="home_screen_issue_android_request_rejected">Android ha rifiutato l\'ultimo cambio programmato.</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">Manca l\'accesso alle sveglie.</string>
+    <string name="home_screen_issue_runtime_exception">L\'ultimo cambio programmato non è riuscito. Vedi Diagnostica.</string>
+    <string name="shortcut_outdated">Questa scorciatoia è obsoleta. Creala di nuovo da Work Profile Toggle.</string>
+    <string name="action_failed_message">Impossibile cambiare il profilo di lavoro. Vedi Diagnostica.</string>
+    <string name="action_resume_pending_message">Se Android lo chiede, sblocca il profilo di lavoro per completare la riattivazione.</string>
+    <string name="action_pause_rejected_message">Android non ha messo in pausa il profilo di lavoro.</string>
+    <string name="permission_card_title">Concedi l\'autorizzazione</string>
+    <string name="copy_command">Copia comando</string>
+    <string name="copied">Copiato.</string>
+    <string name="details">Dettagli</string>
+    <string name="back">Indietro</string>
+    <string name="change_profile">Cambia profilo</string>
+    <string name="toggle_action">Cambia</string>
+    <string name="profile_details">Identificativo: %1$s\nSeriale: %2$s\nModalità silenziosa: %3$s</string>
+    <string name="schedule_resume_label">Riprendi alle</string>
+    <string name="schedule_pause_label">Pausa alle</string>
+    <string name="schedule_switch_description">Usa la programmazione</string>
+    <string name="schedule_allow_alarms">Consenti sveglie</string>
+    <string name="schedule_summary_not_set">Imposta entrambe le ore per attivarla.</string>
+    <string name="schedule_summary_incomplete">Imposta entrambe le ore e almeno un giorno.</string>
+    <string name="schedule_summary_off">Disattivata</string>
+    <string name="schedule_summary_on">Attivata</string>
+    <string name="schedule_summary_blocked">Serve l\'accesso alle sveglie</string>
+    <string name="schedule_summary_next_pause">Pausa: %1$s, %2$s</string>
+    <string name="schedule_summary_next_resume">Ripresa: %1$s, %2$s</string>
+    <string name="clear_schedule_title">Cancellare la programmazione?</string>
+    <string name="clear_schedule_description">Orari e giorni verranno rimossi. Il profilo di lavoro resta com\'è.</string>
+    <string name="permission_description">Android consente a questa app di mettere in pausa il profilo di lavoro solo dopo un\'autorizzazione concessa una volta.</string>
+    <string name="shizuku_setup_title">Su questo telefono, con Shizuku</string>
+    <string name="shizuku_not_installed_description">Shizuku è un\'app separata che può concedere l\'autorizzazione senza computer da Android 11 in poi.</string>
+    <string name="shizuku_not_running_description">Avvia Shizuku, poi torna qui.</string>
+    <string name="shizuku_running_description">Shizuku è in esecuzione. Ti chiederà di autorizzare questa app.</string>
+    <string name="shizuku_get_action">Scarica Shizuku</string>
+    <string name="shizuku_open_action">Apri Shizuku</string>
+    <string name="shizuku_grant_action">Concedi con Shizuku</string>
+    <string name="adb_setup_title">Oppure da un computer</string>
+    <string name="shizuku_granted_message">Autorizzazione concessa.</string>
+    <string name="shizuku_not_running_message">Shizuku non è in esecuzione.</string>
+    <string name="shizuku_unsupported_message">Aggiorna Shizuku per usarlo qui.</string>
+    <string name="shizuku_denied_message">Autorizza questa app in Shizuku e riprova.</string>
+    <string name="shizuku_failed_message">Impossibile concedere l\'autorizzazione. Vedi Diagnostica.</string>
+    <string name="shizuku_open_failed_message">Impossibile aprire Shizuku.</string>
+    <string name="shizuku_grant_failed_result">Configurazione con Shizuku non riuscita: %1$s</string>
+    <string name="create_profile_title">Come creare un profilo di lavoro</string>
+    <string name="create_profile_for_work">Per lavoro: lo configura il reparto IT, di solito quando aggiungi l\'account di lavoro.</string>
+    <string name="create_profile_for_personal">Per uso personale: può crearlo una di queste app gratuite.</string>
+    <string name="create_profile_limit">Un telefono può avere un solo profilo di lavoro.</string>
+    <string name="link_open_failed_message">Impossibile aprire il link.</string>
+    <string name="quick_settings_tile_label">Profilo di lavoro</string>
+    <string name="quick_settings_subtitle_active">Attivo</string>
+    <string name="quick_settings_subtitle_paused">In pausa</string>
+    <string name="quick_settings_subtitle_setup_needed">Da configurare</string>
+    <string name="section_expanded">Espanso</string>
+    <string name="section_collapsed">Compresso</string>
+    <string-array name="schedule_day_initials">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>G</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>Lunedì</item>
+        <item>Martedì</item>
+        <item>Mercoledì</item>
+        <item>Giovedì</item>
+        <item>Venerdì</item>
+        <item>Sabato</item>
+        <item>Domenica</item>
+    </string-array>
+</resources>

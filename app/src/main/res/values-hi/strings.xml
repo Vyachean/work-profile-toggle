@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">सेटअप</string>
+    <string name="setup_required">सेटअप ज़रूरी है</string>
+    <string name="check_again">फिर से जाँचें</string>
+    <string name="schedule_title">शेड्यूल</string>
+    <string name="schedule_exact_alarm_missing_description">तय समय पर वर्क प्रोफ़ाइल बदलने के लिए शेड्यूल को \"अलार्म और रिमाइंडर\" की अनुमति चाहिए।</string>
+    <string name="schedule_exact_alarm_settings_unavailable">ऐप की सेटिंग नहीं खुल सकी।</string>
+    <string name="copy_schedule_diagnostics">शेड्यूल की जाँच रिपोर्ट कॉपी करें</string>
+    <string name="schedule_diagnostics_clip_label">शेड्यूल की जाँच रिपोर्ट</string>
+    <string name="schedule_time_not_set">सेट नहीं</string>
+    <string name="schedule_set_pause_time">रोकने का समय चुनें</string>
+    <string name="schedule_set_resume_time">चालू करने का समय चुनें</string>
+    <string name="schedule_save">सेव करें</string>
+    <string name="diagnostics_title">डायग्नोस्टिक्स</string>
+    <string name="adb_setup_description">ADB वाले कंप्यूटर से यह कमांड चलाएँ:</string>
+    <string name="shortcut_enable_short_label">रोकें: %1$s</string>
+    <string name="shortcut_disable_short_label">चालू: %1$s</string>
+    <string name="shortcut_toggle_short_label">बदलें: %1$s</string>
+    <string name="shortcut_enable_long_label">वर्क प्रोफ़ाइल रोकें: %1$s</string>
+    <string name="shortcut_disable_long_label">वर्क प्रोफ़ाइल चालू करें: %1$s</string>
+    <string name="shortcut_toggle_long_label">वर्क प्रोफ़ाइल बदलें: %1$s</string>
+    <string name="legacy_shortcut_picker_title">शॉर्टकट की कार्रवाई चुनें</string>
+    <string name="legacy_shortcut_picker_description">ऑटोमेशन ऐप के लिए पुराने तरह का Android शॉर्टकट बनाने के लिए प्रोफ़ाइल और कार्रवाई चुनें।</string>
+    <string name="legacy_shortcut_picker_empty">शॉर्टकट बनाने के लिए कोई बदलने योग्य प्रोफ़ाइल नहीं है।</string>
+    <string name="shortcuts_updated">आइकॉन शॉर्टकट: %2$d में से %1$d इस्तेमाल में हैं।</string>
+    <string name="no_action_executed">अभी तक कोई कार्रवाई नहीं हुई।</string>
+    <string name="last_result">पिछला नतीजा:\n%1$s</string>
+    <string name="profiles_found">बदलने योग्य प्रोफ़ाइलें: %1$d</string>
+    <string name="no_switchable_profiles">कोई बदलने योग्य प्रोफ़ाइल नहीं मिली। मुख्य प्रोफ़ाइल छिपी रहती है, क्योंकि Android उसे बंद नहीं करने देता।</string>
+    <string name="profile_fallback_label">प्रोफ़ाइल %1$d (सीरियल %2$d)</string>
+    <string name="profile_serial_diagnostic_label">सीरियल नंबर की गड़बड़ी वाली प्रोफ़ाइल</string>
+    <string name="profile_serial_invalid">अमान्य सीरियल नंबर -1</string>
+    <string name="operation_enable_quiet_mode">वर्क प्रोफ़ाइल रोकना</string>
+    <string name="operation_disable_quiet_mode">वर्क प्रोफ़ाइल चालू करना</string>
+    <string name="operation_toggle_quiet_mode">वर्क प्रोफ़ाइल बदलना</string>
+    <string name="operation_returned">%2$s के लिए \"%1$s\" ने %4$s पर %3$s लौटाया।</string>
+    <string name="operation_failed">\"%1$s\" %2$s के साथ विफल हुआ: %3$s</string>
+    <string name="home_screen_pause_action">रोकें</string>
+    <string name="home_screen_resume_action">चालू करें</string>
+    <string name="home_screen_choose_profile_action">प्रोफ़ाइल चुनें</string>
+    <string name="home_screen_clear_schedule_action">शेड्यूल हटाएँ</string>
+    <string name="home_screen_no_work_profile_title">कोई वर्क प्रोफ़ाइल नहीं मिली</string>
+    <string name="home_screen_choose_work_profile_title">वर्क प्रोफ़ाइल चुनें</string>
+    <string name="home_screen_work_profile_paused_title">वर्क प्रोफ़ाइल रुकी हुई है</string>
+    <string name="home_screen_work_profile_active_title">वर्क प्रोफ़ाइल चालू है</string>
+    <string name="home_screen_work_profile_unknown_title">वर्क प्रोफ़ाइल की स्थिति पता नहीं</string>
+    <string name="home_screen_no_work_profile_description">वर्क प्रोफ़ाइल बनाएँ या चालू करें, फिर दोबारा जाँचें।</string>
+    <string name="home_screen_choose_work_profile_description">वह प्रोफ़ाइल चुनें जिसे यह ऐप नियंत्रित करेगा।</string>
+    <string name="home_screen_setup_required_description">एक अनुमति बाकी है।</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s रुकी हुई है।</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s चालू है।</string>
+    <string name="home_screen_work_profile_unknown_description">ऐप पता नहीं कर सका कि प्रोफ़ाइल चालू है या रुकी हुई।</string>
+    <string name="home_screen_issue_pending">शेड्यूल के अगले अपडेट का इंतज़ार है।</string>
+    <string name="home_screen_issue_schedule_disabled">शेड्यूल बंद है।</string>
+    <string name="home_screen_issue_schedule_incomplete">शेड्यूल अधूरा है।</string>
+    <string name="home_screen_issue_schedule_invalid">चालू करने और रोकने का समय अलग होना चाहिए।</string>
+    <string name="home_screen_issue_selected_profile_missing">चुनी गई वर्क प्रोफ़ाइल अब मौजूद नहीं है। कोई दूसरी चुनें।</string>
+    <string name="home_screen_issue_work_profile_unavailable">पिछले तय बदलाव के समय वर्क प्रोफ़ाइल उपलब्ध नहीं थी।</string>
+    <string name="home_screen_issue_permission_missing">पिछले तय बदलाव के समय अनुमति नहीं थी।</string>
+    <string name="home_screen_issue_credential_required">पिछली तय शुरुआत पूरी करने के लिए वर्क प्रोफ़ाइल अनलॉक करें।</string>
+    <string name="home_screen_issue_android_request_rejected">Android ने पिछला तय बदलाव अस्वीकार कर दिया।</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">अलार्म की अनुमति नहीं है।</string>
+    <string name="home_screen_issue_runtime_exception">पिछला तय बदलाव विफल रहा। डायग्नोस्टिक्स देखें।</string>
+    <string name="shortcut_outdated">यह शॉर्टकट पुराना है। इसे Work Profile Toggle से दोबारा बनाएँ।</string>
+    <string name="action_failed_message">वर्क प्रोफ़ाइल नहीं बदली जा सकी। डायग्नोस्टिक्स देखें।</string>
+    <string name="action_resume_pending_message">Android पूछे तो चालू करने के लिए वर्क प्रोफ़ाइल अनलॉक करें।</string>
+    <string name="action_pause_rejected_message">Android ने वर्क प्रोफ़ाइल नहीं रोकी।</string>
+    <string name="permission_card_title">अनुमति दें</string>
+    <string name="copy_command">कमांड कॉपी करें</string>
+    <string name="copied">कॉपी हो गया।</string>
+    <string name="details">ब्योरा</string>
+    <string name="back">वापस</string>
+    <string name="change_profile">प्रोफ़ाइल बदलें</string>
+    <string name="toggle_action">बदलें</string>
+    <string name="profile_details">हैंडल: %1$s\nसीरियल: %2$s\nशांत मोड: %3$s</string>
+    <string name="schedule_resume_label">चालू करें</string>
+    <string name="schedule_pause_label">रोकें</string>
+    <string name="schedule_switch_description">शेड्यूल चलाएँ</string>
+    <string name="schedule_allow_alarms">अलार्म की अनुमति दें</string>
+    <string name="schedule_summary_not_set">चालू करने के लिए दोनों समय चुनें।</string>
+    <string name="schedule_summary_incomplete">दोनों समय और कम से कम एक दिन चुनें।</string>
+    <string name="schedule_summary_off">बंद</string>
+    <string name="schedule_summary_on">चालू</string>
+    <string name="schedule_summary_blocked">अलार्म की अनुमति का इंतज़ार</string>
+    <string name="schedule_summary_next_pause">अगली बार रुकेगी: %1$s, %2$s</string>
+    <string name="schedule_summary_next_resume">अगली बार चालू होगी: %1$s, %2$s</string>
+    <string name="clear_schedule_title">शेड्यूल हटाएँ?</string>
+    <string name="clear_schedule_description">समय और दिन हटा दिए जाएँगे। वर्क प्रोफ़ाइल जैसी है वैसी रहेगी।</string>
+    <string name="permission_description">Android इस ऐप को वर्क प्रोफ़ाइल रोकने की इजाज़त एक बार अनुमति देने के बाद ही देता है।</string>
+    <string name="shizuku_setup_title">इसी फ़ोन पर, Shizuku से</string>
+    <string name="shizuku_not_installed_description">Shizuku एक अलग ऐप है, जो Android 11 और उससे नए वर्शन पर बिना कंप्यूटर के अनुमति दे सकता है।</string>
+    <string name="shizuku_not_running_description">Shizuku शुरू करें, फिर यहाँ लौटें।</string>
+    <string name="shizuku_running_description">Shizuku चल रहा है। वह आपसे इस ऐप को अनुमति देने के लिए पूछेगा।</string>
+    <string name="shizuku_get_action">Shizuku पाएँ</string>
+    <string name="shizuku_open_action">Shizuku खोलें</string>
+    <string name="shizuku_grant_action">Shizuku से अनुमति दें</string>
+    <string name="adb_setup_title">या कंप्यूटर से</string>
+    <string name="shizuku_granted_message">अनुमति मिल गई।</string>
+    <string name="shizuku_not_running_message">Shizuku चल नहीं रहा है।</string>
+    <string name="shizuku_unsupported_message">यहाँ इस्तेमाल करने के लिए Shizuku अपडेट करें।</string>
+    <string name="shizuku_denied_message">Shizuku में इस ऐप को अनुमति दें, फिर कोशिश करें।</string>
+    <string name="shizuku_failed_message">अनुमति नहीं दी जा सकी। डायग्नोस्टिक्स देखें।</string>
+    <string name="shizuku_open_failed_message">Shizuku नहीं खुल सका।</string>
+    <string name="shizuku_grant_failed_result">Shizuku से सेटअप विफल: %1$s</string>
+    <string name="create_profile_title">वर्क प्रोफ़ाइल कैसे बनाएँ</string>
+    <string name="create_profile_for_work">काम के लिए: आपका IT विभाग इसे सेट करता है, आम तौर पर वर्क खाता जोड़ते समय।</string>
+    <string name="create_profile_for_personal">निजी इस्तेमाल के लिए: इनमें से कोई मुफ़्त ऐप इसे बना सकता है।</string>
+    <string name="create_profile_limit">एक फ़ोन में सिर्फ़ एक वर्क प्रोफ़ाइल हो सकती है।</string>
+    <string name="link_open_failed_message">लिंक नहीं खुल सका।</string>
+    <string name="quick_settings_tile_label">वर्क प्रोफ़ाइल</string>
+    <string name="quick_settings_subtitle_active">चालू</string>
+    <string name="quick_settings_subtitle_paused">रुकी हुई</string>
+    <string name="quick_settings_subtitle_setup_needed">सेटअप ज़रूरी</string>
+    <string name="section_expanded">खुला है</string>
+    <string name="section_collapsed">बंद है</string>
+    <string-array name="schedule_day_initials">
+        <item>सो</item>
+        <item>मं</item>
+        <item>बु</item>
+        <item>गु</item>
+        <item>शु</item>
+        <item>श</item>
+        <item>र</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>सोमवार</item>
+        <item>मंगलवार</item>
+        <item>बुधवार</item>
+        <item>गुरुवार</item>
+        <item>शुक्रवार</item>
+        <item>शनिवार</item>
+        <item>रविवार</item>
+    </string-array>
+</resources>
