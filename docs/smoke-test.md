@@ -236,6 +236,10 @@ A release is accepted when:
 - Diagnostics remains useful and copied schedule diagnostics exclude profile identifiers;
 - the recorded test result contains the device and software context needed to reproduce failures.
 
+## Work hours
+
+With the profile on, set hours that do not include now and check that it is paused at once; set hours that include now and check that it resumes, with the unlock screen if it has its own lock. Pause and resume by hand and check the time named under the status.
+
 ## Pause warning
 
-Set a pause 12 minutes ahead. Check that the warning arrives about 10 minutes before it, that **Postpone 30 min** and **Not today** move the pause and are shown in the Schedule card, and that a postponed pause survives a reboot. Change **Warning before a pause** to 5 minutes and then to **Don’t warn**, and check that the warning follows. Check the time picker in light and dark theme and after rotating the phone.
+Set a pause 12 minutes ahead. Check that the warning arrives about 10 minutes before it, that **Postpone 30 min** and **Not today** move the pause and are shown in the status card, and that a postponed pause survives a reboot. Change **Warning before a pause** to 5 minutes and then to **Don’t warn**, and check that the warning follows. Check the time picker in light and dark theme and after rotating the phone.

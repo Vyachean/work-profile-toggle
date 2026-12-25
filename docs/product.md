@@ -56,7 +56,8 @@ The schedule feature models work-profile availability:
 - the user chooses when the work profile should pause;
 - during the resulting active interval, the work profile should be active;
 - outside that interval, the work profile should be paused;
-- the user can still pause or resume manually;
+- turning the schedule on or changing it applies that state at once;
+- the user can still pause or resume manually, and the screen says until when that lasts;
 - the next schedule boundary reconciles the selected profile back to the state expected by the saved schedule;
 - shortly before a scheduled pause the user is warned and can postpone it or skip it for today;
 - the app clearly communicates when the schedule is disabled, incomplete, invalid, blocked, or missing required setup.
@@ -80,7 +81,7 @@ The current app can:
 - reschedule after handled boundaries, schedule changes, selected-profile changes, reboot, app update, manual time changes, timezone changes, and exact-alarm access changes;
 - persist the last manual action result;
 - persist the last schedule runtime result;
-- show saved schedule values, the next scheduled action, and current blocking issues;
+- show the work hours, until when the profile stays as it is, and current blocking issues;
 - expose technical details and advanced profile actions through Diagnostics;
 - when no work profile is found, say how one can be created and link to Haven, Island, and Shelter;
 - build stable CI debug APK artifacts;
@@ -130,7 +131,7 @@ Configure Resume time
   -> app schedules the next boundary when setup is complete
   -> work profile is active inside configured work hours
   -> work profile is paused outside configured work hours
-  -> app reports the next scheduled action or current blocked state
+  -> app reports until when the profile stays as it is, or the blocked state
 ```
 
 For an overnight interval, the selected active day is the day on which the active interval begins. Monday resume at 22:00 and pause at 06:00 means active from Monday 22:00 until Tuesday 06:00.

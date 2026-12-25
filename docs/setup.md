@@ -54,17 +54,19 @@ Shizuku has to be started again after a phone restart. The permission you grante
 
 If the phone has one work profile, the app may select it for you. If it has several, tap **Choose profile**, or **Change profile** to switch later. You can now pause and resume it with the button on the main screen.
 
-## 4. Set up the schedule
+## 4. Set your work hours
 
-1. Tap **Resume at** and set when work starts.
-2. Tap **Pause at** and set when work ends.
+1. On the **Work hours** card, tap **Start** and set when work starts.
+2. Tap **End** and set when work ends.
 3. Tap the day letters to switch days on or off.
-4. Turn on the switch on the **Schedule** card.
+4. Turn on the switch on the **Work hours** card.
 5. If the card shows **Allow alarms**, tap it and allow access. Without it the schedule does not run.
 
-The work profile is active inside these hours and paused outside them. If work ends after midnight, pick the day on which it starts: resume at 22:00 and pause at 06:00 on Monday means Monday evening to Tuesday morning.
+The work profile is on inside these hours and paused outside them, from the moment you turn the switch on. Changing the hours applies at once too.
 
-Turning the schedule on changes nothing until the next **Resume at** or **Pause at** time. You can still pause or resume by hand. The next scheduled change brings the profile back in line with the schedule.
+If work ends after midnight, pick the day on which it starts: 22:00 to 06:00 on Monday means Monday evening to Tuesday morning. Start and end cannot be the same.
+
+You can still pause or resume by hand. The profile then stays that way until the schedule next changes it, and the top card says until when. A profile you resume on a day off stays on until work ends on the next working day.
 
 ## Warning before a pause
 
@@ -73,9 +75,9 @@ Before a scheduled pause, a notification offers:
 - **Postpone 30 min:** pause later. You can postpone again at the next warning.
 - **Not today:** keep the profile on until 04:00 the next day, unless a scheduled resume comes first. For a pause planned between midnight and 04:00, it holds until 04:00 the same morning, and always for at least 30 minutes.
 
-The warning comes 10 minutes ahead. To change that or turn it off, tap **Warning before a pause** on the **Schedule** card and choose 5, 10, 15 or 30 minutes, or **Don’t warn**.
+The warning comes 10 minutes ahead. To change that or turn it off, tap **Warning before a pause** on the **Work hours** card and choose 5, 10, 15 or 30 minutes, or **Don’t warn**.
 
-Your saved schedule does not change. On Android 13 and newer, allow notifications when the app asks, or tap **Allow notifications** on the **Schedule** card. Without them the profile pauses on schedule. Power saving can delay the warning.
+Your saved hours do not change. On Android 13 and newer, allow notifications when the app asks, or tap **Allow notifications** on the **Work hours** card. Without them the profile pauses on schedule. Power saving can delay the warning.
 
 ## Quick Settings tile
 
@@ -101,7 +103,7 @@ adb shell "dumpsys package io.github.vyachean.workprofiletoggle | grep MODIFY_QU
 
 **The work profile does not resume on schedule.** Android may require you to unlock it. On Android 11 and newer a scheduled resume does not prompt you, so resume it from the app and unlock.
 
-**The schedule runs late or not at all.** Check that the **Schedule** card does not ask you to **Allow alarms**.
+**The schedule runs late or not at all.** Check that the **Work hours** card does not ask you to **Allow alarms**.
 
 **Android refuses to install an update.** The installed copy was signed with a different key, usually because it is a development build. Uninstall it, then install the release. This clears the selected profile, schedule and permission.
 
