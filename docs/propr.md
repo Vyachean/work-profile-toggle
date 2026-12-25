@@ -18,6 +18,10 @@ If the agent image's Debian release has no `openjdk-17-jdk-headless`, use a newe
 - Comment `/review` on a pull request for a read-only review, and `/fix` to apply its findings.
 - On this project's ProPR installation (checked 2026-12-25), comments on a pull request without a processing label such as `AI` or `propr` are ignored, and adding `!propr` does not help. Without a label, start the command on the ProPR host: `propr task followup <task-id> "/review"`. With a label, ProPR may also treat other comments on that pull request as tasks. Newer ProPR versions may run slash commands without a label.
 
+## Pull requests
+
+`.propr/pr-template.md` has an empty `## run` section, which keeps run details such as the model name out of pull request descriptions. Merge ProPR pull requests with squash and your own commit message, because its commits carry a `ProPR-Agent:` trailer.
+
 ## Network
 
 The setup needs ProPR's default `open` network mode. In `restricted` mode the container only has an HTTP proxy, which `sdkmanager` and Gradle do not pick up.

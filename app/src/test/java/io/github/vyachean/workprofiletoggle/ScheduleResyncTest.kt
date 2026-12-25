@@ -25,9 +25,11 @@ class ScheduleResyncTest {
 
     @Test
     fun handlesBoundaryMissedWhileDeviceWasOff() {
+        // Tuesday 10:00 is inside the active window and the stored expected state is
+        // unchanged, so only the missed-boundary branch applies.
         val fixture = fixture(
-            now = at(day = 3, hour = 10),
-            planned = boundary(day = 2, hour = 18, state = WorkProfileScheduleExpectedState.PAUSED),
+            now = at(day = 6, hour = 10),
+            planned = boundary(day = 5, hour = 18, state = WorkProfileScheduleExpectedState.PAUSED),
             expected = WorkProfileScheduleExpectedState.ACTIVE,
         )
 

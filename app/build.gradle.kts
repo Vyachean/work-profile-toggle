@@ -20,6 +20,18 @@ android {
         versionName = "0.1.5"
     }
 
+    packaging {
+        resources.excludes += setOf("**/*.kotlin_builtins", "DebugProbesKt.bin")
+    }
+
+    androidResources {
+        localeFilters += "en"
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+    }
+
     buildFeatures {
         aidl = true
         buildConfig = true
@@ -50,6 +62,8 @@ android {
 
     buildTypes {
         getByName("release") {
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (providers.gradleProperty("releaseKeystorePath").isPresent) {
                 signingConfig = signingConfigs.getByName("release")
