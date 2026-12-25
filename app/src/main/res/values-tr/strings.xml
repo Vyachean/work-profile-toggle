@@ -3,7 +3,7 @@
     <string name="setup_title">Kurulum</string>
     <string name="setup_required">Kurulum gerekli</string>
     <string name="check_again">Tekrar denetle</string>
-    <string name="schedule_title">Zamanlama</string>
+    <string name="schedule_title">Çalışma saatleri</string>
     <string name="schedule_exact_alarm_missing_description">İş profilini belirlenen saatte açıp kapatmak için zamanlamanın \"Alarmlar ve hatırlatıcılar\" erişimine ihtiyacı var.</string>
     <string name="schedule_exact_alarm_settings_unavailable">Uygulama ayarları açılamadı.</string>
     <string name="copy_schedule_diagnostics">Zamanlama tanılamasını kopyala</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">Bir sonraki zamanlama güncellemesi bekleniyor.</string>
     <string name="home_screen_issue_schedule_disabled">Zamanlama kapalı.</string>
     <string name="home_screen_issue_schedule_incomplete">Zamanlama eksik.</string>
-    <string name="home_screen_issue_schedule_invalid">Devam ve duraklatma saatleri farklı olmalı.</string>
+    <string name="home_screen_issue_schedule_invalid">Başlangıç ve bitiş farklı olmalı.</string>
     <string name="home_screen_issue_selected_profile_missing">Seçilen iş profili artık yok. Başka bir profil seçin.</string>
     <string name="home_screen_issue_work_profile_unavailable">Son zamanlanmış değişiklikte iş profili kullanılamıyordu.</string>
     <string name="home_screen_issue_permission_missing">Son zamanlanmış değişiklikte izin eksikti.</string>
@@ -71,20 +71,13 @@
     <string name="change_profile">Profili değiştir</string>
     <string name="toggle_action">Aç/kapat</string>
     <string name="profile_details">Tanıtıcı: %1$s\nSeri no: %2$s\nSessiz mod: %3$s</string>
-    <string name="schedule_resume_label">Devam</string>
-    <string name="schedule_pause_label">Duraklatma</string>
     <string name="schedule_switch_description">Zamanlamayı kullan</string>
     <string name="schedule_allow_alarms">Alarmlara izin ver</string>
-    <string name="schedule_summary_not_set">Açmak için iki saati de ayarlayın.</string>
-    <string name="schedule_summary_incomplete">İki saati ve en az bir günü ayarlayın.</string>
+    <string name="schedule_summary_not_set">Açmak için başlangıç ve bitişi ayarlayın.</string>
+    <string name="schedule_summary_incomplete">Başlangıç, bitiş ve en az bir gün ayarlayın.</string>
     <string name="schedule_summary_off">Kapalı</string>
-    <string name="schedule_summary_on">Açık</string>
     <string name="schedule_summary_blocked">Alarm erişimi bekleniyor</string>
-    <string name="schedule_summary_next_pause">Duraklatma: %1$s, %2$s</string>
-    <string name="schedule_summary_next_resume">Devam: %1$s, %2$s</string>
-    <string name="schedule_summary_postponed">Duraklatma ertelendi. %1$s</string>
-    <string name="schedule_summary_skipped">Bugün duraklatma yok. %1$s</string>
-    <string name="pause_warning_channel">Duraklatma öncesi uyarı</string>
+    <string name="pause_warning_channel">Bitmeden önce uyar</string>
     <string name="pause_warning_title">İş profili duraklatılacak: %1$s</string>
     <string name="pause_warning_postpone">30 dk ertele</string>
     <string name="pause_warning_skip">Bugün değil</string>
@@ -120,13 +113,7 @@
     <string name="section_expanded">Genişletildi</string>
     <string name="section_collapsed">Daraltıldı</string>
     <string-array name="schedule_day_initials">
-        <item>P</item>
-        <item>S</item>
-        <item>Ç</item>
-        <item>P</item>
-        <item>C</item>
-        <item>C</item>
-        <item>P</item>
+        <item>Pt</item><item>Sa</item><item>Ça</item><item>Pe</item><item>Cu</item><item>Ct</item><item>Pz</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Pazartesi</item>
@@ -143,4 +130,23 @@
     <string name="permission_details_what">Adı MODIFY_QUIET_MODE. Uygulamanın iş profilini duraklatmasını ve devam ettirmesini sağlar. Android bunu sistem uygulamalarına verir, sizin yüklediklerinize vermez.</string>
     <string name="permission_details_limits">Uygulamalarınıza, dosyalarınıza veya mesajlarınıza erişim vermez.</string>
     <string name="permission_details_shizuku">Shizuku, ADB ile bağlı bir bilgisayar gibi komut çalıştırabilen ayrı ve ücretsiz bir uygulamadır. Bu uygulama onu yalnızca izni veren tek bir komut için kullanır. Sonrasında Shizuku’yu durdurabilir veya kaldırabilirsiniz: izin kalır.</string>
+    <string name="work_hours_start">Başlangıç</string>
+    <string name="work_hours_end">Bitiş</string>
+    <string name="work_hours_end_next_day">Bitiş, ertesi gün</string>
+    <string name="work_hours_outside">Bu saatlerin dışında profil duraklatılır.</string>
+    <string name="status_working_until">Çalışma saati, bitiş: %1$s</string>
+    <string name="status_paused_until">Bitiş: %1$s</string>
+    <string name="status_resumed_by_hand_until">Elle açıldı, bitiş: %1$s</string>
+    <string name="status_paused_by_hand_until">Elle duraklatıldı, bitiş: %1$s</string>
+    <string name="status_postponed_until">Duraklatma ertelendi: %1$s</string>
+    <string name="status_skipped_until">Bugün duraklatma yok. Açık, bitiş: %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>Pazartesi</item>
+        <item>Salı</item>
+        <item>Çarşamba</item>
+        <item>Perşembe</item>
+        <item>Cuma</item>
+        <item>Cumartesi</item>
+        <item>Pazar</item>
+    </string-array>
 </resources>

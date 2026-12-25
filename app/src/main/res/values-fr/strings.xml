@@ -3,7 +3,7 @@
     <string name="setup_title">Configuration</string>
     <string name="setup_required">Configuration requise</string>
     <string name="check_again">Vérifier à nouveau</string>
-    <string name="schedule_title">Planning</string>
+    <string name="schedule_title">Heures de travail</string>
     <string name="schedule_exact_alarm_missing_description">Pour basculer le profil professionnel à l\'heure prévue, le planning a besoin de l\'accès « Alarmes et rappels ».</string>
     <string name="schedule_exact_alarm_settings_unavailable">Impossible d\'ouvrir les paramètres de l\'application.</string>
     <string name="copy_schedule_diagnostics">Copier le diagnostic du planning</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">En attente de la prochaine mise à jour du planning.</string>
     <string name="home_screen_issue_schedule_disabled">Le planning est désactivé.</string>
     <string name="home_screen_issue_schedule_incomplete">Le planning est incomplet.</string>
-    <string name="home_screen_issue_schedule_invalid">Les heures de reprise et de pause doivent être différentes.</string>
+    <string name="home_screen_issue_schedule_invalid">Le début et la fin doivent être différents.</string>
     <string name="home_screen_issue_selected_profile_missing">Le profil professionnel choisi n\'existe plus. Choisissez-en un autre.</string>
     <string name="home_screen_issue_work_profile_unavailable">Le profil professionnel était indisponible lors du dernier changement prévu.</string>
     <string name="home_screen_issue_permission_missing">L\'autorisation manquait lors du dernier changement prévu.</string>
@@ -71,20 +71,13 @@
     <string name="change_profile">Changer de profil</string>
     <string name="toggle_action">Basculer</string>
     <string name="profile_details">Identifiant : %1$s\nSérie : %2$s\nMode silencieux : %3$s</string>
-    <string name="schedule_resume_label">Reprise à</string>
-    <string name="schedule_pause_label">Pause à</string>
     <string name="schedule_switch_description">Utiliser le planning</string>
     <string name="schedule_allow_alarms">Autoriser les alarmes</string>
-    <string name="schedule_summary_not_set">Définissez les deux heures pour l\'activer.</string>
-    <string name="schedule_summary_incomplete">Définissez les deux heures et au moins un jour.</string>
+    <string name="schedule_summary_not_set">Indiquez le début et la fin pour l\'activer.</string>
+    <string name="schedule_summary_incomplete">Indiquez le début, la fin et au moins un jour.</string>
     <string name="schedule_summary_off">Désactivé</string>
-    <string name="schedule_summary_on">Activé</string>
     <string name="schedule_summary_blocked">Accès aux alarmes requis</string>
-    <string name="schedule_summary_next_pause">Pause : %1$s, %2$s</string>
-    <string name="schedule_summary_next_resume">Reprise : %1$s, %2$s</string>
-    <string name="schedule_summary_postponed">Pause reportée. %1$s</string>
-    <string name="schedule_summary_skipped">Pas de pause aujourd\'hui. %1$s</string>
-    <string name="pause_warning_channel">Alerte avant une pause</string>
+    <string name="pause_warning_channel">Prévenir avant la fin</string>
     <string name="pause_warning_title">Le profil professionnel sera mis en pause à %1$s</string>
     <string name="pause_warning_postpone">Reporter de 30 min</string>
     <string name="pause_warning_skip">Pas aujourd\'hui</string>
@@ -120,13 +113,7 @@
     <string name="section_expanded">Développé</string>
     <string name="section_collapsed">Réduit</string>
     <string-array name="schedule_day_initials">
-        <item>L</item>
-        <item>M</item>
-        <item>M</item>
-        <item>J</item>
-        <item>V</item>
-        <item>S</item>
-        <item>D</item>
+        <item>Lu</item><item>Ma</item><item>Me</item><item>Je</item><item>Ve</item><item>Sa</item><item>Di</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Lundi</item>
@@ -143,4 +130,23 @@
     <string name="permission_details_what">Elle s\'appelle MODIFY_QUIET_MODE et permet à l\'application de mettre en pause et de reprendre votre profil professionnel. Android la donne aux applications système, pas à celles que vous installez.</string>
     <string name="permission_details_limits">Elle ne donne accès ni à vos applications, ni à vos fichiers, ni à vos messages.</string>
     <string name="permission_details_shizuku">Shizuku est une application gratuite distincte qui peut exécuter des commandes comme un ordinateur connecté en ADB. Cette application s\'en sert pour une seule commande, qui accorde l\'autorisation. Ensuite, vous pouvez arrêter ou désinstaller Shizuku : l\'autorisation reste.</string>
+    <string name="work_hours_start">Début</string>
+    <string name="work_hours_end">Fin</string>
+    <string name="work_hours_end_next_day">Fin, le lendemain</string>
+    <string name="work_hours_outside">En dehors de ces heures, le profil est en pause.</string>
+    <string name="status_working_until">Heures de travail jusqu\'à %1$s</string>
+    <string name="status_paused_until">Jusqu\'à %1$s</string>
+    <string name="status_resumed_by_hand_until">Réactivé à la main jusqu\'à %1$s</string>
+    <string name="status_paused_by_hand_until">Mis en pause à la main jusqu\'à %1$s</string>
+    <string name="status_postponed_until">Pause reportée à %1$s</string>
+    <string name="status_skipped_until">Pas de pause aujourd\'hui. Actif jusqu\'à %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>lundi</item>
+        <item>mardi</item>
+        <item>mercredi</item>
+        <item>jeudi</item>
+        <item>vendredi</item>
+        <item>samedi</item>
+        <item>dimanche</item>
+    </string-array>
 </resources>

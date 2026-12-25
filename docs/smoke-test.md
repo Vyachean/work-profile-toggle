@@ -53,7 +53,7 @@ For a fresh install, install without `-r` and complete profile selection and per
 2. Increase system font size and confirm that cards, labels, values, and actions remain usable.
 3. Check system light appearance.
 4. Check system dark appearance.
-5. Confirm that the primary action, the Schedule card, the permission card when shown, and the Diagnostics button remain visible and understandable.
+5. Confirm that the primary action, the **Work hours** card, the permission card when shown, and the Diagnostics button remain visible and understandable.
 6. Confirm that long active-day text and next-action text do not make essential actions unreachable.
 
 ## Setup and profile selection
@@ -90,7 +90,7 @@ For a fresh install, install without `-r` and complete profile selection and per
 ## Schedule editor
 
 1. Set Resume time, Pause time, and Active days.
-2. Confirm that all three saved values are visible in the Schedule card.
+2. Confirm that all three saved values are visible in the **Work hours** card.
 3. Confirm that Resume time represents the start of the active interval and Pause time represents its end.
 4. Enable the schedule.
 5. Confirm that the card shows the enabled state and expected next action.
@@ -129,7 +129,7 @@ The Home screen's **Next action** is calculated from the saved schedule and curr
 
    The exact command and effect can vary by Android or OEM version. Use system settings when the app-op command is unsupported.
 
-3. Confirm that the Schedule card reports missing access and shows the settings action.
+3. Confirm that the **Work hours** card reports missing access and shows the settings action.
 4. Enable the schedule and confirm that it is reported as blocked rather than silently scheduled inexactly.
 5. Inspect `dumpsys alarm` and confirm that no work-profile boundary alarm is registered while the schedule is blocked.
 6. Open settings from the app and grant access.
@@ -236,6 +236,10 @@ A release is accepted when:
 - Diagnostics remains useful and copied schedule diagnostics exclude profile identifiers;
 - the recorded test result contains the device and software context needed to reproduce failures.
 
+## Work hours
+
+With the profile on, set hours that do not include now and check that it is paused at once; set hours that include now and check that it resumes, with the unlock screen if it has its own lock. Pause and resume by hand and check the time named under the status.
+
 ## Pause warning
 
-Set a pause 12 minutes ahead. Check that the warning arrives about 10 minutes before it, that **Postpone 30 min** and **Not today** move the pause and are shown in the Schedule card, and that a postponed pause survives a reboot. Change **Warning before a pause** to 5 minutes and then to **Don’t warn**, and check that the warning follows. Check the time picker in light and dark theme and after rotating the phone.
+Set a pause 12 minutes ahead. Check that the warning arrives about 10 minutes before it, that **Postpone 30 min** and **Not today** move the pause and are shown in the status card, and that a postponed pause survives a reboot. Change **Warn before the end** to 5 minutes and then to **Don’t warn**, and check that the warning follows. Check the time picker in light and dark theme and after rotating the phone.

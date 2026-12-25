@@ -3,7 +3,7 @@
     <string name="setup_title">セットアップ</string>
     <string name="setup_required">セットアップが必要です</string>
     <string name="check_again">再確認</string>
-    <string name="schedule_title">スケジュール</string>
+    <string name="schedule_title">勤務時間</string>
     <string name="schedule_exact_alarm_missing_description">指定した時刻に仕事用プロファイルを切り替えるには、「アラームとリマインダー」の権限が必要です。</string>
     <string name="schedule_exact_alarm_settings_unavailable">アプリの設定を開けませんでした。</string>
     <string name="copy_schedule_diagnostics">スケジュールの診断情報をコピー</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">次のスケジュール更新を待っています。</string>
     <string name="home_screen_issue_schedule_disabled">スケジュールはオフです。</string>
     <string name="home_screen_issue_schedule_incomplete">スケジュールの設定が不完全です。</string>
-    <string name="home_screen_issue_schedule_invalid">再開と一時停止の時刻は別にしてください。</string>
+    <string name="home_screen_issue_schedule_invalid">開始と終了は別の時刻にしてください。</string>
     <string name="home_screen_issue_selected_profile_missing">選択した仕事用プロファイルがなくなりました。別のものを選んでください。</string>
     <string name="home_screen_issue_work_profile_unavailable">前回の予定の切り替え時に仕事用プロファイルを利用できませんでした。</string>
     <string name="home_screen_issue_permission_missing">前回の予定の切り替え時に権限がありませんでした。</string>
@@ -71,20 +71,13 @@
     <string name="change_profile">プロファイルを変更</string>
     <string name="toggle_action">切り替え</string>
     <string name="profile_details">ハンドル: %1$s\nシリアル: %2$s\nQuiet mode: %3$s</string>
-    <string name="schedule_resume_label">再開時刻</string>
-    <string name="schedule_pause_label">一時停止時刻</string>
     <string name="schedule_switch_description">スケジュールを使う</string>
     <string name="schedule_allow_alarms">アラームを許可</string>
-    <string name="schedule_summary_not_set">両方の時刻を設定するとオンにできます。</string>
-    <string name="schedule_summary_incomplete">両方の時刻と曜日を1つ以上設定してください。</string>
+    <string name="schedule_summary_not_set">開始と終了を設定するとオンにできます。</string>
+    <string name="schedule_summary_incomplete">開始、終了と曜日を1つ以上設定してください。</string>
     <string name="schedule_summary_off">オフ</string>
-    <string name="schedule_summary_on">オン</string>
     <string name="schedule_summary_blocked">アラームの権限待ち</string>
-    <string name="schedule_summary_next_pause">次の一時停止: %1$s %2$s</string>
-    <string name="schedule_summary_next_resume">次の再開: %1$s %2$s</string>
-    <string name="schedule_summary_postponed">一時停止を延期しました。%1$s</string>
-    <string name="schedule_summary_skipped">今日は一時停止しません。%1$s</string>
-    <string name="pause_warning_channel">一時停止の事前通知</string>
+    <string name="pause_warning_channel">終了前に通知</string>
     <string name="pause_warning_title">仕事用プロファイルは%1$sに一時停止します</string>
     <string name="pause_warning_postpone">30分延期</string>
     <string name="pause_warning_skip">今日はしない</string>
@@ -143,4 +136,23 @@
     <string name="permission_details_what">MODIFY_QUIET_MODEという権限で、アプリが仕事用プロファイルの一時停止と再開をできるようになります。Androidはこれをシステムアプリに与え、インストールしたアプリには与えません。</string>
     <string name="permission_details_limits">アプリ、ファイル、メッセージにはアクセスできません。</string>
     <string name="permission_details_shizuku">Shizukuは別の無料アプリで、ADBで接続したパソコンと同じようにコマンドを実行できます。このアプリは権限を付与するコマンド1つにだけ使います。その後はShizukuを停止・削除しても権限は残ります。</string>
+    <string name="work_hours_start">開始</string>
+    <string name="work_hours_end">終了</string>
+    <string name="work_hours_end_next_day">終了（翌日）</string>
+    <string name="work_hours_outside">この時間外はプロファイルが一時停止します。</string>
+    <string name="status_working_until">勤務時間は%1$sまで</string>
+    <string name="status_paused_until">%1$sまで</string>
+    <string name="status_resumed_by_hand_until">手動で再開中（%1$sまで）</string>
+    <string name="status_paused_by_hand_until">手動で一時停止中（%1$sまで）</string>
+    <string name="status_postponed_until">一時停止を%1$sに延期しました</string>
+    <string name="status_skipped_until">今日は一時停止しません。%1$sまで有効</string>
+    <string-array name="schedule_day_names_until">
+        <item>月曜日</item>
+        <item>火曜日</item>
+        <item>水曜日</item>
+        <item>木曜日</item>
+        <item>金曜日</item>
+        <item>土曜日</item>
+        <item>日曜日</item>
+    </string-array>
 </resources>

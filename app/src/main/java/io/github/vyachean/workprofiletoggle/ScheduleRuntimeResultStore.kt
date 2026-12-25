@@ -65,6 +65,13 @@ internal class ScheduleRuntimeResultStore(
         }
     }
 
+    /** Forgets why a scheduled change failed. A failure to plan the next alarm stays. */
+    fun clearActionFailure() {
+        val result = load() ?: return
+        if (result.failureCategory == null || result.nextBoundary == null) return
+        save(result.copy(failureCategory = null))
+    }
+
     fun clear() {
         keyValueStore.edit {
             remove(PREF_SCHEDULE_RUNTIME_TRIGGER_TIME)

@@ -3,7 +3,7 @@
     <string name="setup_title">सेटअप</string>
     <string name="setup_required">सेटअप ज़रूरी है</string>
     <string name="check_again">फिर से जाँचें</string>
-    <string name="schedule_title">शेड्यूल</string>
+    <string name="schedule_title">काम के घंटे</string>
     <string name="schedule_exact_alarm_missing_description">तय समय पर वर्क प्रोफ़ाइल बदलने के लिए शेड्यूल को \"अलार्म और रिमाइंडर\" की अनुमति चाहिए।</string>
     <string name="schedule_exact_alarm_settings_unavailable">ऐप की सेटिंग नहीं खुल सकी।</string>
     <string name="copy_schedule_diagnostics">शेड्यूल की जाँच रिपोर्ट कॉपी करें</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">शेड्यूल के अगले अपडेट का इंतज़ार है।</string>
     <string name="home_screen_issue_schedule_disabled">शेड्यूल बंद है।</string>
     <string name="home_screen_issue_schedule_incomplete">शेड्यूल अधूरा है।</string>
-    <string name="home_screen_issue_schedule_invalid">चालू करने और रोकने का समय अलग होना चाहिए।</string>
+    <string name="home_screen_issue_schedule_invalid">शुरू और खत्म होने का समय अलग होना चाहिए।</string>
     <string name="home_screen_issue_selected_profile_missing">चुनी गई वर्क प्रोफ़ाइल अब मौजूद नहीं है। कोई दूसरी चुनें।</string>
     <string name="home_screen_issue_work_profile_unavailable">पिछले तय बदलाव के समय वर्क प्रोफ़ाइल उपलब्ध नहीं थी।</string>
     <string name="home_screen_issue_permission_missing">पिछले तय बदलाव के समय अनुमति नहीं थी।</string>
@@ -71,20 +71,13 @@
     <string name="change_profile">प्रोफ़ाइल बदलें</string>
     <string name="toggle_action">चालू/बंद</string>
     <string name="profile_details">हैंडल: %1$s\nसीरियल: %2$s\nशांत मोड: %3$s</string>
-    <string name="schedule_resume_label">चालू करने का समय</string>
-    <string name="schedule_pause_label">रोकने का समय</string>
     <string name="schedule_switch_description">शेड्यूल चलाएँ</string>
     <string name="schedule_allow_alarms">अलार्म की अनुमति दें</string>
-    <string name="schedule_summary_not_set">चालू करने के लिए दोनों समय चुनें।</string>
-    <string name="schedule_summary_incomplete">दोनों समय और कम से कम एक दिन चुनें।</string>
+    <string name="schedule_summary_not_set">चालू करने के लिए शुरू और खत्म होने का समय चुनें।</string>
+    <string name="schedule_summary_incomplete">शुरू, खत्म और कम से कम एक दिन चुनें।</string>
     <string name="schedule_summary_off">बंद</string>
-    <string name="schedule_summary_on">चालू</string>
     <string name="schedule_summary_blocked">अलार्म की अनुमति का इंतज़ार</string>
-    <string name="schedule_summary_next_pause">अगली बार रुकेगी: %1$s, %2$s</string>
-    <string name="schedule_summary_next_resume">अगली बार चालू होगी: %1$s, %2$s</string>
-    <string name="schedule_summary_postponed">रोकना टाल दिया गया। %1$s</string>
-    <string name="schedule_summary_skipped">आज नहीं रुकेगी। %1$s</string>
-    <string name="pause_warning_channel">रोकने से पहले चेतावनी</string>
+    <string name="pause_warning_channel">खत्म होने से पहले चेतावनी</string>
     <string name="pause_warning_title">वर्क प्रोफ़ाइल %1$s पर रुकेगी</string>
     <string name="pause_warning_postpone">30 मिनट टालें</string>
     <string name="pause_warning_skip">आज नहीं</string>
@@ -120,13 +113,7 @@
     <string name="section_expanded">खुला है</string>
     <string name="section_collapsed">बंद है</string>
     <string-array name="schedule_day_initials">
-        <item>सो</item>
-        <item>मं</item>
-        <item>बु</item>
-        <item>गु</item>
-        <item>शु</item>
-        <item>श</item>
-        <item>र</item>
+        <item>सोम</item><item>मंगल</item><item>बुध</item><item>गुरु</item><item>शुक्र</item><item>शनि</item><item>रवि</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>सोमवार</item>
@@ -143,4 +130,23 @@
     <string name="permission_details_what">इसका नाम MODIFY_QUIET_MODE है। इससे ऐप वर्क प्रोफ़ाइल को रोक और चालू कर सकता है। Android यह अनुमति सिस्टम ऐप को देता है, आपके इंस्टॉल किए ऐप को नहीं।</string>
     <string name="permission_details_limits">इससे आपके ऐप, फ़ाइलों या मैसेज तक कोई पहुँच नहीं मिलती।</string>
     <string name="permission_details_shizuku">Shizuku एक अलग मुफ़्त ऐप है जो ADB से जुड़े कंप्यूटर की तरह कमांड चला सकता है। यह ऐप अनुमति देने वाली सिर्फ़ एक कमांड के लिए उसका इस्तेमाल करता है। इसके बाद आप Shizuku बंद कर सकते हैं या हटा सकते हैं, अनुमति बनी रहती है।</string>
+    <string name="work_hours_start">शुरू</string>
+    <string name="work_hours_end">खत्म</string>
+    <string name="work_hours_end_next_day">खत्म, अगले दिन</string>
+    <string name="work_hours_outside">इन घंटों के बाहर प्रोफ़ाइल रुकी रहती है।</string>
+    <string name="status_working_until">%1$s तक काम का समय</string>
+    <string name="status_paused_until">%1$s तक</string>
+    <string name="status_resumed_by_hand_until">%1$s तक हाथ से चालू</string>
+    <string name="status_paused_by_hand_until">%1$s तक हाथ से रोकी गई</string>
+    <string name="status_postponed_until">रोकना %1$s तक टाला गया</string>
+    <string name="status_skipped_until">आज नहीं रुकेगी। %1$s तक चालू</string>
+    <string-array name="schedule_day_names_until">
+        <item>सोमवार</item>
+        <item>मंगलवार</item>
+        <item>बुधवार</item>
+        <item>गुरुवार</item>
+        <item>शुक्रवार</item>
+        <item>शनिवार</item>
+        <item>रविवार</item>
+    </string-array>
 </resources>

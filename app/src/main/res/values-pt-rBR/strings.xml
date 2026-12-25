@@ -3,7 +3,7 @@
     <string name="setup_title">Configuração</string>
     <string name="setup_required">Configuração necessária</string>
     <string name="check_again">Verificar de novo</string>
-    <string name="schedule_title">Programação</string>
+    <string name="schedule_title">Horário de trabalho</string>
     <string name="schedule_exact_alarm_missing_description">Para alternar o perfil de trabalho no horário definido, a programação precisa do acesso \"Alarmes e lembretes\".</string>
     <string name="schedule_exact_alarm_settings_unavailable">Não foi possível abrir as configurações do app.</string>
     <string name="copy_schedule_diagnostics">Copiar diagnóstico da programação</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">Aguardando a próxima atualização da programação.</string>
     <string name="home_screen_issue_schedule_disabled">A programação está desativada.</string>
     <string name="home_screen_issue_schedule_incomplete">A programação está incompleta.</string>
-    <string name="home_screen_issue_schedule_invalid">Os horários de ativação e pausa precisam ser diferentes.</string>
+    <string name="home_screen_issue_schedule_invalid">O início e o fim precisam ser diferentes.</string>
     <string name="home_screen_issue_selected_profile_missing">O perfil de trabalho selecionado não existe mais. Escolha outro.</string>
     <string name="home_screen_issue_work_profile_unavailable">O perfil de trabalho estava indisponível na última mudança programada.</string>
     <string name="home_screen_issue_permission_missing">A permissão estava ausente na última mudança programada.</string>
@@ -71,20 +71,13 @@
     <string name="change_profile">Trocar de perfil</string>
     <string name="toggle_action">Alternar</string>
     <string name="profile_details">Identificador: %1$s\nSérie: %2$s\nModo silencioso: %3$s</string>
-    <string name="schedule_resume_label">Ativar às</string>
-    <string name="schedule_pause_label">Pausar às</string>
     <string name="schedule_switch_description">Usar programação</string>
     <string name="schedule_allow_alarms">Permitir alarmes</string>
-    <string name="schedule_summary_not_set">Defina os dois horários para ativar.</string>
-    <string name="schedule_summary_incomplete">Defina os dois horários e ao menos um dia.</string>
+    <string name="schedule_summary_not_set">Defina o início e o fim para ativar.</string>
+    <string name="schedule_summary_incomplete">Defina o início, o fim e pelo menos um dia.</string>
     <string name="schedule_summary_off">Desativada</string>
-    <string name="schedule_summary_on">Ativada</string>
     <string name="schedule_summary_blocked">Falta acesso a alarmes</string>
-    <string name="schedule_summary_next_pause">Pausa: %1$s, %2$s</string>
-    <string name="schedule_summary_next_resume">Ativação: %1$s, %2$s</string>
-    <string name="schedule_summary_postponed">Pausa adiada. %1$s</string>
-    <string name="schedule_summary_skipped">Sem pausa hoje. %1$s</string>
-    <string name="pause_warning_channel">Aviso antes de uma pausa</string>
+    <string name="pause_warning_channel">Avisar antes do fim</string>
     <string name="pause_warning_title">O perfil de trabalho será pausado às %1$s</string>
     <string name="pause_warning_postpone">Adiar 30 min</string>
     <string name="pause_warning_skip">Hoje não</string>
@@ -120,13 +113,7 @@
     <string name="section_expanded">Expandido</string>
     <string name="section_collapsed">Recolhido</string>
     <string-array name="schedule_day_initials">
-        <item>S</item>
-        <item>T</item>
-        <item>Q</item>
-        <item>Q</item>
-        <item>S</item>
-        <item>S</item>
-        <item>D</item>
+        <item>Sg</item><item>Te</item><item>Qa</item><item>Qi</item><item>Sx</item><item>Sá</item><item>Do</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Segunda-feira</item>
@@ -143,4 +130,23 @@
     <string name="permission_details_what">Ela se chama MODIFY_QUIET_MODE e permite ao app pausar e ativar o perfil de trabalho. O Android a dá a apps do sistema, não aos que você instala.</string>
     <string name="permission_details_limits">Ela não dá acesso aos seus apps, arquivos ou mensagens.</string>
     <string name="permission_details_shizuku">O Shizuku é um app gratuito à parte que executa comandos como um computador conectado por ADB. Este app o usa para um único comando, que concede a permissão. Depois você pode parar ou desinstalar o Shizuku: a permissão continua.</string>
+    <string name="work_hours_start">Início</string>
+    <string name="work_hours_end">Fim</string>
+    <string name="work_hours_end_next_day">Fim, dia seguinte</string>
+    <string name="work_hours_outside">Fora desse horário o perfil fica pausado.</string>
+    <string name="status_working_until">Horário de trabalho até %1$s</string>
+    <string name="status_paused_until">Até %1$s</string>
+    <string name="status_resumed_by_hand_until">Ativado manualmente até %1$s</string>
+    <string name="status_paused_by_hand_until">Pausado manualmente até %1$s</string>
+    <string name="status_postponed_until">Pausa adiada para %1$s</string>
+    <string name="status_skipped_until">Sem pausa hoje. Ativo até %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>segunda-feira</item>
+        <item>terça-feira</item>
+        <item>quarta-feira</item>
+        <item>quinta-feira</item>
+        <item>sexta-feira</item>
+        <item>sábado</item>
+        <item>domingo</item>
+    </string-array>
 </resources>

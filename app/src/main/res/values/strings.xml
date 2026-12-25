@@ -4,7 +4,7 @@
     <string name="setup_title">Setup</string>
     <string name="setup_required">Setup required</string>
     <string name="check_again">Check again</string>
-    <string name="schedule_title">Schedule</string>
+    <string name="schedule_title">Work hours</string>
     <string name="schedule_exact_alarm_missing_description">Automatic scheduling needs Alarms &amp; reminders access to switch the work profile at the configured time.</string>
     <string name="schedule_exact_alarm_settings_unavailable">Could not open app settings.</string>
     <string name="copy_schedule_diagnostics">Copy schedule diagnostics</string>
@@ -53,7 +53,7 @@
     <string name="home_screen_issue_pending">Waiting for the next schedule update.</string>
     <string name="home_screen_issue_schedule_disabled">The schedule is off.</string>
     <string name="home_screen_issue_schedule_incomplete">The schedule is incomplete.</string>
-    <string name="home_screen_issue_schedule_invalid">Resume and pause time must be different.</string>
+    <string name="home_screen_issue_schedule_invalid">Start and end must be different.</string>
     <string name="home_screen_issue_selected_profile_missing">The selected work profile is gone. Choose another one.</string>
     <string name="home_screen_issue_work_profile_unavailable">The work profile was unavailable at the last scheduled change.</string>
     <string name="home_screen_issue_permission_missing">The permission was missing at the last scheduled change.</string>
@@ -74,20 +74,13 @@
     <string name="change_profile">Change profile</string>
     <string name="toggle_action">Toggle</string>
     <string name="profile_details">Handle: %1$s\nSerial: %2$s\nQuiet mode: %3$s</string>
-    <string name="schedule_resume_label">Resume at</string>
-    <string name="schedule_pause_label">Pause at</string>
     <string name="schedule_switch_description">Run schedule</string>
     <string name="schedule_allow_alarms">Allow alarms</string>
-    <string name="schedule_summary_not_set">Set both times to turn it on.</string>
-    <string name="schedule_summary_incomplete">Set both times and at least one day.</string>
+    <string name="schedule_summary_not_set">Set the start and end to turn it on.</string>
+    <string name="schedule_summary_incomplete">Set the start, the end and at least one day.</string>
     <string name="schedule_summary_off">Off</string>
-    <string name="schedule_summary_on">On</string>
     <string name="schedule_summary_blocked">Waiting for alarm access</string>
-    <string name="schedule_summary_next_pause">Pauses %1$s at %2$s</string>
-    <string name="schedule_summary_next_resume">Resumes %1$s at %2$s</string>
-    <string name="schedule_summary_postponed">Pause postponed. %1$s</string>
-    <string name="schedule_summary_skipped">No pause today. %1$s</string>
-    <string name="pause_warning_channel">Warning before a pause</string>
+    <string name="pause_warning_channel">Warn before the end</string>
     <string name="pause_warning_title">Work profile pauses at %1$s</string>
     <string name="pause_warning_postpone">Postpone 30 min</string>
     <string name="pause_warning_skip">Not today</string>
@@ -96,7 +89,7 @@
     <string name="clear_schedule_title">Clear schedule?</string>
     <string name="clear_schedule_description">Times and days will be removed. The work profile stays as it is now.</string>
     <string-array name="schedule_day_initials">
-        <item>M</item><item>T</item><item>W</item><item>T</item><item>F</item><item>S</item><item>S</item>
+        <item>Mo</item><item>Tu</item><item>We</item><item>Th</item><item>Fr</item><item>Sa</item><item>Su</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Monday</item><item>Tuesday</item><item>Wednesday</item><item>Thursday</item><item>Friday</item><item>Saturday</item><item>Sunday</item>
@@ -137,4 +130,17 @@
     <string name="permission_details_what">It is called MODIFY_QUIET_MODE and lets the app pause and resume your work profile. Android gives it to system apps, not to apps you install.</string>
     <string name="permission_details_limits">It gives no access to your apps, files or messages.</string>
     <string name="permission_details_shizuku">Shizuku is a free separate app that can run commands as a computer connected over ADB can. This app uses it for one command, which grants this permission. After that you can stop or remove Shizuku: the permission stays.</string>
+    <string name="work_hours_start">Start</string>
+    <string name="work_hours_end">End</string>
+    <string name="work_hours_end_next_day">End, next day</string>
+    <string name="work_hours_outside">Outside these hours the profile is paused.</string>
+    <string name="status_working_until">Work hours until %1$s</string>
+    <string name="status_paused_until">Until %1$s</string>
+    <string name="status_resumed_by_hand_until">Resumed by hand until %1$s</string>
+    <string name="status_paused_by_hand_until">Paused by hand until %1$s</string>
+    <string name="status_postponed_until">Pause postponed until %1$s</string>
+    <string name="status_skipped_until">No pause today. On until %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>Monday</item><item>Tuesday</item><item>Wednesday</item><item>Thursday</item><item>Friday</item><item>Saturday</item><item>Sunday</item>
+    </string-array>
 </resources>

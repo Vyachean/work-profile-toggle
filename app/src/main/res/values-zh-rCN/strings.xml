@@ -3,7 +3,7 @@
     <string name="setup_title">设置</string>
     <string name="setup_required">需要设置</string>
     <string name="check_again">重新检查</string>
-    <string name="schedule_title">定时</string>
+    <string name="schedule_title">工作时间</string>
     <string name="schedule_exact_alarm_missing_description">要在设定时间自动切换工作资料，定时功能需要“闹钟和提醒”权限。</string>
     <string name="schedule_exact_alarm_settings_unavailable">无法打开应用设置。</string>
     <string name="copy_schedule_diagnostics">复制定时诊断信息</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">正在等待下一次定时更新。</string>
     <string name="home_screen_issue_schedule_disabled">定时已关闭。</string>
     <string name="home_screen_issue_schedule_incomplete">定时设置不完整。</string>
-    <string name="home_screen_issue_schedule_invalid">恢复时间和暂停时间不能相同。</string>
+    <string name="home_screen_issue_schedule_invalid">开始和结束时间不能相同。</string>
     <string name="home_screen_issue_selected_profile_missing">所选工作资料已不存在，请另选一个。</string>
     <string name="home_screen_issue_work_profile_unavailable">上次定时切换时工作资料不可用。</string>
     <string name="home_screen_issue_permission_missing">上次定时切换时缺少权限。</string>
@@ -71,20 +71,13 @@
     <string name="change_profile">更换工作资料</string>
     <string name="toggle_action">切换</string>
     <string name="profile_details">句柄：%1$s\n序列号：%2$s\n静默模式：%3$s</string>
-    <string name="schedule_resume_label">恢复时间</string>
-    <string name="schedule_pause_label">暂停时间</string>
     <string name="schedule_switch_description">启用定时</string>
     <string name="schedule_allow_alarms">允许闹钟</string>
-    <string name="schedule_summary_not_set">设置好两个时间即可开启。</string>
-    <string name="schedule_summary_incomplete">请设置两个时间并至少选择一天。</string>
+    <string name="schedule_summary_not_set">设置开始和结束时间后即可开启。</string>
+    <string name="schedule_summary_incomplete">请设置开始、结束时间和至少一天。</string>
     <string name="schedule_summary_off">已关闭</string>
-    <string name="schedule_summary_on">已开启</string>
     <string name="schedule_summary_blocked">等待闹钟权限</string>
-    <string name="schedule_summary_next_pause">下次暂停：%1$s %2$s</string>
-    <string name="schedule_summary_next_resume">下次恢复：%1$s %2$s</string>
-    <string name="schedule_summary_postponed">暂停已推迟。%1$s</string>
-    <string name="schedule_summary_skipped">今天不暂停。%1$s</string>
-    <string name="pause_warning_channel">暂停前提醒</string>
+    <string name="pause_warning_channel">结束前提醒</string>
     <string name="pause_warning_title">工作资料将于 %1$s 暂停</string>
     <string name="pause_warning_postpone">推迟 30 分钟</string>
     <string name="pause_warning_skip">今天不暂停</string>
@@ -120,13 +113,7 @@
     <string name="section_expanded">已展开</string>
     <string name="section_collapsed">已收起</string>
     <string-array name="schedule_day_initials">
-        <item>一</item>
-        <item>二</item>
-        <item>三</item>
-        <item>四</item>
-        <item>五</item>
-        <item>六</item>
-        <item>日</item>
+        <item>周一</item><item>周二</item><item>周三</item><item>周四</item><item>周五</item><item>周六</item><item>周日</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>星期一</item>
@@ -143,4 +130,23 @@
     <string name="permission_details_what">它叫 MODIFY_QUIET_MODE，让应用可以暂停和恢复工作资料。Android 只把它给系统应用，不给您安装的应用。</string>
     <string name="permission_details_limits">它不会让应用访问您的应用、文件或消息。</string>
     <string name="permission_details_shizuku">Shizuku 是另一款免费应用，能像通过 ADB 连接的电脑一样执行命令。本应用只用它执行一条授予该权限的命令。之后可以停止或卸载 Shizuku，权限依然保留。</string>
+    <string name="work_hours_start">开始</string>
+    <string name="work_hours_end">结束</string>
+    <string name="work_hours_end_next_day">结束（次日）</string>
+    <string name="work_hours_outside">此时间段之外，工作资料会暂停。</string>
+    <string name="status_working_until">工作时间至 %1$s</string>
+    <string name="status_paused_until">至 %1$s</string>
+    <string name="status_resumed_by_hand_until">已手动恢复，至 %1$s</string>
+    <string name="status_paused_by_hand_until">已手动暂停，至 %1$s</string>
+    <string name="status_postponed_until">暂停已推迟至 %1$s</string>
+    <string name="status_skipped_until">今天不暂停，开启至 %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>星期一</item>
+        <item>星期二</item>
+        <item>星期三</item>
+        <item>星期四</item>
+        <item>星期五</item>
+        <item>星期六</item>
+        <item>星期日</item>
+    </string-array>
 </resources>

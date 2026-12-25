@@ -18,8 +18,8 @@ The feature is not a generic automation engine. It decides whether the selected 
 
 The user configures:
 
-- **Resume time** — when the profile should become active;
-- **Pause time** — when the profile should become paused;
+- **Start** (resume time) — when work starts and the profile becomes active;
+- **End** (pause time) — when work ends and the profile becomes paused;
 - **Active days** — days on which the active interval begins;
 - schedule enabled or disabled.
 
@@ -30,7 +30,7 @@ inside configured work hours  -> work profile active
 outside configured work hours -> work profile paused
 ```
 
-Manual Pause and Resume remain available. The schedule runtime reconciles state at the next boundary and reports when it could not apply the expected state.
+The switch applies the expected state at once. A change of hours or days is applied two seconds after the last edit, or when the screen is left, and only if it changes the state the schedule asks for right now; otherwise a choice made by hand stays. Both need the next boundary to be planned. Hours that start and end at the same time, or have no day chosen, are not saved: the previous ones keep running until the edit is completed. An alarm or a successful action by hand ends the waiting, so a later apply cannot undo it. Edits finished off screen never ask to unlock the profile. A change made on the screen may show the unlock screen. Manual Pause and Resume remain available, and the status card says until when the profile stays as it is.
 
 ## Implemented runtime model
 
@@ -101,7 +101,7 @@ Setup and blocking behavior:
 - On Android versions where exact-alarm access is not required, planning can proceed without extra user action.
 - On Android versions where access is required, the app checks `canScheduleExactAlarms()` before scheduling.
 - If access is missing, the app does not schedule the boundary and records `EXACT_ALARM_ACCESS_MISSING`.
-- The Compose Schedule card shows the access state and a settings action for configured schedules.
+- The **Work hours** card shows the access state and a settings action for configured schedules.
 - An enabled configured schedule is shown as blocked while access is missing.
 - The app refreshes planning after returning from settings and after exact-alarm access change broadcasts.
 
@@ -136,7 +136,7 @@ When the app regains control after reboot, app update, a time or timezone change
 - if the planned boundary time has passed, or the expected state differs from the one planned, the selected profile is reconciled immediately and the next boundary is planned;
 - otherwise the alarm for the same boundary is registered again and the last boundary result is kept.
 
-A force stop cancels alarms until the app is opened or the device restarts. Saving or enabling a schedule does not change the profile until the next boundary, except for a pause that was postponed and then edited away (see [Warning and postponing](#warning-and-postponing)).
+A force stop cancels alarms until the app is opened or the device restarts. Updating the app does not by itself change the profile.
 
 An unexpected error while reconciling is recorded as a runtime exception and does not stop planning of the next boundary.
 
@@ -151,8 +151,9 @@ If an alarm was lost and a boundary passed, opening the app applies the schedule
 Baseline rule:
 
 - Manual Pause or Resume changes the current state immediately.
-- The next schedule boundary may override that manual state according to the configured schedule.
-- The Home screen communicates the next scheduled boundary so the behavior is predictable.
+- The next boundary that asks for the other state overrides the manual one. A boundary that asks for the state the profile is already in changes nothing.
+- The status card names that time.
+- A profile resumed by hand within the warning time before a pause gets the warning.
 
 Postponing from the warning is the only way to override a future boundary. See [Warning and postponing](#warning-and-postponing).
 
@@ -163,11 +164,13 @@ Before a scheduled pause (10 minutes by default; the user can choose 5, 15 or 30
 - **Postpone 30 min** moves this pause 30 minutes later. It can be used again on the next warning.
 - **Not today** keeps the profile on until 04:00 after the day of the pause, a pause planned at or before 04:00 counting for the previous day, and for at least 30 minutes. It is then paused without a warning, or stays on if a scheduled resume comes first.
 
-The saved schedule does not change. The moved pause is stored next to it, so it survives a reboot, an app update and resynchronization, and it is shown in the Schedule card. A pause moved to or past the next resume is dropped. Turning off or clearing the schedule discards it. An edit that keeps the planned pause keeps it too; any other edit discards it, and if the planned time has passed and the new schedule wants the profile paused, it is paused at once. A time zone change that moves the planned pause off the schedule discards it too.
+The saved schedule does not change. The moved pause is stored next to it, so it survives a reboot, an app update and resynchronization, and it is shown in the status card. A pause moved to or past the next resume is dropped. Turning off or clearing the schedule discards it. An edit that keeps the planned pause keeps it too; any other edit discards it and applies the new hours at once. A time zone change that moves the planned pause off the schedule discards it too.
 
 A swiped warning is not shown again for the same pause.
 
-The warning needs notification permission on Android 13 and newer. The app asks when the schedule is turned on, and the Schedule card offers it again while it is missing. Without it the profile is paused on schedule as before. No warning is shown if the profile is already paused or the permission to switch it is missing.
+The warning needs notification permission on Android 13 and newer. The app asks when the schedule is turned on, and the **Work hours** card offers it again while it is missing. Without it the profile is paused on schedule as before. No warning is shown if the profile is already paused or the permission to switch it is missing.
+
+A profile resumed from a tile or shortcut that takes more than a few seconds to unlock may miss a warning that came due while it was paused.
 
 The warning uses its own exact alarm. Android may deliver it late under power saving.
 
@@ -203,7 +206,7 @@ User-facing status should be concise and actionable. Raw Android details belong 
 
 ## Copyable diagnostics
 
-The Schedule card provides a copyable diagnostics payload for configured schedules.
+The **Work hours** card provides a copyable diagnostics payload for configured schedules.
 
 The payload is stable plain text intended for debugging real-world reports. It includes:
 

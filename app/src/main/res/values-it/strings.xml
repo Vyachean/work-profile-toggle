@@ -3,7 +3,7 @@
     <string name="setup_title">Configurazione</string>
     <string name="setup_required">Configurazione necessaria</string>
     <string name="check_again">Controlla di nuovo</string>
-    <string name="schedule_title">Programmazione</string>
+    <string name="schedule_title">Orario di lavoro</string>
     <string name="schedule_exact_alarm_missing_description">Per cambiare il profilo di lavoro all\'ora impostata, la programmazione richiede l\'accesso \"Sveglie e promemoria\".</string>
     <string name="schedule_exact_alarm_settings_unavailable">Impossibile aprire le impostazioni dell\'app.</string>
     <string name="copy_schedule_diagnostics">Copia diagnostica della programmazione</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">In attesa del prossimo aggiornamento della programmazione.</string>
     <string name="home_screen_issue_schedule_disabled">La programmazione è disattivata.</string>
     <string name="home_screen_issue_schedule_incomplete">La programmazione è incompleta.</string>
-    <string name="home_screen_issue_schedule_invalid">Le ore di ripresa e di pausa devono essere diverse.</string>
+    <string name="home_screen_issue_schedule_invalid">Inizio e fine devono essere diversi.</string>
     <string name="home_screen_issue_selected_profile_missing">Il profilo di lavoro scelto non esiste più. Scegline un altro.</string>
     <string name="home_screen_issue_work_profile_unavailable">Il profilo di lavoro non era disponibile all\'ultimo cambio programmato.</string>
     <string name="home_screen_issue_permission_missing">L\'autorizzazione mancava all\'ultimo cambio programmato.</string>
@@ -71,20 +71,13 @@
     <string name="change_profile">Cambia profilo</string>
     <string name="toggle_action">Attiva/pausa</string>
     <string name="profile_details">Identificativo: %1$s\nSeriale: %2$s\nModalità silenziosa: %3$s</string>
-    <string name="schedule_resume_label">Ripresa alle</string>
-    <string name="schedule_pause_label">Pausa alle</string>
     <string name="schedule_switch_description">Usa la programmazione</string>
     <string name="schedule_allow_alarms">Consenti sveglie</string>
-    <string name="schedule_summary_not_set">Imposta entrambe le ore per attivarla.</string>
-    <string name="schedule_summary_incomplete">Imposta entrambe le ore e almeno un giorno.</string>
+    <string name="schedule_summary_not_set">Imposta inizio e fine per attivarlo.</string>
+    <string name="schedule_summary_incomplete">Imposta inizio, fine e almeno un giorno.</string>
     <string name="schedule_summary_off">Disattivata</string>
-    <string name="schedule_summary_on">Attivata</string>
     <string name="schedule_summary_blocked">Serve l\'accesso alle sveglie</string>
-    <string name="schedule_summary_next_pause">Pausa: %1$s, %2$s</string>
-    <string name="schedule_summary_next_resume">Ripresa: %1$s, %2$s</string>
-    <string name="schedule_summary_postponed">Pausa rinviata. %1$s</string>
-    <string name="schedule_summary_skipped">Oggi niente pausa. %1$s</string>
-    <string name="pause_warning_channel">Avviso prima di una pausa</string>
+    <string name="pause_warning_channel">Avvisa prima della fine</string>
     <string name="pause_warning_title">Il profilo di lavoro va in pausa alle %1$s</string>
     <string name="pause_warning_postpone">Rinvia di 30 min</string>
     <string name="pause_warning_skip">Non oggi</string>
@@ -120,13 +113,7 @@
     <string name="section_expanded">Espanso</string>
     <string name="section_collapsed">Compresso</string>
     <string-array name="schedule_day_initials">
-        <item>L</item>
-        <item>M</item>
-        <item>M</item>
-        <item>G</item>
-        <item>V</item>
-        <item>S</item>
-        <item>D</item>
+        <item>Lu</item><item>Ma</item><item>Me</item><item>Gi</item><item>Ve</item><item>Sa</item><item>Do</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Lunedì</item>
@@ -143,4 +130,23 @@
     <string name="permission_details_what">Si chiama MODIFY_QUIET_MODE e permette all\'app di mettere in pausa e riprendere il profilo di lavoro. Android la dà alle app di sistema, non a quelle che installi.</string>
     <string name="permission_details_limits">Non dà accesso alle tue app, ai file o ai messaggi.</string>
     <string name="permission_details_shizuku">Shizuku è un\'app gratuita separata che può eseguire comandi come un computer collegato con ADB. Questa app la usa per un solo comando, che concede l\'autorizzazione. Dopo puoi arrestare o disinstallare Shizuku: l\'autorizzazione rimane.</string>
+    <string name="work_hours_start">Inizio</string>
+    <string name="work_hours_end">Fine</string>
+    <string name="work_hours_end_next_day">Fine, giorno dopo</string>
+    <string name="work_hours_outside">Fuori da questo orario il profilo è in pausa.</string>
+    <string name="status_working_until">Orario di lavoro fino a %1$s</string>
+    <string name="status_paused_until">Fino a %1$s</string>
+    <string name="status_resumed_by_hand_until">Ripreso a mano fino a %1$s</string>
+    <string name="status_paused_by_hand_until">Messo in pausa a mano fino a %1$s</string>
+    <string name="status_postponed_until">Pausa rinviata a %1$s</string>
+    <string name="status_skipped_until">Oggi niente pausa. Attivo fino a %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>lunedì</item>
+        <item>martedì</item>
+        <item>mercoledì</item>
+        <item>giovedì</item>
+        <item>venerdì</item>
+        <item>sabato</item>
+        <item>domenica</item>
+    </string-array>
 </resources>

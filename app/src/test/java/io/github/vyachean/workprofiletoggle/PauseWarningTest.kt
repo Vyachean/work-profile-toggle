@@ -198,9 +198,9 @@ class PauseWarningTest {
     fun movingThePauseLaterDoesNotTouchTheProfile() {
         handler(at(2, 17, 50)).postpone(at(2, 18, 0).toInstant())
 
-        // The new schedule wants the profile on, which must not undo a manual pause.
         val handled = change(at(2, 18, 10), workDays.copy(pauseAt = ScheduleTime(hour = 20, minute = 0)))
 
+        // The new hours want the profile on, as the old ones did: a manual pause stays.
         assertEquals(0, handled)
         assertNull(postponements.load())
     }
@@ -254,20 +254,34 @@ class PauseWarningTest {
         assertEquals(WorkProfileScheduleExpectedState.PAUSED, ready(east).expectedState)
     }
 
+    @Test
+    fun savingUnchangedHoursLeavesAChoiceMadeByHandAlone() {
+        assertEquals(0, change(at(2, 20, 0), workDays))
+    }
+
     /** @return how often the boundary was applied at once. */
     private fun change(now: ZonedDateTime, schedule: WorkProfileSchedule): Int {
         var handled = 0
-        ScheduleChange(
+        val change = ScheduleChange(
+            keyValueStore = store,
             scheduleStore = schedules,
             postponementStore = postponements,
-            replan = { replans += 1 },
-            boundaryHandler = object : ScheduleBoundaryHandler {
+            replan = {
+                replans += 1
+                ScheduleBoundaryPlanResult.Scheduled(ready(now).nextBoundary)
+            },
+            applyNow = object : ScheduleBoundaryHandler {
                 override fun handleBoundary() {
                     handled += 1
                 }
             },
+            applyInBackground = object : ScheduleBoundaryHandler {
+                override fun handleBoundary() = Unit
+            },
             clock = Clock.fixed(now.toInstant(), zone),
-        ).save(schedule)
+        )
+        change.edit { schedule }
+        change.applyPending()
         return handled
     }
 
@@ -298,6 +312,7 @@ class PauseWarningTest {
         replan = { replans += 1 },
         clock = Clock.fixed(now.toInstant(), zone),
         settings = PauseWarningSettings(store),
+        planner = NoPauseWarnings,
     )
 
     private fun at(day: Int, hour: Int, minute: Int): ZonedDateTime =

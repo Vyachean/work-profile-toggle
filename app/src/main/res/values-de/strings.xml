@@ -3,7 +3,7 @@
     <string name="setup_title">Einrichtung</string>
     <string name="setup_required">Einrichtung nötig</string>
     <string name="check_again">Erneut prüfen</string>
-    <string name="schedule_title">Zeitplan</string>
+    <string name="schedule_title">Arbeitszeit</string>
     <string name="schedule_exact_alarm_missing_description">Damit der Zeitplan das Arbeitsprofil pünktlich umschaltet, braucht er den Zugriff „Wecker und Erinnerungen“.</string>
     <string name="schedule_exact_alarm_settings_unavailable">App-Einstellungen konnten nicht geöffnet werden.</string>
     <string name="copy_schedule_diagnostics">Zeitplan-Diagnose kopieren</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">Warten auf die nächste Aktualisierung des Zeitplans.</string>
     <string name="home_screen_issue_schedule_disabled">Der Zeitplan ist aus.</string>
     <string name="home_screen_issue_schedule_incomplete">Der Zeitplan ist unvollständig.</string>
-    <string name="home_screen_issue_schedule_invalid">Start- und Pausenzeit müssen sich unterscheiden.</string>
+    <string name="home_screen_issue_schedule_invalid">Beginn und Ende müssen sich unterscheiden.</string>
     <string name="home_screen_issue_selected_profile_missing">Das gewählte Arbeitsprofil gibt es nicht mehr. Wähle ein anderes.</string>
     <string name="home_screen_issue_work_profile_unavailable">Das Arbeitsprofil war beim letzten geplanten Wechsel nicht verfügbar.</string>
     <string name="home_screen_issue_permission_missing">Beim letzten geplanten Wechsel fehlte die Berechtigung.</string>
@@ -71,20 +71,13 @@
     <string name="change_profile">Profil wechseln</string>
     <string name="toggle_action">Umschalten</string>
     <string name="profile_details">Kennung: %1$s\nSeriennummer: %2$s\nRuhemodus: %3$s</string>
-    <string name="schedule_resume_label">Aktivierung um</string>
-    <string name="schedule_pause_label">Pause um</string>
     <string name="schedule_switch_description">Zeitplan verwenden</string>
     <string name="schedule_allow_alarms">Wecker erlauben</string>
-    <string name="schedule_summary_not_set">Lege beide Zeiten fest, um ihn einzuschalten.</string>
-    <string name="schedule_summary_incomplete">Lege beide Zeiten und mindestens einen Tag fest.</string>
+    <string name="schedule_summary_not_set">Lege Beginn und Ende fest, um sie einzuschalten.</string>
+    <string name="schedule_summary_incomplete">Lege Beginn, Ende und mindestens einen Tag fest.</string>
     <string name="schedule_summary_off">Aus</string>
-    <string name="schedule_summary_on">An</string>
     <string name="schedule_summary_blocked">Wecker-Zugriff fehlt</string>
-    <string name="schedule_summary_next_pause">Pause: %1$s, %2$s</string>
-    <string name="schedule_summary_next_resume">Aktivierung: %1$s, %2$s</string>
-    <string name="schedule_summary_postponed">Pause verschoben. %1$s</string>
-    <string name="schedule_summary_skipped">Heute keine Pause. %1$s</string>
-    <string name="pause_warning_channel">Hinweis vor einer Pause</string>
+    <string name="pause_warning_channel">Vor dem Ende warnen</string>
     <string name="pause_warning_title">Arbeitsprofil pausiert um %1$s</string>
     <string name="pause_warning_postpone">30 Min. später</string>
     <string name="pause_warning_skip">Heute nicht</string>
@@ -120,13 +113,7 @@
     <string name="section_expanded">Ausgeklappt</string>
     <string name="section_collapsed">Eingeklappt</string>
     <string-array name="schedule_day_initials">
-        <item>M</item>
-        <item>D</item>
-        <item>M</item>
-        <item>D</item>
-        <item>F</item>
-        <item>S</item>
-        <item>S</item>
+        <item>Mo</item><item>Di</item><item>Mi</item><item>Do</item><item>Fr</item><item>Sa</item><item>So</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Montag</item>
@@ -143,4 +130,23 @@
     <string name="permission_details_what">Sie heißt MODIFY_QUIET_MODE und erlaubt der App, dein Arbeitsprofil zu pausieren und zu aktivieren. Android gibt sie System-Apps, nicht den Apps, die du installierst.</string>
     <string name="permission_details_limits">Sie gibt keinen Zugriff auf deine Apps, Dateien oder Nachrichten.</string>
     <string name="permission_details_shizuku">Shizuku ist eine separate kostenlose App, die Befehle wie ein per ADB verbundener Computer ausführen kann. Diese App nutzt sie für einen einzigen Befehl, der die Berechtigung erteilt. Danach kannst du Shizuku beenden oder deinstallieren: Die Berechtigung bleibt.</string>
+    <string name="work_hours_start">Beginn</string>
+    <string name="work_hours_end">Ende</string>
+    <string name="work_hours_end_next_day">Ende, nächster Tag</string>
+    <string name="work_hours_outside">Außerhalb dieser Zeiten ist das Profil pausiert.</string>
+    <string name="status_working_until">Arbeitszeit bis %1$s</string>
+    <string name="status_paused_until">Bis %1$s</string>
+    <string name="status_resumed_by_hand_until">Von Hand aktiviert bis %1$s</string>
+    <string name="status_paused_by_hand_until">Von Hand pausiert bis %1$s</string>
+    <string name="status_postponed_until">Pause verschoben auf %1$s</string>
+    <string name="status_skipped_until">Heute keine Pause. Aktiv bis %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>Montag</item>
+        <item>Dienstag</item>
+        <item>Mittwoch</item>
+        <item>Donnerstag</item>
+        <item>Freitag</item>
+        <item>Samstag</item>
+        <item>Sonntag</item>
+    </string-array>
 </resources>

@@ -59,6 +59,16 @@ internal object HomeScreenScreenshotStates {
         return createState()
     }
 
+    fun nightShift(): HomeUiState {
+        return createState(
+            schedule = enabledSchedule.copy(
+                resumeAt = ScheduleTime(hour = 22, minute = 0),
+                pauseAt = ScheduleTime(hour = 10, minute = 0),
+            ),
+            selectedProfileQuietMode = true,
+        )
+    }
+
     fun noWorkProfile(): HomeUiState {
         return createState(
             profilesAvailable = false,

@@ -7,6 +7,7 @@ internal class WorkProfileActionDispatcher(
     private val workProfileRepository: WorkProfileRepository,
     private val quietModeController: QuietModeController,
     private val shortcutToken: ShortcutToken,
+    private val onChangedByHand: (paused: Boolean) -> Unit = {},
 ) {
     fun dispatchShortcut(intent: Intent): WorkProfileActionResult {
         val requestedAction = QuietModeAction.fromIntentAction(intent.action)
@@ -51,6 +52,9 @@ internal class WorkProfileActionDispatcher(
         return quietModeController.requestQuietMode(userHandle, executionAction, userInitiated)
             .fold(
                 onSuccess = { result ->
+                    // Resuming reports no change while Android asks to unlock; it is still the user's choice.
+                    val accepted = result.changed || executionAction == QuietModeAction.Disable
+                    if (userInitiated && accepted) onChangedByHand(executionAction == QuietModeAction.Enable)
                     WorkProfileActionResult.Completed(
                         requestedAction = requestedAction,
                         userHandle = userHandle,

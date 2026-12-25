@@ -3,7 +3,7 @@
     <string name="setup_title">Penyiapan</string>
     <string name="setup_required">Perlu penyiapan</string>
     <string name="check_again">Periksa lagi</string>
-    <string name="schedule_title">Jadwal</string>
+    <string name="schedule_title">Jam kerja</string>
     <string name="schedule_exact_alarm_missing_description">Agar bisa mengalihkan profil kerja tepat waktu, jadwal memerlukan akses \"Alarm &amp; pengingat\".</string>
     <string name="schedule_exact_alarm_settings_unavailable">Tidak dapat membuka setelan aplikasi.</string>
     <string name="copy_schedule_diagnostics">Salin diagnostik jadwal</string>
@@ -51,7 +51,7 @@
     <string name="home_screen_issue_pending">Menunggu pembaruan jadwal berikutnya.</string>
     <string name="home_screen_issue_schedule_disabled">Jadwal nonaktif.</string>
     <string name="home_screen_issue_schedule_incomplete">Jadwal belum lengkap.</string>
-    <string name="home_screen_issue_schedule_invalid">Waktu lanjut dan jeda harus berbeda.</string>
+    <string name="home_screen_issue_schedule_invalid">Mulai dan selesai harus berbeda.</string>
     <string name="home_screen_issue_selected_profile_missing">Profil kerja yang dipilih sudah tidak ada. Pilih yang lain.</string>
     <string name="home_screen_issue_work_profile_unavailable">Profil kerja tidak tersedia saat perubahan terjadwal terakhir.</string>
     <string name="home_screen_issue_permission_missing">Izin belum diberikan saat perubahan terjadwal terakhir.</string>
@@ -71,20 +71,13 @@
     <string name="change_profile">Ganti profil</string>
     <string name="toggle_action">Alihkan</string>
     <string name="profile_details">Pengenal: %1$s\nSerial: %2$s\nMode senyap: %3$s</string>
-    <string name="schedule_resume_label">Lanjut pukul</string>
-    <string name="schedule_pause_label">Jeda pukul</string>
     <string name="schedule_switch_description">Jalankan jadwal</string>
     <string name="schedule_allow_alarms">Izinkan alarm</string>
-    <string name="schedule_summary_not_set">Atur kedua waktu untuk mengaktifkan.</string>
-    <string name="schedule_summary_incomplete">Atur kedua waktu dan minimal satu hari.</string>
+    <string name="schedule_summary_not_set">Atur mulai dan selesai untuk mengaktifkannya.</string>
+    <string name="schedule_summary_incomplete">Atur mulai, selesai, dan setidaknya satu hari.</string>
     <string name="schedule_summary_off">Nonaktif</string>
-    <string name="schedule_summary_on">Aktif</string>
     <string name="schedule_summary_blocked">Menunggu akses alarm</string>
-    <string name="schedule_summary_next_pause">Jeda: %1$s, %2$s</string>
-    <string name="schedule_summary_next_resume">Lanjut: %1$s, %2$s</string>
-    <string name="schedule_summary_postponed">Jeda ditunda. %1$s</string>
-    <string name="schedule_summary_skipped">Hari ini tanpa jeda. %1$s</string>
-    <string name="pause_warning_channel">Peringatan sebelum jeda</string>
+    <string name="pause_warning_channel">Peringatkan sebelum selesai</string>
     <string name="pause_warning_title">Profil kerja dijeda pukul %1$s</string>
     <string name="pause_warning_postpone">Tunda 30 menit</string>
     <string name="pause_warning_skip">Jangan hari ini</string>
@@ -120,13 +113,7 @@
     <string name="section_expanded">Diluaskan</string>
     <string name="section_collapsed">Diciutkan</string>
     <string-array name="schedule_day_initials">
-        <item>S</item>
-        <item>S</item>
-        <item>R</item>
-        <item>K</item>
-        <item>J</item>
-        <item>S</item>
-        <item>M</item>
+        <item>Sn</item><item>Sl</item><item>Rb</item><item>Km</item><item>Jm</item><item>Sb</item><item>Mg</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Senin</item>
@@ -143,4 +130,23 @@
     <string name="permission_details_what">Namanya MODIFY_QUIET_MODE dan memungkinkan aplikasi menjeda serta melanjutkan profil kerja. Android memberikannya ke aplikasi sistem, bukan ke aplikasi yang Anda pasang.</string>
     <string name="permission_details_limits">Izin ini tidak memberi akses ke aplikasi, file, atau pesan Anda.</string>
     <string name="permission_details_shizuku">Shizuku adalah aplikasi gratis terpisah yang dapat menjalankan perintah seperti komputer yang terhubung lewat ADB. Aplikasi ini memakainya untuk satu perintah yang memberikan izin. Setelah itu Anda dapat menghentikan atau menghapus Shizuku: izinnya tetap ada.</string>
+    <string name="work_hours_start">Mulai</string>
+    <string name="work_hours_end">Selesai</string>
+    <string name="work_hours_end_next_day">Selesai, hari berikutnya</string>
+    <string name="work_hours_outside">Di luar jam ini profil dijeda.</string>
+    <string name="status_working_until">Jam kerja sampai %1$s</string>
+    <string name="status_paused_until">Sampai %1$s</string>
+    <string name="status_resumed_by_hand_until">Dilanjutkan manual sampai %1$s</string>
+    <string name="status_paused_by_hand_until">Dijeda manual sampai %1$s</string>
+    <string name="status_postponed_until">Jeda ditunda sampai %1$s</string>
+    <string name="status_skipped_until">Hari ini tanpa jeda. Aktif sampai %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>Senin</item>
+        <item>Selasa</item>
+        <item>Rabu</item>
+        <item>Kamis</item>
+        <item>Jumat</item>
+        <item>Sabtu</item>
+        <item>Minggu</item>
+    </string-array>
 </resources>

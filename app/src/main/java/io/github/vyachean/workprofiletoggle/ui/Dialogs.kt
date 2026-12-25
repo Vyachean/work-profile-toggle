@@ -1,6 +1,7 @@
 package io.github.vyachean.workprofiletoggle.ui
 
 import android.app.TimePickerDialog
+import android.content.res.Configuration
 import android.os.Bundle
 import android.text.format.DateFormat
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -24,6 +25,7 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -36,11 +38,11 @@ import io.github.vyachean.workprofiletoggle.ScheduleTime
 
 /**
  * Android's own time picker: the clock dial with a switch to typing, in the system's colors and
- * the phone's 12 or 24 hour format. It costs the APK nothing. A dialog title would push the
- * buttons off the screen in landscape, so it has none.
+ * the phone's 12 or 24 hour format. It costs the APK nothing.
  */
 @Composable
 internal fun SystemTimePicker(
+    title: String,
     initialTime: ScheduleTime,
     onConfirm: (ScheduleTime) -> Unit,
     onDismiss: () -> Unit,
@@ -53,6 +55,7 @@ internal fun SystemTimePicker(
     }
     val currentOnConfirm by rememberUpdatedState(onConfirm)
     val currentOnDismiss by rememberUpdatedState(onDismiss)
+    val portrait = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
     // What was dialled so far survives a rotation.
     val picker = rememberSaveable(saver = PickerState.Saver) { PickerState(null) }
     DisposableEffect(context, theme) {
@@ -64,6 +67,8 @@ internal fun SystemTimePicker(
             initialTime.minute,
             DateFormat.is24HourFormat(context),
         )
+        // In landscape a title would push the buttons off the screen; TalkBack still reads it.
+        if (portrait) dialog.setTitle(title) else dialog.window?.setTitle(title)
         dialog.setOnDismissListener { currentOnDismiss() }
         picker.saved?.let(dialog::onRestoreInstanceState)
         picker.dialog = dialog

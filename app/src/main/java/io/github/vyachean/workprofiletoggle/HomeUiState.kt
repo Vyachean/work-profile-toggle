@@ -43,6 +43,7 @@ internal data class HomeScheduleUiState(
     val editor: ScheduleEditorUiState,
     val pauseWarningsBlocked: Boolean = false,
     val pauseWarningLeadMinutes: Int = PAUSE_WARNING_DEFAULT_LEAD,
+    val status: ScheduleStatus? = null,
 )
 
 internal enum class HomeScheduleSavedState {
@@ -66,6 +67,8 @@ internal data class HomeUiStateInput(
     val pausePostponement: PausePostponement? = null,
     val pauseWarningsAllowed: Boolean = true,
     val pauseWarningLeadMinutes: Int = PAUSE_WARNING_DEFAULT_LEAD,
+    /** Hours being edited that cannot be saved yet. */
+    val draft: WorkProfileSchedule? = null,
 )
 
 internal object HomeUiStateFactory {
@@ -100,22 +103,47 @@ internal object HomeUiStateFactory {
     }
 
     private fun scheduleState(input: HomeUiStateInput, now: ZonedDateTime): HomeScheduleUiState {
-        val configured = input.schedule != WorkProfileSchedule()
+        val shown = input.draft ?: input.schedule
+        val configured = input.schedule != WorkProfileSchedule() || input.draft != null
+        val savedState = savedState(input.schedule, input.exactAlarmAccessState, configured)
+        val paused = input.selectedProfileQuietMode
+        var runtimeStatus = ScheduleRuntimeStatusSummary.from(
+            schedule = input.schedule,
+            result = input.scheduleRuntimeResult,
+            now = now,
+            postponement = input.pausePostponement,
+        )
+        // The profile is on again, so there is nothing left to unlock.
+        if (runtimeStatus?.issue == ScheduleRuntimeIssue.CREDENTIAL_REQUIRED && paused == false) {
+            runtimeStatus = runtimeStatus.copy(issue = null)
+        }
+        val status = if (savedState == HomeScheduleSavedState.ENABLED && paused != null && input.permissionGranted) {
+            ScheduleStatus.from(input.schedule, paused, input.pausePostponement, now)
+        } else {
+            null
+        }
+        val byHand = status?.kind == ScheduleStatus.Kind.PAUSED_BY_HAND ||
+            status?.kind == ScheduleStatus.Kind.RESUMED_BY_HAND
         return HomeScheduleUiState(
             configured = configured,
-            savedState = savedState(input.schedule, input.exactAlarmAccessState, configured),
-            pauseAt = input.schedule.pauseAt,
-            resumeAt = input.schedule.resumeAt,
-            activeDays = input.schedule.activeDays,
+            savedState = savedState,
+            pauseAt = shown.pauseAt,
+            resumeAt = shown.resumeAt,
+            activeDays = shown.activeDays,
             exactAlarmAccessState = input.exactAlarmAccessState,
-            runtimeStatus = ScheduleRuntimeStatusSummary.from(
-                schedule = input.schedule,
-                result = input.scheduleRuntimeResult,
-                now = now,
-                postponement = input.pausePostponement,
-            ),
+            runtimeStatus = runtimeStatus,
+            // A failed change is not a choice somebody made; the card explains it instead.
+            status = status.takeUnless { byHand && runtimeStatus?.issue != null },
             canCopyDiagnostics = configured,
-            editor = ScheduleEditorUiStateFactory.from(input.schedule),
+            // The switch belongs to the saved hours, the times offered to the ones on screen.
+            editor = ScheduleEditorUiStateFactory.from(input.schedule).let { editor ->
+                val offered = ScheduleEditorUiStateFactory.from(shown)
+                editor.copy(
+                    pauseInitialTime = offered.pauseInitialTime,
+                    resumeInitialTime = offered.resumeInitialTime,
+                    canClear = configured,
+                )
+            },
             pauseWarningsBlocked = input.schedule.enabled && !input.pauseWarningsAllowed &&
                 input.pauseWarningLeadMinutes != PAUSE_WARNING_OFF,
             pauseWarningLeadMinutes = input.pauseWarningLeadMinutes,

@@ -7,6 +7,8 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.UserHandle
 import android.widget.Toast
 import androidx.annotation.StringRes
@@ -17,6 +19,8 @@ import androidx.lifecycle.AndroidViewModel
 import io.github.vyachean.workprofiletoggle.ui.HomeMessage
 import io.github.vyachean.workprofiletoggle.ui.HomeScreenActions
 import java.time.ZonedDateTime
+
+private const val APPLY_DELAY_MILLIS = 2_000L
 
 /** Reads the platform into screen state and carries out what the user asks for. */
 internal class HomeViewModel(application: Application) : AndroidViewModel(application), HomeScreenActions {
@@ -29,6 +33,13 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
     private var selectedProfile: ProfileEntry.Labeled? = null
     private val shizukuGateway = AndroidShizukuGateway(application)
     private val shizukuGrant = ShizukuPermissionGrant(shizukuGateway, ::isPermissionGranted)
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val delayedApply = DelayedApply(
+        post = { mainHandler.postDelayed(it, APPLY_DELAY_MILLIS) },
+        cancel = mainHandler::removeCallbacks,
+        apply = { applyScheduleEdits() },
+    )
 
     var state: HomeUiState? by mutableStateOf(null)
         private set
@@ -45,11 +56,14 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
     init {
         // A button on the pause warning can move the pause while the screen is open.
         dependencies.preferences.registerOnSharedPreferenceChangeListener(postponementListener)
+        // Edits left waiting by a process that died.
+        dependencies.scheduleChange.applyPending()
         // Shizuku can be started or stopped while the screen is open.
         shizukuGateway.startListening { refresh() }
     }
 
     override fun onCleared() {
+        applyScheduleEdits(inBackground = true)
         shizukuGateway.stopListening()
         dependencies.preferences.unregisterOnSharedPreferenceChangeListener(postponementListener)
     }
@@ -79,6 +93,7 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
                 permissionGranted = isPermissionGranted(),
                 shizuku = shizukuGateway.availability(),
                 schedule = schedule,
+                draft = dependencies.scheduleChange.draft(),
                 exactAlarmAccessState = exactAlarmAccess.state(),
                 scheduleRuntimeResult = dependencies.scheduleRuntimeResultStore.load(),
                 pausePostponement = dependencies.pausePostponementStore.load(),
@@ -163,7 +178,13 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
 
     override fun setActiveDays(days: Set<ScheduleDay>) = updateSchedule { it.copy(activeDays = days) }
 
-    override fun setScheduleEnabled(enabled: Boolean) = updateSchedule { it.copy(enabled = enabled) }
+    override fun holdScheduleEdits(hold: Boolean) = delayedApply.hold(hold)
+
+    override fun setScheduleEnabled(enabled: Boolean) {
+        updateSchedule { it.copy(enabled = enabled) }
+        // A switch is a finished decision; there is nothing to wait for.
+        applyScheduleEdits()
+    }
 
     override fun setPauseWarningLead(minutes: Int) {
         dependencies.pauseWarningSettings.save(minutes)
@@ -194,6 +215,8 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
     }
 
     override fun clearSchedule() {
+        delayedApply.forget()
+        dependencies.scheduleChange.discard()
         dependencies.scheduleStore.clear()
         dependencies.pausePostponementStore.clear()
         dependencies.scheduleBoundaryPlanner.cancel()
@@ -229,8 +252,15 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
     }
 
     private fun updateSchedule(change: (WorkProfileSchedule) -> WorkProfileSchedule) {
-        val schedule = change(dependencies.scheduleStore.load())
-        dependencies.scheduleChange.save(ScheduleSavePolicy.normalizeForSave(schedule))
+        dependencies.scheduleChange.edit(change)
+        delayedApply.edited()
+        refresh()
+    }
+
+    /** Called when the edits are over: after a pause in them, or when the screen is left. */
+    fun applyScheduleEdits(inBackground: Boolean = false) {
+        delayedApply.forget()
+        dependencies.scheduleChange.applyPending(inBackground)
         refresh()
     }
 

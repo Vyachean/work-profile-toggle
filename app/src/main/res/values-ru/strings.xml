@@ -3,7 +3,7 @@
     <string name="setup_title">Настройка</string>
     <string name="setup_required">Нужна настройка</string>
     <string name="check_again">Проверить снова</string>
-    <string name="schedule_title">Расписание</string>
+    <string name="schedule_title">Рабочие часы</string>
     <string name="schedule_exact_alarm_missing_description">Чтобы переключать рабочий профиль в заданное время, расписанию нужен доступ «Будильники и напоминания».</string>
     <string name="schedule_exact_alarm_settings_unavailable">Не удалось открыть настройки приложения.</string>
     <string name="copy_schedule_diagnostics">Скопировать диагностику расписания</string>
@@ -39,19 +39,19 @@
     <string name="home_screen_clear_schedule_action">Очистить расписание</string>
     <string name="home_screen_no_work_profile_title">Рабочий профиль не найден</string>
     <string name="home_screen_choose_work_profile_title">Выберите рабочий профиль</string>
-    <string name="home_screen_work_profile_paused_title">Рабочий профиль приостановлен</string>
-    <string name="home_screen_work_profile_active_title">Рабочий профиль включён</string>
+    <string name="home_screen_work_profile_paused_title">Профиль на паузе</string>
+    <string name="home_screen_work_profile_active_title">Профиль работает</string>
     <string name="home_screen_work_profile_unknown_title">Состояние профиля неизвестно</string>
     <string name="home_screen_no_work_profile_description">Создайте или включите рабочий профиль и проверьте снова.</string>
     <string name="home_screen_choose_work_profile_description">Выберите профиль, которым будет управлять приложение.</string>
     <string name="home_screen_setup_required_description">Не хватает одного разрешения.</string>
-    <string name="home_screen_work_profile_paused_labeled_description">%1$s: приостановлен.</string>
-    <string name="home_screen_work_profile_active_labeled_description">%1$s: включён.</string>
-    <string name="home_screen_work_profile_unknown_description">Приложению не удалось определить, включён он или приостановлен.</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s: на паузе.</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s: работает.</string>
+    <string name="home_screen_work_profile_unknown_description">Приложению не удалось определить, работает он или на паузе.</string>
     <string name="home_screen_issue_pending">Ожидается следующее обновление расписания.</string>
     <string name="home_screen_issue_schedule_disabled">Расписание выключено.</string>
     <string name="home_screen_issue_schedule_incomplete">Расписание заполнено не полностью.</string>
-    <string name="home_screen_issue_schedule_invalid">Время включения и паузы должно различаться.</string>
+    <string name="home_screen_issue_schedule_invalid">Начало и конец должны различаться.</string>
     <string name="home_screen_issue_selected_profile_missing">Выбранный рабочий профиль исчез. Выберите другой.</string>
     <string name="home_screen_issue_work_profile_unavailable">Во время последнего переключения по расписанию рабочий профиль был недоступен.</string>
     <string name="home_screen_issue_permission_missing">Во время последнего переключения по расписанию не было разрешения.</string>
@@ -71,20 +71,13 @@
     <string name="change_profile">Сменить профиль</string>
     <string name="toggle_action">Переключить</string>
     <string name="profile_details">Идентификатор: %1$s\nСерийный номер: %2$s\nТихий режим: %3$s</string>
-    <string name="schedule_resume_label">Включение</string>
-    <string name="schedule_pause_label">Приостановка</string>
     <string name="schedule_switch_description">Работа по расписанию</string>
     <string name="schedule_allow_alarms">Разрешить будильники</string>
-    <string name="schedule_summary_not_set">Укажите время включения и паузы, чтобы запустить расписание.</string>
-    <string name="schedule_summary_incomplete">Укажите время включения и паузы и хотя бы один день.</string>
+    <string name="schedule_summary_not_set">Укажите начало и конец, чтобы включить расписание.</string>
+    <string name="schedule_summary_incomplete">Укажите начало, конец и хотя бы один день.</string>
     <string name="schedule_summary_off">Выключено</string>
-    <string name="schedule_summary_on">Включено</string>
     <string name="schedule_summary_blocked">Нужен доступ к будильникам</string>
-    <string name="schedule_summary_next_pause">Приостановка: %1$s, %2$s</string>
-    <string name="schedule_summary_next_resume">Включение: %1$s, %2$s</string>
-    <string name="schedule_summary_postponed">Пауза отложена. %1$s</string>
-    <string name="schedule_summary_skipped">Сегодня без паузы. %1$s</string>
-    <string name="pause_warning_channel">Предупреждение перед приостановкой</string>
+    <string name="pause_warning_channel">Предупреждать перед концом</string>
     <string name="pause_warning_title">Рабочий профиль будет приостановлен в %1$s</string>
     <string name="pause_warning_postpone">Отложить на 30 мин</string>
     <string name="pause_warning_skip">Не сегодня</string>
@@ -114,19 +107,13 @@
     <string name="create_profile_limit">На телефоне может быть только один рабочий профиль.</string>
     <string name="link_open_failed_message">Не удалось открыть ссылку.</string>
     <string name="quick_settings_tile_label">Рабочий профиль</string>
-    <string name="quick_settings_subtitle_active">Включён</string>
-    <string name="quick_settings_subtitle_paused">Приостановлен</string>
+    <string name="quick_settings_subtitle_active">Работает</string>
+    <string name="quick_settings_subtitle_paused">На паузе</string>
     <string name="quick_settings_subtitle_setup_needed">Нужна настройка</string>
     <string name="section_expanded">Развёрнуто</string>
     <string name="section_collapsed">Свёрнуто</string>
     <string-array name="schedule_day_initials">
-        <item>П</item>
-        <item>В</item>
-        <item>С</item>
-        <item>Ч</item>
-        <item>П</item>
-        <item>С</item>
-        <item>В</item>
+        <item>Пн</item><item>Вт</item><item>Ср</item><item>Чт</item><item>Пт</item><item>Сб</item><item>Вс</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Понедельник</item>
@@ -143,4 +130,17 @@
     <string name="permission_details_what">Оно называется MODIFY_QUIET_MODE и позволяет приложению приостанавливать и включать рабочий профиль. Android выдаёт его системным приложениям, но не тем, что вы устанавливаете.</string>
     <string name="permission_details_limits">Доступа к вашим приложениям, файлам и сообщениям оно не даёт.</string>
     <string name="permission_details_shizuku">Shizuku — отдельное бесплатное приложение, которое может выполнять команды так же, как компьютер, подключённый по ADB. Этому приложению оно нужно для одной команды, выдающей разрешение. После этого Shizuku можно остановить или удалить: разрешение останется.</string>
+    <string name="work_hours_start">Начало</string>
+    <string name="work_hours_end">Конец</string>
+    <string name="work_hours_end_next_day">Конец, +1 день</string>
+    <string name="work_hours_outside">Вне этих часов профиль на паузе.</string>
+    <string name="status_working_until">Рабочее время до %1$s</string>
+    <string name="status_paused_until">До %1$s</string>
+    <string name="status_resumed_by_hand_until">Включён вручную до %1$s</string>
+    <string name="status_paused_by_hand_until">На паузе вручную до %1$s</string>
+    <string name="status_postponed_until">Приостановка отложена до %1$s</string>
+    <string name="status_skipped_until">Сегодня без приостановки. Включён до %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>понедельника</item><item>вторника</item><item>среды</item><item>четверга</item><item>пятницы</item><item>субботы</item><item>воскресенья</item>
+    </string-array>
 </resources>

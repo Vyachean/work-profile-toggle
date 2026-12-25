@@ -1,6 +1,8 @@
 package io.github.vyachean.workprofiletoggle.ui
 
+import android.content.Context
 import android.text.format.DateFormat
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +28,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,12 +38,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.vyachean.workprofiletoggle.HomeScheduleSavedState
@@ -50,11 +55,10 @@ import io.github.vyachean.workprofiletoggle.ScheduleDay
 import io.github.vyachean.workprofiletoggle.ScheduleEditorEnableToggleAction
 import io.github.vyachean.workprofiletoggle.ScheduleExactAlarmAccessState
 import io.github.vyachean.workprofiletoggle.ScheduleRuntimeIssue
-import io.github.vyachean.workprofiletoggle.ScheduleRuntimeNextActionType
 import io.github.vyachean.workprofiletoggle.ScheduleTime
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.util.Calendar
+
+private const val STACKED_FONT_SCALE = 1.3f
 
 private enum class ScheduleDialog { NONE, RESUME_TIME, PAUSE_TIME, WARNING, CLEAR }
 
@@ -71,11 +75,13 @@ internal fun ScheduleCard(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.schedule_title), style = MaterialTheme.typography.titleLarge)
-                Text(
-                    text = scheduleSummary(schedule),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                scheduleSummary(schedule)?.let {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
             val switchDescription = stringResource(R.string.schedule_switch_description)
             Switch(
@@ -86,23 +92,20 @@ internal fun ScheduleCard(
             )
         }
 
-        // A label may wrap in some languages; both tiles then take the taller height.
-        Row(modifier = Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            TimeTile(
-                label = stringResource(R.string.schedule_resume_label),
-                time = schedule.resumeAt,
-                onClick = { dialog = ScheduleDialog.RESUME_TIME },
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-            )
-            TimeTile(
-                label = stringResource(R.string.schedule_pause_label),
-                time = schedule.pauseAt,
-                onClick = { dialog = ScheduleDialog.PAUSE_TIME },
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-            )
-        }
+        WorkHours(
+            start = schedule.resumeAt,
+            end = schedule.pauseAt,
+            onStartClick = { dialog = ScheduleDialog.RESUME_TIME },
+            onEndClick = { dialog = ScheduleDialog.PAUSE_TIME },
+        )
 
         DayChips(selected = schedule.activeDays, onChange = actions::setActiveDays)
+
+        Text(
+            stringResource(R.string.work_hours_outside),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
 
         WarningRow(schedule.pauseWarningLeadMinutes, onClick = { dialog = ScheduleDialog.WARNING })
 
@@ -126,9 +129,17 @@ internal fun ScheduleCard(
         }
     }
 
+    if (dialog == ScheduleDialog.RESUME_TIME || dialog == ScheduleDialog.PAUSE_TIME) {
+        DisposableEffect(Unit) {
+            actions.holdScheduleEdits(true)
+            onDispose { actions.holdScheduleEdits(false) }
+        }
+    }
+
     when (dialog) {
         ScheduleDialog.NONE -> Unit
         ScheduleDialog.RESUME_TIME -> SystemTimePicker(
+            title = stringResource(R.string.work_hours_start),
             initialTime = schedule.editor.resumeInitialTime,
             onConfirm = {
                 dialog = ScheduleDialog.NONE
@@ -137,6 +148,7 @@ internal fun ScheduleCard(
             onDismiss = { dialog = ScheduleDialog.NONE },
         )
         ScheduleDialog.PAUSE_TIME -> SystemTimePicker(
+            title = stringResource(R.string.work_hours_end),
             initialTime = schedule.editor.pauseInitialTime,
             onConfirm = {
                 dialog = ScheduleDialog.NONE
@@ -162,26 +174,77 @@ internal fun ScheduleCard(
     }
 }
 
+/** One block for one interval: it starts on the left and ends on the right. */
 @Composable
-private fun TimeTile(label: String, time: ScheduleTime?, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun WorkHours(start: ScheduleTime?, end: ScheduleTime?, onStartClick: () -> Unit, onEndClick: () -> Unit) {
+    val nextDay = start != null && end != null &&
+        end.hour * 60 + end.minute < start.hour * 60 + start.minute
+    // Large text does not fit two times side by side, so they go one under the other.
+    val stacked = LocalDensity.current.fontScale >= STACKED_FONT_SCALE
+    val startSide: @Composable (Modifier) -> Unit = { modifier ->
+        TimeSide(stringResource(R.string.work_hours_start), start, onStartClick, Alignment.Start, modifier)
+    }
+    val endSide: @Composable (Modifier) -> Unit = { modifier ->
+        TimeSide(
+            label = stringResource(if (nextDay) R.string.work_hours_end_next_day else R.string.work_hours_end),
+            time = end,
+            onClick = onEndClick,
+            alignment = if (stacked) Alignment.Start else Alignment.End,
+            modifier = modifier,
+        )
+    }
     Surface(
-        onClick = onClick,
         color = MaterialTheme.colorScheme.surfaceContainerHighest,
         shape = MaterialTheme.shapes.large,
-        modifier = modifier,
+        modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp)) {
-            Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            // One line even on narrow screens with a 12-hour clock.
-            // Unbounded height keeps the stretched row from shrinking the time: only width limits it.
-            BasicText(
-                text = formatTime(time),
-                modifier = Modifier.wrapContentHeight(align = Alignment.Top, unbounded = true),
-                style = MaterialTheme.typography.headlineSmall.copy(color = LocalContentColor.current),
-                maxLines = 1,
-                autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 24.sp),
-            )
+        if (stacked) {
+            Column {
+                startSide(Modifier.fillMaxWidth())
+                endSide(Modifier.fillMaxWidth())
+            }
+        } else {
+            // A label may wrap in some languages; both sides then take the taller height.
+            Row(modifier = Modifier.height(IntrinsicSize.Max), verticalAlignment = Alignment.CenterVertically) {
+                startSide(Modifier.weight(1f).fillMaxHeight())
+                Text(
+                    "–",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                endSide(Modifier.weight(1f).fillMaxHeight())
+            }
         }
+    }
+}
+
+@Composable
+private fun TimeSide(
+    label: String,
+    time: ScheduleTime?,
+    onClick: () -> Unit,
+    alignment: Alignment.Horizontal,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.clickable(role = Role.Button, onClick = onClick).padding(horizontal = 12.dp, vertical = 16.dp),
+        horizontalAlignment = alignment,
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = if (alignment == Alignment.End) TextAlign.End else TextAlign.Start,
+        )
+        // One line even on narrow screens with a 12-hour clock.
+        // Unbounded height keeps the stretched row from shrinking the time: only width limits it.
+        BasicText(
+            text = formatTime(time),
+            modifier = Modifier.wrapContentHeight(align = Alignment.Top, unbounded = true),
+            style = MaterialTheme.typography.headlineSmall.copy(color = LocalContentColor.current),
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 24.sp),
+        )
     }
 }
 
@@ -234,10 +297,14 @@ private fun DayChips(selected: Set<ScheduleDay>, onChange: (Set<ScheduleDay>) ->
                         .semantics { contentDescription = names[index] },
                 ) {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text(
+                        // Two letters shrink to fit the circle when the text is set large.
+                        BasicText(
                             text = initials[index],
-                            style = MaterialTheme.typography.labelLarge,
-                            modifier = Modifier.clearAndSetSemantics {},
+                            modifier = Modifier.padding(horizontal = 2.dp).clearAndSetSemantics {},
+                            style = MaterialTheme.typography.labelLarge.copy(color = LocalContentColor.current),
+                            maxLines = 1,
+                            softWrap = false,
+                            autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
                         )
                     }
                 }
@@ -246,9 +313,13 @@ private fun DayChips(selected: Set<ScheduleDay>, onChange: (Set<ScheduleDay>) ->
     }
 }
 
+/** Says why the work hours are not running. While they run, the status card says until when. */
 @Composable
-private fun scheduleSummary(schedule: HomeScheduleUiState): String {
-    val nextAction = schedule.runtimeStatus?.nextAction
+private fun scheduleSummary(schedule: HomeScheduleUiState): String? {
+    val start = schedule.resumeAt
+    if (start != null && start == schedule.pauseAt) return stringResource(R.string.home_screen_issue_schedule_invalid)
+    val noDays = schedule.savedState == HomeScheduleSavedState.ENABLED && schedule.activeDays.isEmpty()
+    if (noDays) return stringResource(R.string.schedule_summary_incomplete)
     return when (schedule.savedState) {
         HomeScheduleSavedState.NOT_CONFIGURED -> stringResource(R.string.schedule_summary_not_set)
         HomeScheduleSavedState.DISABLED -> stringResource(
@@ -259,33 +330,7 @@ private fun scheduleSummary(schedule: HomeScheduleUiState): String {
             },
         )
         HomeScheduleSavedState.BLOCKED_EXACT_ALARM_ACCESS -> stringResource(R.string.schedule_summary_blocked)
-        HomeScheduleSavedState.ENABLED -> if (nextAction == null) {
-            stringResource(R.string.schedule_summary_on)
-        } else {
-            val configuration = LocalConfiguration.current
-            val day = remember(nextAction.boundary.at, configuration) {
-                nextAction.boundary.at.withZoneSameInstant(ZoneId.systemDefault())
-                    .format(DateTimeFormatter.ofPattern("EEEE", configuration.locales[0]))
-            }
-            val time = formatTime(
-                nextAction.boundary.at.withZoneSameInstant(ZoneId.systemDefault())
-                    .let { ScheduleTime(it.hour, it.minute) },
-            )
-            val next = stringResource(
-                when (nextAction.type) {
-                    ScheduleRuntimeNextActionType.PAUSE_WORK_PROFILE -> R.string.schedule_summary_next_pause
-                    ScheduleRuntimeNextActionType.RESUME_WORK_PROFILE -> R.string.schedule_summary_next_resume
-                },
-                day,
-                time,
-            )
-            val postponement = schedule.runtimeStatus.postponement
-            when {
-                postponement == null -> next
-                postponement.skipped -> stringResource(R.string.schedule_summary_skipped, next)
-                else -> stringResource(R.string.schedule_summary_postponed, next)
-            }
-        }
+        HomeScheduleSavedState.ENABLED -> null
     }
 }
 
@@ -342,11 +387,14 @@ private fun formatTime(time: ScheduleTime?): String {
     if (time == null) return stringResource(R.string.schedule_time_not_set)
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
-    return remember(time, configuration, context) {
-        val calendar = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, time.hour)
-            set(Calendar.MINUTE, time.minute)
-        }
-        DateFormat.getTimeFormat(context).format(calendar.time)
+    return remember(time, configuration, context) { formatClockTime(context, time.hour, time.minute) }
+}
+
+/** The phone's own 12 or 24 hour format. */
+internal fun formatClockTime(context: Context, hour: Int, minute: Int): String {
+    val calendar = Calendar.getInstance().apply {
+        set(Calendar.HOUR_OF_DAY, hour)
+        set(Calendar.MINUTE, minute)
     }
+    return DateFormat.getTimeFormat(context).format(calendar.time)
 }

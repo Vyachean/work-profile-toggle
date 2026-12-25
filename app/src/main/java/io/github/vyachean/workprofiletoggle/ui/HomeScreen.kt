@@ -44,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -54,6 +55,11 @@ import io.github.vyachean.workprofiletoggle.HomePrimaryState
 import io.github.vyachean.workprofiletoggle.HomeUiState
 import io.github.vyachean.workprofiletoggle.R
 import io.github.vyachean.workprofiletoggle.ShizukuAvailability
+import java.time.ZoneId
+import java.time.LocalDate
+import io.github.vyachean.workprofiletoggle.ScheduleStatus
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -177,6 +183,9 @@ private fun StatusCard(
                     Text(text = statusTitle(state.primary), style = MaterialTheme.typography.headlineSmall)
                     statusDescription(state)?.let {
                         Text(text = it, style = MaterialTheme.typography.bodyMedium)
+                    }
+                    state.schedule.status?.let {
+                        Text(text = scheduleStatusText(it), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
@@ -368,6 +377,32 @@ private fun statusTitle(state: HomePrimaryState): String = stringResource(
         HomePrimaryState.WORK_PROFILE_UNKNOWN -> R.string.home_screen_work_profile_unknown_title
     },
 )
+
+@Composable
+private fun scheduleStatusText(status: ScheduleStatus): String {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val dayNames = stringArrayResource(R.array.schedule_day_names_until)
+    val until = remember(status.until, configuration, context) {
+        val local = status.until.withZoneSameInstant(ZoneId.systemDefault())
+        val time = formatClockTime(context, local.hour, local.minute)
+        // Today needs no day; a short day name needs no grammatical case.
+        if (local.toLocalDate() == LocalDate.now()) {
+            time
+        } else {
+            dayNames[local.dayOfWeek.ordinal] + ", " + time
+        }
+    }
+    val text = when (status.kind) {
+        ScheduleStatus.Kind.WORKING -> R.string.status_working_until
+        ScheduleStatus.Kind.PAUSED -> R.string.status_paused_until
+        ScheduleStatus.Kind.RESUMED_BY_HAND -> R.string.status_resumed_by_hand_until
+        ScheduleStatus.Kind.PAUSED_BY_HAND -> R.string.status_paused_by_hand_until
+        ScheduleStatus.Kind.POSTPONED -> R.string.status_postponed_until
+        ScheduleStatus.Kind.SKIPPED -> R.string.status_skipped_until
+    }
+    return stringResource(text, until)
+}
 
 @Composable
 private fun statusDescription(state: HomeUiState): String? {

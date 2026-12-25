@@ -70,6 +70,16 @@ def tap(text, timeout=30):
     shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
 
 
+def tap_described(description, timeout=30):
+    node = wait_for(
+        f"'{description}' on screen",
+        lambda: next((n for n in nodes() if n.get("content-desc") == description), None),
+        timeout,
+    )
+    left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
+    shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+
+
 def open_app():
     shell(f"am start -W -n {PACKAGE}/.MainActivity")
 
@@ -110,7 +120,7 @@ def device_time(minutes_ahead):
     return shell(f"date -d @$(($(date +%s) + {minutes_ahead * 60})) +%H:%M").strip()
 
 
-def set_schedule(resume_at, pause_at):
+def set_schedule(resume_at, pause_at, enabled=True):
     """Writes the schedule straight to storage, then opens the app so that it plans the alarm."""
     shell(f"am force-stop {PACKAGE}")
     # Android drops a force-stopped app's alarms a moment later, on a busy emulator several
@@ -122,7 +132,7 @@ def set_schedule(resume_at, pause_at):
     for element in list(root):
         if element.get("name", "").startswith("schedule_"):
             root.remove(element)
-    ET.SubElement(root, "boolean", name="schedule_enabled", value="true")
+    ET.SubElement(root, "boolean", name="schedule_enabled", value=str(enabled).lower())
     for name, value in (("schedule_resume_at", resume_at), ("schedule_pause_at", pause_at)):
         ET.SubElement(root, "string", name=name).text = value
     local = os.path.join(out, "prefs.xml")
@@ -211,6 +221,17 @@ def scheduled_resume():
     wait_paused(False, timeout=200)
 
 
+def work_hours_apply_at_once():
+    # Turning the schedule on asks for this permission on Android 13 and newer.
+    shell(f"pm grant {PACKAGE} android.permission.POST_NOTIFICATIONS", check=False)
+    for hours, expected in (((60, 120), True), ((-60, 60), False)):
+        set_schedule(device_time(hours[0]), device_time(hours[1]), enabled=False)
+        assert paused() != expected, "changed before the schedule was turned on"
+        tap_described("Run schedule")
+        wait_paused(expected)
+    screenshot("work-hours")
+
+
 def restart():
     # `svc power reboot` shuts Android down the way a person's restart does, so settings that
     # are saved lazily (app ops among them) survive. `adb reboot` skips that step.
@@ -272,6 +293,7 @@ scenario("Permission", permission)
 scenario("Manual pause and resume", manual)
 scenario("Scheduled pause", scheduled_pause)
 scenario("Scheduled resume", scheduled_resume)
+scenario("Work hours apply at once", work_hours_apply_at_once)
 scenario("Schedule after reboot", reboot)
 scenario("Pause due around a restart", missed_boundary)
 for attempt in range(int(os.environ.get("PAUSE_REPEATS", "0"))):

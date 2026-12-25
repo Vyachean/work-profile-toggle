@@ -89,6 +89,14 @@ internal class WorkProfileAppDependencies(
         workProfileRepository = workProfileRepository,
         quietModeController = quietModeController,
         shortcutToken = shortcutToken,
+        onChangedByHand = { paused ->
+            // An edit still waiting to be applied must not undo this.
+            scheduleChange.settle()
+            // What the last scheduled change failed to do no longer matters.
+            scheduleRuntimeResultStore.clearActionFailure()
+            // A profile resumed by hand may be due a warning that was not shown while it was paused.
+            if (!paused) pauseWarningHandler.profileResumed()
+        },
     )
 
     private val scheduleWorkProfileController: ScheduleWorkProfileController by lazy {
@@ -111,6 +119,26 @@ internal class WorkProfileAppDependencies(
             refreshBoundaryPlan = { scheduleBoundaryPlanner.refresh() },
             clock = clock,
             postponementStore = pausePostponementStore,
+            beforeBoundary = { scheduleChange.settle() },
+        )
+    }
+
+    /** For a change made on the screen: Android may ask to unlock the profile to resume it. */
+    private val applyScheduleNow: ScheduleBoundaryHandler by lazy {
+        ScheduleBoundaryRuntimeHandler(
+            scheduleStore = scheduleStore,
+            runtimeResultStore = scheduleRuntimeResultStore,
+            workProfileReconciler = DefaultScheduleWorkProfileReconciler(
+                AndroidScheduleWorkProfileController(
+                    workProfileRepository = workProfileRepository,
+                    quietModeController = quietModeController,
+                    actionDispatcher = actionDispatcher,
+                    userInitiated = true,
+                ),
+            ),
+            refreshBoundaryPlan = { scheduleBoundaryPlanner.refresh() },
+            clock = clock,
+            postponementStore = pausePostponementStore,
         )
     }
 
@@ -127,10 +155,12 @@ internal class WorkProfileAppDependencies(
 
     val scheduleChange: ScheduleChange by lazy {
         ScheduleChange(
+            keyValueStore = keyValueStore,
             scheduleStore = scheduleStore,
             postponementStore = pausePostponementStore,
             replan = { scheduleBoundaryPlanner.refresh() },
-            boundaryHandler = scheduleBoundaryHandler,
+            applyNow = applyScheduleNow,
+            applyInBackground = scheduleBoundaryHandler,
             clock = clock,
         )
     }
@@ -145,6 +175,7 @@ internal class WorkProfileAppDependencies(
             replan = { scheduleBoundaryPlanner.refresh() },
             clock = clock,
             settings = pauseWarningSettings,
+            planner = AndroidPauseWarningPlanner(appContext, shownPauseWarning, clock, pauseWarningSettings),
         )
     }
 

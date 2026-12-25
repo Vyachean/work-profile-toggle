@@ -16,6 +16,8 @@ internal object NoOpHomeScreenActions : HomeScreenActions {
     override fun setPauseTime(time: ScheduleTime) = Unit
     override fun setResumeTime(time: ScheduleTime) = Unit
     override fun setActiveDays(days: Set<ScheduleDay>) = Unit
+    override fun holdScheduleEdits(hold: Boolean) = Unit
+
     override fun setScheduleEnabled(enabled: Boolean) = Unit
     override fun openExactAlarmSettings() = Unit
     override fun setPauseWarningLead(minutes: Int) = Unit

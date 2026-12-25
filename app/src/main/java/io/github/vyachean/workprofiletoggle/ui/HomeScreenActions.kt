@@ -17,6 +17,9 @@ internal interface HomeScreenActions {
     fun setResumeTime(time: ScheduleTime)
     fun setActiveDays(days: Set<ScheduleDay>)
     fun setScheduleEnabled(enabled: Boolean)
+
+    /** True while a time is being picked, so earlier edits are not applied meanwhile. */
+    fun holdScheduleEdits(hold: Boolean)
     fun openExactAlarmSettings()
     fun setPauseWarningLead(minutes: Int)
     fun allowPauseWarnings()
