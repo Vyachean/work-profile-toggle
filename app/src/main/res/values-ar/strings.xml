@@ -85,6 +85,14 @@
     <string name="schedule_summary_blocked">في انتظار إذن المنبّهات</string>
     <string name="schedule_summary_next_pause">الإيقاف التالي: %1$s، %2$s</string>
     <string name="schedule_summary_next_resume">التشغيل التالي: %1$s، %2$s</string>
+    <string name="schedule_summary_postponed">تم تأجيل الإيقاف. %1$s</string>
+    <string name="schedule_summary_skipped">لا إيقاف اليوم. %1$s</string>
+    <string name="pause_warning_channel">تنبيه قبل الإيقاف المؤقت</string>
+    <string name="pause_warning_title">سيتوقف ملف العمل مؤقتًا في %1$s</string>
+    <string name="pause_warning_postpone">تأجيل 30 دقيقة</string>
+    <string name="pause_warning_skip">ليس اليوم</string>
+    <string name="pause_warning_blocked">اسمح بالإشعارات ليصلك تنبيه قبل الإيقاف وتتمكن من تأجيله.</string>
+    <string name="pause_warning_allow">السماح بالإشعارات</string>
     <string name="clear_schedule_title">هل تريد مسح الجدول؟</string>
     <string name="clear_schedule_description">ستُحذف الأوقات والأيام. يبقى ملف العمل على حاله.</string>
     <string name="permission_description">لا يسمح Android لهذا التطبيق بإيقاف ملف العمل مؤقتًا إلا بعد منحه إذنًا مرة واحدة.</string>

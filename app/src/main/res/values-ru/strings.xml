@@ -85,6 +85,14 @@
     <string name="schedule_summary_blocked">Нужен доступ к будильникам</string>
     <string name="schedule_summary_next_pause">Пауза: %1$s, %2$s</string>
     <string name="schedule_summary_next_resume">Включение: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Пауза отложена. %1$s</string>
+    <string name="schedule_summary_skipped">Сегодня без паузы. %1$s</string>
+    <string name="pause_warning_channel">Предупреждение перед паузой</string>
+    <string name="pause_warning_title">Рабочий профиль отключится в %1$s</string>
+    <string name="pause_warning_postpone">Отложить на 30 мин</string>
+    <string name="pause_warning_skip">Не сегодня</string>
+    <string name="pause_warning_blocked">Разрешите уведомления, чтобы получать предупреждение перед паузой и откладывать её.</string>
+    <string name="pause_warning_allow">Разрешить уведомления</string>
     <string name="clear_schedule_title">Очистить расписание?</string>
     <string name="clear_schedule_description">Время и дни будут удалены. Рабочий профиль останется в текущем состоянии.</string>
     <string name="permission_description">Android разрешает приложению приостанавливать рабочий профиль только после однократной выдачи разрешения.</string>

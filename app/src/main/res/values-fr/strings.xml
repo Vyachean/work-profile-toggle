@@ -85,6 +85,14 @@
     <string name="schedule_summary_blocked">Accès aux alarmes requis</string>
     <string name="schedule_summary_next_pause">Pause : %1$s, %2$s</string>
     <string name="schedule_summary_next_resume">Reprise : %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Pause reportée. %1$s</string>
+    <string name="schedule_summary_skipped">Pas de pause aujourd\'hui. %1$s</string>
+    <string name="pause_warning_channel">Alerte avant une pause</string>
+    <string name="pause_warning_title">Le profil professionnel sera mis en pause à %1$s</string>
+    <string name="pause_warning_postpone">Reporter de 30 min</string>
+    <string name="pause_warning_skip">Pas aujourd\'hui</string>
+    <string name="pause_warning_blocked">Autorisez les notifications pour être prévenu avant une pause et la reporter.</string>
+    <string name="pause_warning_allow">Autoriser les notifications</string>
     <string name="clear_schedule_title">Effacer le planning ?</string>
     <string name="clear_schedule_description">Les heures et les jours seront supprimés. Le profil professionnel reste en l\'état.</string>
     <string name="permission_description">Android n\'autorise cette application à mettre en pause le profil professionnel qu\'après une autorisation accordée une seule fois.</string>

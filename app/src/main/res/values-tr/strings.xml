@@ -85,6 +85,14 @@
     <string name="schedule_summary_blocked">Alarm erişimi bekleniyor</string>
     <string name="schedule_summary_next_pause">Duraklatma: %1$s, %2$s</string>
     <string name="schedule_summary_next_resume">Devam: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Duraklatma ertelendi. %1$s</string>
+    <string name="schedule_summary_skipped">Bugün duraklatma yok. %1$s</string>
+    <string name="pause_warning_channel">Duraklatma öncesi uyarı</string>
+    <string name="pause_warning_title">İş profili duraklatılacak: %1$s</string>
+    <string name="pause_warning_postpone">30 dk ertele</string>
+    <string name="pause_warning_skip">Bugün değil</string>
+    <string name="pause_warning_blocked">Duraklatmadan önce uyarılmak ve onu ertelemek için bildirimlere izin verin.</string>
+    <string name="pause_warning_allow">Bildirimlere izin ver</string>
     <string name="clear_schedule_title">Zamanlama temizlensin mi?</string>
     <string name="clear_schedule_description">Saatler ve günler silinecek. İş profili şu anki durumunda kalır.</string>
     <string name="permission_description">Android, bu uygulamanın iş profilini duraklatmasına ancak bir kerelik bir izinden sonra olanak tanır.</string>

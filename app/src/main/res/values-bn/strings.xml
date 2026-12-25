@@ -85,6 +85,14 @@
     <string name="schedule_summary_blocked">অ্যালার্মের অনুমতির অপেক্ষায়</string>
     <string name="schedule_summary_next_pause">পরের বিরতি: %1$s, %2$s</string>
     <string name="schedule_summary_next_resume">পরের চালু: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">বিরতি পিছানো হয়েছে। %1$s</string>
+    <string name="schedule_summary_skipped">আজ বিরতি নেই। %1$s</string>
+    <string name="pause_warning_channel">বিরতির আগে সতর্কবার্তা</string>
+    <string name="pause_warning_title">ওয়ার্ক প্রোফাইল %1$s-এ থামবে</string>
+    <string name="pause_warning_postpone">30 মিনিট পিছান</string>
+    <string name="pause_warning_skip">আজ নয়</string>
+    <string name="pause_warning_blocked">বিরতির আগে জানতে ও তা পিছাতে বিজ্ঞপ্তির অনুমতি দিন।</string>
+    <string name="pause_warning_allow">বিজ্ঞপ্তির অনুমতি দিন</string>
     <string name="clear_schedule_title">সময়সূচি মুছবেন?</string>
     <string name="clear_schedule_description">সময় ও দিন মুছে যাবে। ওয়ার্ক প্রোফাইল এখন যেমন আছে তেমনই থাকবে।</string>
     <string name="permission_description">একবার অনুমতি দিলেই Android এই অ্যাপকে ওয়ার্ক প্রোফাইল থামাতে দেয়।</string>

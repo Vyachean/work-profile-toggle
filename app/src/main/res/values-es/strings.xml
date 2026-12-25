@@ -85,6 +85,14 @@
     <string name="schedule_summary_blocked">Falta acceso a las alarmas</string>
     <string name="schedule_summary_next_pause">Pausa: %1$s, %2$s</string>
     <string name="schedule_summary_next_resume">Activación: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Pausa aplazada. %1$s</string>
+    <string name="schedule_summary_skipped">Hoy sin pausa. %1$s</string>
+    <string name="pause_warning_channel">Aviso antes de una pausa</string>
+    <string name="pause_warning_title">El perfil de trabajo se pausa a las %1$s</string>
+    <string name="pause_warning_postpone">Aplazar 30 min</string>
+    <string name="pause_warning_skip">Hoy no</string>
+    <string name="pause_warning_blocked">Permite las notificaciones para recibir un aviso antes de la pausa y aplazarla.</string>
+    <string name="pause_warning_allow">Permitir notificaciones</string>
     <string name="clear_schedule_title">¿Borrar el horario?</string>
     <string name="clear_schedule_description">Se borrarán las horas y los días. El perfil de trabajo se queda como está.</string>
     <string name="permission_description">Android solo permite que esta aplicación pause el perfil de trabajo tras conceder un permiso una vez.</string>

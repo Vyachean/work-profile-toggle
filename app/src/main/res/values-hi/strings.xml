@@ -85,6 +85,14 @@
     <string name="schedule_summary_blocked">अलार्म की अनुमति का इंतज़ार</string>
     <string name="schedule_summary_next_pause">अगली बार रुकेगी: %1$s, %2$s</string>
     <string name="schedule_summary_next_resume">अगली बार चालू होगी: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">रोकना टाल दिया गया। %1$s</string>
+    <string name="schedule_summary_skipped">आज नहीं रुकेगी। %1$s</string>
+    <string name="pause_warning_channel">रोकने से पहले चेतावनी</string>
+    <string name="pause_warning_title">वर्क प्रोफ़ाइल %1$s पर रुकेगी</string>
+    <string name="pause_warning_postpone">30 मिनट टालें</string>
+    <string name="pause_warning_skip">आज नहीं</string>
+    <string name="pause_warning_blocked">रोकने से पहले सूचना पाने और उसे टालने के लिए नोटिफ़िकेशन की अनुमति दें।</string>
+    <string name="pause_warning_allow">नोटिफ़िकेशन की अनुमति दें</string>
     <string name="clear_schedule_title">शेड्यूल हटाएँ?</string>
     <string name="clear_schedule_description">समय और दिन हटा दिए जाएँगे। वर्क प्रोफ़ाइल जैसी है वैसी रहेगी।</string>
     <string name="permission_description">Android इस ऐप को वर्क प्रोफ़ाइल रोकने की इजाज़त एक बार अनुमति देने के बाद ही देता है।</string>

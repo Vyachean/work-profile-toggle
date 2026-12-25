@@ -85,6 +85,14 @@
     <string name="schedule_summary_blocked">Đang chờ quyền chuông báo</string>
     <string name="schedule_summary_next_pause">Tạm dừng: %1$s, %2$s</string>
     <string name="schedule_summary_next_resume">Bật lại: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Đã hoãn tạm dừng. %1$s</string>
+    <string name="schedule_summary_skipped">Hôm nay không tạm dừng. %1$s</string>
+    <string name="pause_warning_channel">Cảnh báo trước khi tạm dừng</string>
+    <string name="pause_warning_title">Hồ sơ công việc sẽ tạm dừng lúc %1$s</string>
+    <string name="pause_warning_postpone">Hoãn 30 phút</string>
+    <string name="pause_warning_skip">Để hôm khác</string>
+    <string name="pause_warning_blocked">Cho phép thông báo để được nhắc trước khi tạm dừng và có thể hoãn.</string>
+    <string name="pause_warning_allow">Cho phép thông báo</string>
     <string name="clear_schedule_title">Xóa lịch?</string>
     <string name="clear_schedule_description">Giờ và ngày sẽ bị xóa. Hồ sơ công việc giữ nguyên trạng thái hiện tại.</string>
     <string name="permission_description">Android chỉ cho phép ứng dụng này tạm dừng hồ sơ công việc sau khi được cấp quyền một lần.</string>

@@ -85,6 +85,14 @@
     <string name="schedule_summary_blocked">Serve l\'accesso alle sveglie</string>
     <string name="schedule_summary_next_pause">Pausa: %1$s, %2$s</string>
     <string name="schedule_summary_next_resume">Ripresa: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Pausa rinviata. %1$s</string>
+    <string name="schedule_summary_skipped">Oggi niente pausa. %1$s</string>
+    <string name="pause_warning_channel">Avviso prima di una pausa</string>
+    <string name="pause_warning_title">Il profilo di lavoro va in pausa alle %1$s</string>
+    <string name="pause_warning_postpone">Rinvia di 30 min</string>
+    <string name="pause_warning_skip">Non oggi</string>
+    <string name="pause_warning_blocked">Consenti le notifiche per ricevere un avviso prima della pausa e rinviarla.</string>
+    <string name="pause_warning_allow">Consenti notifiche</string>
     <string name="clear_schedule_title">Cancellare la programmazione?</string>
     <string name="clear_schedule_description">Orari e giorni verranno rimossi. Il profilo di lavoro resta com\'è.</string>
     <string name="permission_description">Android consente a questa app di mettere in pausa il profilo di lavoro solo dopo un\'autorizzazione concessa una volta.</string>

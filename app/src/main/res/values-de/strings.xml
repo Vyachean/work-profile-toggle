@@ -85,6 +85,14 @@
     <string name="schedule_summary_blocked">Wecker-Zugriff fehlt</string>
     <string name="schedule_summary_next_pause">Pause: %1$s, %2$s</string>
     <string name="schedule_summary_next_resume">Start: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Pause verschoben. %1$s</string>
+    <string name="schedule_summary_skipped">Heute keine Pause. %1$s</string>
+    <string name="pause_warning_channel">Hinweis vor einer Pause</string>
+    <string name="pause_warning_title">Arbeitsprofil pausiert um %1$s</string>
+    <string name="pause_warning_postpone">30 Min. später</string>
+    <string name="pause_warning_skip">Heute nicht</string>
+    <string name="pause_warning_blocked">Erlaube Benachrichtigungen, um vor einer Pause gewarnt zu werden und sie zu verschieben.</string>
+    <string name="pause_warning_allow">Benachrichtigungen erlauben</string>
     <string name="clear_schedule_title">Zeitplan löschen?</string>
     <string name="clear_schedule_description">Zeiten und Tage werden entfernt. Das Arbeitsprofil bleibt, wie es ist.</string>
     <string name="permission_description">Android erlaubt dieser App das Pausieren des Arbeitsprofils erst nach einer einmaligen Berechtigung.</string>

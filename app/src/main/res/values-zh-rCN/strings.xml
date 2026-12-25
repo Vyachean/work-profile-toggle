@@ -85,6 +85,14 @@
     <string name="schedule_summary_blocked">等待闹钟权限</string>
     <string name="schedule_summary_next_pause">下次暂停:%1$s %2$s</string>
     <string name="schedule_summary_next_resume">下次恢复:%1$s %2$s</string>
+    <string name="schedule_summary_postponed">暂停已推迟。%1$s</string>
+    <string name="schedule_summary_skipped">今天不暂停。%1$s</string>
+    <string name="pause_warning_channel">暂停前提醒</string>
+    <string name="pause_warning_title">工作资料将于 %1$s 暂停</string>
+    <string name="pause_warning_postpone">推迟 30 分钟</string>
+    <string name="pause_warning_skip">今天不暂停</string>
+    <string name="pause_warning_blocked">允许通知,即可在暂停前收到提醒并推迟。</string>
+    <string name="pause_warning_allow">允许通知</string>
     <string name="clear_schedule_title">要清除定时吗?</string>
     <string name="clear_schedule_description">时间和日期将被删除。工作资料保持当前状态。</string>
     <string name="permission_description">本应用需要一次性授权,Android 才允许它暂停工作资料。</string>
