@@ -15,7 +15,8 @@ If the agent image's Debian release has no `openjdk-17-jdk-headless`, use a newe
 ## Commands
 
 - Add the `AI` label (or the processing label configured in ProPR) to an issue to have an agent implement it.
-- Comment `/review` on a pull request for a read-only review, and `/fix` to apply its findings. Both work on pull requests ProPR did not create.
+- Comment `/review` on a pull request for a read-only review, and `/fix` to apply its findings.
+- A self-hosted ProPR that polls GitHub ignores these comments on a pull request without a processing label such as `AI` or `propr`, and adding `!propr` to the comment does not help. Without a label, start the command on the ProPR host: `propr task followup <task-id> "/review"`. With a label, ProPR may also treat other comments on that pull request as tasks.
 
 ## Network
 
