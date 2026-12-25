@@ -135,6 +135,18 @@ For an overnight interval, the selected active day is the day on which the activ
 
 The runtime is implemented as a baseline and remains in real-device validation. It should not be described as broadly validated until the smoke-test checklist is completed on real devices.
 
+## Quick Settings tile
+
+The Quick Settings tile is a secondary surface for the selected work profile. The user adds it from the system Quick Settings editor; the app never prompts for it.
+
+- The tile shows **Active** or **Paused** as its subtitle, and tapping it pauses or resumes the profile.
+- The tile is inactive with **Setup needed** when the permission is missing, no work profile exists, several profiles exist without a selection, or the selected profile is gone. Tapping it opens the app.
+- When the state cannot be read, the tile shows **Status unknown** and tapping it opens the app.
+- On a locked device, a tap waits for the unlock before it changes the profile.
+- Results are recorded as the last result, so Diagnostics shows them.
+
+The tile does not replace the main screen. Setup, the schedule, and profile selection stay in the app.
+
 ## Advanced flow
 
 The information button in the Home top bar opens the Diagnostics screen.

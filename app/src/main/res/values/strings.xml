@@ -112,6 +112,11 @@
     <string name="shizuku_failed_message">Could not grant the permission. See Diagnostics for details.</string>
     <string name="shizuku_open_failed_message">Could not open Shizuku.</string>
     <string name="shizuku_grant_failed_result">Shizuku setup failed: %1$s</string>
+    <string name="quick_settings_tile_label">Work profile</string>
+    <string name="quick_settings_subtitle_active">Active</string>
+    <string name="quick_settings_subtitle_paused">Paused</string>
+    <string name="quick_settings_subtitle_setup_needed">Setup needed</string>
+    <string name="quick_settings_subtitle_status_unknown">Status unknown</string>
     <string name="section_expanded">Expanded</string>
     <string name="section_collapsed">Collapsed</string>
 </resources>

@@ -15,10 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import io.github.vyachean.workprofiletoggle.ui.HomeMessage
 import io.github.vyachean.workprofiletoggle.ui.HomeScreenActions
-import java.text.SimpleDateFormat
 import java.time.ZonedDateTime
-import java.util.Date
-import java.util.Locale
 
 /** Reads the platform into screen state and carries out what the user asks for. */
 internal class HomeViewModel(application: Application) : AndroidViewModel(application), HomeScreenActions {
@@ -199,17 +196,9 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
 
     private fun dispatch(userHandle: UserHandle, action: QuietModeAction) {
         val result = dependencies.actionDispatcher.dispatch(userHandle, action, userInitiated = true)
+        dependencies.actionResultText(action, result)?.let(::record)
         when (result) {
             is WorkProfileActionResult.Completed -> {
-                record(
-                    app.getString(
-                        R.string.operation_returned,
-                        operationLabel(action),
-                        result.userHandle.toString(),
-                        result.changed.toString(),
-                        SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(Date()),
-                    ),
-                )
                 if (!result.changed) {
                     val resume = when (action) {
                         QuietModeAction.Disable -> true
@@ -227,7 +216,6 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
                 }
             }
             is WorkProfileActionResult.Failed -> {
-                record(dependencies.formatFailure(operationLabel(action), result.error))
                 message = HomeMessage(R.string.action_failed_message, offerDiagnostics = true)
             }
             WorkProfileActionResult.Ignored,
@@ -241,14 +229,6 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
         lastResult = result
         dependencies.actionResultStore.save(result)
     }
-
-    private fun operationLabel(action: QuietModeAction): String = app.getString(
-        when (action) {
-            QuietModeAction.Enable -> R.string.operation_enable_quiet_mode
-            QuietModeAction.Disable -> R.string.operation_disable_quiet_mode
-            QuietModeAction.Toggle -> R.string.operation_toggle_quiet_mode
-        },
-    )
 
     private fun quietMode(userHandle: UserHandle): Result<Boolean> =
         dependencies.quietModeController.isQuietModeEnabled(userHandle)
