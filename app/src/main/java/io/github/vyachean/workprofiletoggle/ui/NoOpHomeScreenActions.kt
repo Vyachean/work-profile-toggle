@@ -1,18 +1,22 @@
 package io.github.vyachean.workprofiletoggle.ui
 
+import io.github.vyachean.workprofiletoggle.QuietModeAction
+import io.github.vyachean.workprofiletoggle.ScheduleDay
+import io.github.vyachean.workprofiletoggle.ScheduleTime
+
 internal object NoOpHomeScreenActions : HomeScreenActions {
     override fun checkAgain() = Unit
     override fun pauseWorkProfile() = Unit
     override fun resumeWorkProfile() = Unit
-    override fun changeProfile() = Unit
+    override fun selectProfile(serialNumber: Long) = Unit
     override fun copySetupText() = Unit
-    override fun setPauseTime() = Unit
-    override fun setResumeTime() = Unit
-    override fun chooseActiveDays() = Unit
-    override fun enableSchedule() = Unit
-    override fun disableSchedule() = Unit
+    override fun setPauseTime(time: ScheduleTime) = Unit
+    override fun setResumeTime(time: ScheduleTime) = Unit
+    override fun setActiveDays(days: Set<ScheduleDay>) = Unit
+    override fun setScheduleEnabled(enabled: Boolean) = Unit
     override fun openExactAlarmSettings() = Unit
     override fun clearSchedule() = Unit
-    override fun copyDiagnostics() = Unit
-    override fun showAdvanced() = Unit
+    override fun copyScheduleDiagnostics() = Unit
+    override fun runProfileAction(profileIndex: Int, action: QuietModeAction) = Unit
+    override fun messageShown() = Unit
 }

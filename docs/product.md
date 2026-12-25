@@ -137,7 +137,7 @@ The runtime is implemented as a baseline and remains in real-device validation. 
 
 ## Advanced flow
 
-The Home screen keeps an Advanced card as a secondary entry point.
+The information button in the Home top bar opens the Diagnostics screen.
 
 Diagnostics may expose:
 
@@ -147,4 +147,4 @@ Diagnostics may expose:
 - last manual action result;
 - advanced per-profile Pause, Resume, and Toggle actions.
 
-Configured schedules provide a separate copyable schedule diagnostics payload. ADB setup guidance remains in the Setup card only while the permission is missing.
+Configured schedules provide a separate copyable schedule diagnostics payload. ADB setup guidance remains on the permission card only while the permission is missing.

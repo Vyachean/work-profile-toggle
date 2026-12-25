@@ -1,38 +1,22 @@
 package io.github.vyachean.workprofiletoggle.ui
 
+import io.github.vyachean.workprofiletoggle.QuietModeAction
+import io.github.vyachean.workprofiletoggle.ScheduleDay
+import io.github.vyachean.workprofiletoggle.ScheduleTime
+
 internal interface HomeScreenActions {
     fun checkAgain()
     fun pauseWorkProfile()
     fun resumeWorkProfile()
-    fun changeProfile()
+    fun selectProfile(serialNumber: Long)
     fun copySetupText()
-    fun setPauseTime()
-    fun setResumeTime()
-    fun chooseActiveDays()
-    fun enableSchedule()
-    fun disableSchedule()
+    fun setPauseTime(time: ScheduleTime)
+    fun setResumeTime(time: ScheduleTime)
+    fun setActiveDays(days: Set<ScheduleDay>)
+    fun setScheduleEnabled(enabled: Boolean)
     fun openExactAlarmSettings()
     fun clearSchedule()
-    fun copyDiagnostics()
-    fun showAdvanced()
+    fun copyScheduleDiagnostics()
+    fun runProfileAction(profileIndex: Int, action: QuietModeAction)
+    fun messageShown()
 }
-
-internal fun homeScreenEventHandler(actions: HomeScreenActions): HomeScreenEventHandler =
-    HomeScreenEventHandler { event ->
-        when (event) {
-            HomeScreenEvent.CheckAgain -> actions.checkAgain()
-            HomeScreenEvent.PauseWorkProfile -> actions.pauseWorkProfile()
-            HomeScreenEvent.ResumeWorkProfile -> actions.resumeWorkProfile()
-            HomeScreenEvent.ChangeProfile -> actions.changeProfile()
-            HomeScreenEvent.CopySetupText -> actions.copySetupText()
-            HomeScreenEvent.SetPauseTime -> actions.setPauseTime()
-            HomeScreenEvent.SetResumeTime -> actions.setResumeTime()
-            HomeScreenEvent.ChooseActiveDays -> actions.chooseActiveDays()
-            HomeScreenEvent.EnableSchedule -> actions.enableSchedule()
-            HomeScreenEvent.DisableSchedule -> actions.disableSchedule()
-            HomeScreenEvent.OpenExactAlarmSettings -> actions.openExactAlarmSettings()
-            HomeScreenEvent.ClearSchedule -> actions.clearSchedule()
-            HomeScreenEvent.CopyDiagnostics -> actions.copyDiagnostics()
-            HomeScreenEvent.ShowAdvanced -> actions.showAdvanced()
-        }
-    }

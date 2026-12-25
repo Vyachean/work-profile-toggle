@@ -53,7 +53,7 @@ For a fresh install, install without `-r` and complete profile selection and per
 2. Increase system font size and confirm that cards, labels, values, and actions remain usable.
 3. Check system light appearance.
 4. Check system dark appearance.
-5. Confirm that the primary action, Setup card, Schedule card, and Advanced card remain visible and understandable.
+5. Confirm that the primary action, the Schedule card, the permission card when shown, and the Diagnostics button remain visible and understandable.
 6. Confirm that long active-day text and next-action text do not make essential actions unreachable.
 
 ## Setup and profile selection
@@ -68,7 +68,7 @@ For a fresh install, install without `-r` and complete profile selection and per
    ```
 
 5. Confirm that Setup reports the permission as missing.
-6. Use the Setup card copy action and confirm that the clipboard contains:
+6. Use **Copy command** and confirm that the clipboard contains:
 
    ```sh
    adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE
@@ -82,8 +82,8 @@ For a fresh install, install without `-r` and complete profile selection and per
 1. Confirm that the Home screen shows the current selected-profile state.
 2. Tap **Pause** and confirm that the profile becomes paused.
 3. Tap **Resume** and confirm that the profile becomes active.
-4. Open **Advanced → Diagnostics**.
-5. Open **Advanced** from the Diagnostics dialog, select a profile, and run **Toggle**.
+4. Open Diagnostics with the information button in the top bar.
+5. Run **Toggle** on a profile card.
 6. Confirm that the state changes.
 7. Reopen Diagnostics and confirm that the last result was updated.
 
