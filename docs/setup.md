@@ -61,7 +61,7 @@ The selected profile is persisted across app restarts and updates that keep app 
 
 Work-profile pause and resume require the protected Android permission `android.permission.MODIFY_QUIET_MODE`.
 
-When the permission is missing, the app shows the required command with a **Copy command** button. Run it from a trusted computer with ADB:
+When the permission is missing, the app offers Shizuku and, under **Or from a computer**, the command with a **Copy command** button. That section is open from the start on Android 10 and older, where Shizuku needs a computer too. Run the command from a trusted computer with ADB:
 
 ```sh
 adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE
