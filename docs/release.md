@@ -12,7 +12,7 @@ Run the `Test APK` workflow from `main` to get an APK signed with the release ke
 
 Run the `Emulator check` workflow to try the release build (signed with the CI debug key) on Android 11 and 14 emulators with a real work profile: manual pause and resume, a scheduled pause and resume, and the schedule across a restart. Set `pause_repeats` to repeat the scheduled pause when looking for a rare failure.
 
-It does not cover Shizuku, shortcuts, the pause warning, the Quick Settings tile, a work profile with its own lock, or manufacturer changes to Android; check those on a phone when they change.
+It writes schedules straight into the app's storage and grants permissions with adb, so it does not cover the schedule editor or the in-app permission prompts. It also does not cover Shizuku, shortcuts, the pause warning, the Quick Settings tile, a work profile with its own lock, or manufacturer changes to Android; check those on a phone when they change.
 
 ## Preferred release path
 

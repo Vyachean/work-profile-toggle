@@ -157,8 +157,8 @@ def dump_state():
 def scenario(name, body):
     print(f"--- {name}", flush=True)
     try:
-        body()
-        results.append((name, "passed", ""))
+        note = body()
+        results.append((name, "passed", note or ""))
     except Exception as error:  # report every scenario, not only the first failure
         traceback.print_exc()
         dump_state()
@@ -214,11 +214,13 @@ def scheduled_resume():
 def restart():
     # `svc power reboot` shuts Android down the way a person's restart does, so settings that
     # are saved lazily (app ops among them) survive. `adb reboot` skips that step.
+    before = shell("cat /proc/sys/kernel/random/boot_id").strip()
     shell("svc power reboot", check=False)
     time.sleep(20)
     wait_boot()
     adb("root")
     adb("wait-for-device")
+    assert shell("cat /proc/sys/kernel/random/boot_id").strip() != before, "the device did not restart"
 
 
 def reboot():
@@ -239,13 +241,18 @@ def missed_boundary():
     open_app()
     tap("Resume")
     wait_paused(False)
-    set_schedule(resume_at=device_time(-60), pause_at=device_time(1))
+    pause_at = device_time(2)
+    set_schedule(resume_at=device_time(-60), pause_at=pause_at)
     wait_for("a registered alarm", alarm_registered)
     wait_paused(False)
     shell("input keyevent KEYCODE_HOME")
-    # The restart takes longer than the minute left, or the alarm fires right after it.
+    assert not paused(), "paused before the restart"
     restart()
     wait_paused(True, timeout=180)
+    # Whether the pause was due while the device was down depends on how fast it restarted.
+    booted = int(shell("grep btime /proc/stat").split()[1])
+    due = int(shell(f"date -d {pause_at} +%s"))
+    return "caught up after start" if due < booted else "alarm fired after start"
 
 
 def repeated_pause():
@@ -266,7 +273,7 @@ scenario("Manual pause and resume", manual)
 scenario("Scheduled pause", scheduled_pause)
 scenario("Scheduled resume", scheduled_resume)
 scenario("Schedule after reboot", reboot)
-scenario("Pause due while restarting", missed_boundary)
+scenario("Pause due around a restart", missed_boundary)
 for attempt in range(int(os.environ.get("PAUSE_REPEATS", "0"))):
     scenario(f"Scheduled pause, repeat {attempt + 1}", repeated_pause)
 
