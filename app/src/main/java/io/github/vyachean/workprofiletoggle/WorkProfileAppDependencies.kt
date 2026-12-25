@@ -18,6 +18,8 @@ internal class WorkProfileAppDependencies(
 
     private val keyValueStore: KeyValueStore = SharedPreferencesKeyValueStore(preferences)
 
+    val shortcutToken: ShortcutToken = ShortcutToken(keyValueStore)
+
     val actionResultStore: ActionResultStore = ActionResultStore(
         keyValueStore = keyValueStore,
         defaultResult = appContext.getString(R.string.no_action_executed),
@@ -107,8 +109,6 @@ internal class WorkProfileAppDependencies(
             clock = clock,
         )
     }
-
-    val shortcutToken: ShortcutToken = ShortcutToken(keyValueStore)
 
     val shortcutController: ShortcutController by lazy {
         ShortcutController(
