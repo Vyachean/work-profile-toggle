@@ -69,6 +69,32 @@ class ScheduleResyncTest {
     }
 
     @Test
+    fun keepsAPostponedPauseAfterReboot() {
+        // 18:10, the 18:00 pause was postponed to 18:30.
+        val fixture = fixture(
+            now = at(day = 2, hour = 18).plusMinutes(10),
+            planned = WorkProfileScheduleBoundary(
+                at = at(day = 2, hour = 18).plusMinutes(30),
+                expectedState = WorkProfileScheduleExpectedState.PAUSED,
+            ),
+            expected = WorkProfileScheduleExpectedState.ACTIVE,
+            postponement = PausePostponement(
+                pauseAt = at(day = 2, hour = 18).toInstant(),
+                until = at(day = 2, hour = 18).plusMinutes(30).toInstant(),
+                skipped = false,
+            ),
+        )
+
+        fixture.resync.resync()
+
+        assertEquals(0, fixture.handler.calls)
+        assertEquals(
+            listOf(at(day = 2, hour = 18).plusMinutes(30).toInstant().toEpochMilli()),
+            fixture.backend.exact,
+        )
+    }
+
+    @Test
     fun doesNothingWhenScheduleIsDisabled() {
         val fixture = fixture(
             now = at(day = 3, hour = 10),
@@ -108,11 +134,13 @@ class ScheduleResyncTest {
         expected: WorkProfileScheduleExpectedState?,
         failure: ScheduleRuntimeFailureCategory? = null,
         saved: WorkProfileSchedule = schedule,
+        postponement: PausePostponement? = null,
     ): Fixture {
         val store = InMemoryKeyValueStore()
         val scheduleStore = WorkProfileScheduleStore(store)
         val results = ScheduleRuntimeResultStore(store)
         scheduleStore.save(saved)
+        postponement?.let { PausePostponementStore(store).save(it) }
         results.save(
             ScheduleRuntimeResult(
                 triggerTime = now.minusHours(1),
@@ -129,13 +157,15 @@ class ScheduleResyncTest {
         val backend = RecordingAlarmBackend()
         val handler = RecordingHandler()
         val planner = ScheduleBoundaryPlanner(
+            postponementStore = PausePostponementStore(store),
+            pauseWarningPlanner = NoPauseWarnings,
             scheduleStore = scheduleStore,
             alarmScheduler = ScheduleAlarmScheduler(backend, clock),
             runtimeResultStore = results,
             clock = clock,
         )
         return Fixture(
-            resync = ScheduleResync(scheduleStore, results, planner, handler, clock),
+            resync = ScheduleResync(scheduleStore, results, planner, handler, clock, PausePostponementStore(store)),
             results = results,
             backend = backend,
             handler = handler,

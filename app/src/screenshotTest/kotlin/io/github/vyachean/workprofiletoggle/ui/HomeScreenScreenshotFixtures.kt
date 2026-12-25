@@ -5,6 +5,7 @@ import io.github.vyachean.workprofiletoggle.HomeProfileOption
 import io.github.vyachean.workprofiletoggle.HomeUiState
 import io.github.vyachean.workprofiletoggle.HomeUiStateFactory
 import io.github.vyachean.workprofiletoggle.HomeUiStateInput
+import io.github.vyachean.workprofiletoggle.PausePostponement
 import io.github.vyachean.workprofiletoggle.ScheduleDay
 import io.github.vyachean.workprofiletoggle.ScheduleExactAlarmAccessState
 import io.github.vyachean.workprofiletoggle.ScheduleRuntimeActionResult
@@ -130,6 +131,20 @@ internal object HomeScreenScreenshotStates {
         )
     }
 
+    fun postponedWithWarningsBlocked(): HomeUiState {
+        // 2026-01-02 18:10, the 18:00 pause was postponed to 18:30.
+        val pauseAt = now.withHour(18)
+        return createState(
+            at = pauseAt.plusMinutes(10),
+            pausePostponement = PausePostponement(
+                pauseAt = pauseAt.toInstant(),
+                until = pauseAt.plusMinutes(30).toInstant(),
+                skipped = false,
+            ),
+            pauseWarningsAllowed = false,
+        )
+    }
+
     private fun createState(
         profilesAvailable: Boolean = true,
         availableProfileCount: Int = 1,
@@ -140,6 +155,9 @@ internal object HomeScreenScreenshotStates {
         exactAlarmAccessState: ScheduleExactAlarmAccessState = ScheduleExactAlarmAccessState.GRANTED,
         runtimeResult: ScheduleRuntimeResult? = null,
         profileOptions: List<HomeProfileOption> = emptyList(),
+        at: ZonedDateTime = now,
+        pausePostponement: PausePostponement? = null,
+        pauseWarningsAllowed: Boolean = true,
     ): HomeUiState {
         return HomeUiStateFactory.from(
             input = HomeUiStateInput(
@@ -152,8 +170,10 @@ internal object HomeScreenScreenshotStates {
                 exactAlarmAccessState = exactAlarmAccessState,
                 scheduleRuntimeResult = runtimeResult,
                 profileOptions = profileOptions,
+                pausePostponement = pausePostponement,
+                pauseWarningsAllowed = pauseWarningsAllowed,
             ),
-            now = now,
+            now = at,
         )
     }
 

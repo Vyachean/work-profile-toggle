@@ -1,16 +1,20 @@
 package io.github.vyachean.workprofiletoggle
 
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import io.github.vyachean.workprofiletoggle.ui.HomeScreenActions
 import io.github.vyachean.workprofiletoggle.ui.WorkProfileToggleApp
@@ -27,11 +31,37 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Set when the user pressed Allow, so a refusal without a dialog opens settings instead. */
+    private var openSettingsIfRefused = false
+
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            val refusedForGood = !granted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
+            if (openSettingsIfRefused && refusedForGood) openNotificationSettings()
+            openSettingsIfRefused = false
+            viewModel.refresh()
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         val actions = object : HomeScreenActions by viewModel {
+            // The warning permission is asked for when a schedule starts to run.
+            override fun setScheduleEnabled(enabled: Boolean) = askWhenScheduleStarts {
+                viewModel.setScheduleEnabled(enabled)
+            }
+
+            override fun allowPauseWarnings() {
+                if (needsNotificationPermission()) {
+                    openSettingsIfRefused = true
+                    notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                    openNotificationSettings()
+                }
+            }
+
             override fun openExactAlarmSettings() {
                 if (!AndroidScheduleExactAlarmAccess(this@MainActivity).openAppSettings()) {
                     viewModel.onExactAlarmSettingsUnavailable()
@@ -57,6 +87,28 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
+        }
+    }
+
+    private fun askWhenScheduleStarts(change: () -> Unit) {
+        val wasEnabled = viewModel.scheduleEnabled
+        change()
+        if (!wasEnabled && viewModel.scheduleEnabled && needsNotificationPermission()) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    private fun needsNotificationPermission(): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+
+    private fun openNotificationSettings() {
+        val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        try {
+            startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            viewModel.onExactAlarmSettingsUnavailable()
         }
     }
 

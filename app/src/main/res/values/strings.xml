@@ -88,6 +88,14 @@
     <string name="schedule_summary_blocked">Waiting for alarm access</string>
     <string name="schedule_summary_next_pause">Pauses %1$s at %2$s</string>
     <string name="schedule_summary_next_resume">Resumes %1$s at %2$s</string>
+    <string name="schedule_summary_postponed">Pause postponed. %1$s</string>
+    <string name="schedule_summary_skipped">No pause today. %1$s</string>
+    <string name="pause_warning_channel">Warning before a pause</string>
+    <string name="pause_warning_title">Work profile pauses at %1$s</string>
+    <string name="pause_warning_postpone">Postpone 30 min</string>
+    <string name="pause_warning_skip">Not today</string>
+    <string name="pause_warning_blocked">Allow notifications to be warned before a pause and postpone it.</string>
+    <string name="pause_warning_allow">Allow notifications</string>
     <string name="clear_schedule_title">Clear schedule?</string>
     <string name="clear_schedule_description">Times and days will be removed. The work profile stays as it is now.</string>
     <string-array name="schedule_day_initials">

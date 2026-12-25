@@ -5,16 +5,18 @@ import java.time.ZonedDateTime
 internal data class ScheduleRuntimeStatusSummary(
     val nextAction: ScheduleRuntimeNextAction?,
     val issue: ScheduleRuntimeIssue?,
+    val postponement: PausePostponement? = null,
 ) {
     companion object {
         fun from(
             schedule: WorkProfileSchedule,
             result: ScheduleRuntimeResult?,
             now: ZonedDateTime = ZonedDateTime.now(),
+            postponement: PausePostponement? = null,
         ): ScheduleRuntimeStatusSummary? {
             if (!schedule.enabled) return null
 
-            val calculation = WorkProfileScheduleCalculator.evaluate(schedule, now)
+            val calculation = WorkProfileScheduleCalculator.evaluate(schedule, now, postponement)
             val nextAction = calculation.nextBoundaryOrNull()?.toNextAction()
             val configurationIssue = calculation.failureIssueOrNull()
             val runtimeIssue = result?.failureCategory?.toRuntimeIssue()
@@ -23,6 +25,7 @@ internal data class ScheduleRuntimeStatusSummary(
                 issue = configurationIssue
                     ?: runtimeIssue
                     ?: ScheduleRuntimeIssue.PENDING.takeIf { nextAction == null },
+                postponement = (calculation as? WorkProfileScheduleCalculation.Ready)?.postponement,
             )
         }
     }

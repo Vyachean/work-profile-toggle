@@ -220,6 +220,8 @@ class ScheduleBoundaryPlannerTest {
             runtimeResultStore = runtimeResultStore,
             backend = backend,
             planner = ScheduleBoundaryPlanner(
+                postponementStore = PausePostponementStore(InMemoryKeyValueStore()),
+                pauseWarningPlanner = NoPauseWarnings,
                 scheduleStore = scheduleStore,
                 alarmScheduler = alarmScheduler,
                 runtimeResultStore = runtimeResultStore,

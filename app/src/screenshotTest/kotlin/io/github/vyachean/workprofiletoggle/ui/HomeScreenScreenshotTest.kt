@@ -143,3 +143,12 @@ fun HomeScreenAndroidRequestRejectedScreenshot() {
         state = HomeScreenScreenshotStates.androidRequestRejected(),
     )
 }
+
+@PreviewTest
+@PhoneLightScreenshot
+@Composable
+fun HomeScreenPostponedPauseScreenshot() {
+    HomeScreenScreenshotFixture(
+        state = HomeScreenScreenshotStates.postponedWithWarningsBlocked(),
+    )
+}

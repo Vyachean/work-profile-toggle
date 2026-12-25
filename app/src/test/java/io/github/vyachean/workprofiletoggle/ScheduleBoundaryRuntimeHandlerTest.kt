@@ -217,6 +217,7 @@ class ScheduleBoundaryRuntimeHandlerTest {
         stores.scheduleStore.save(readySchedule())
         val nextBoundary = boundaryAt(hour = 17, expectedState = WorkProfileScheduleExpectedState.PAUSED)
         val handler = ScheduleBoundaryRuntimeHandler(
+            postponementStore = PausePostponementStore(InMemoryKeyValueStore()),
             scheduleStore = stores.scheduleStore,
             runtimeResultStore = stores.runtimeResultStore,
             workProfileReconciler = object : ScheduleWorkProfileReconciler {
@@ -275,6 +276,7 @@ class ScheduleBoundaryRuntimeHandlerTest {
         val refreshCalls = mutableListOf<Unit>()
         return RuntimeFixture(
             handler = ScheduleBoundaryRuntimeHandler(
+                postponementStore = PausePostponementStore(InMemoryKeyValueStore()),
                 scheduleStore = stores.scheduleStore,
                 runtimeResultStore = stores.runtimeResultStore,
                 workProfileReconciler = reconciler,
