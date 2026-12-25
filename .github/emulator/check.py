@@ -285,17 +285,18 @@ def launcher_shortcut(label):
     shell("input keyevent KEYCODE_HOME")
     time.sleep(3)
     width, height = map(int, re.findall(r"(\d+)x(\d+)", shell("wm size"))[-1])
-    shell(f"input swipe {width // 2} {height * 4 // 5} {width // 2} {height // 5} 300")
 
     def app_icon():
         shown = {n.get("text"): n for n in nodes()}
-        # The first time there is a work profile, the launcher explains its tabs on top of the list.
-        for button in ("Next", "Got it"):
-            if button in shown:
-                left, top, right, bottom = bounds_of(shown[button])
-                shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
-                return None
-        return shown.get("Work Profile Toggle")
+        if "Work Profile Toggle" in shown:
+            return shown["Work Profile Toggle"]
+        if "Next" in shown or "Got it" in shown:
+            # The first time there is a work profile, Android 11's launcher explains its tabs in
+            # a popup that hides the list; its button is not always on screen.
+            shell("input keyevent KEYCODE_BACK")
+        else:
+            shell(f"input swipe {width // 2} {height * 4 // 5} {width // 2} {height // 5} 300")
+        return None
 
     try:
         icon = wait_for("the app icon in the launcher", app_icon, 40)
