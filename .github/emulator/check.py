@@ -130,7 +130,8 @@ def set_schedule(resume_at, pause_at):
 
 
 def alarm_registered():
-    return PACKAGE in shell("dumpsys alarm")
+    # A pending alarm, not the package name in the statistics or history sections.
+    return re.search(rf"Alarm\{{[^}}]* {re.escape(PACKAGE)}\}}", shell("dumpsys alarm")) is not None
 
 
 def dump_state():
@@ -163,7 +164,8 @@ def setup():
     shell(f"am start-user -w {user}")
     adb("install", apk, timeout=300)
     # The alarm service reads the per-uid mode, so a per-package grant is not enough.
-    shell(f"appops set --uid {PACKAGE} SCHEDULE_EXACT_ALARM allow")
+    # Android 11 has no such permission, so the command is allowed to fail there.
+    shell(f"appops set --uid {PACKAGE} SCHEDULE_EXACT_ALARM allow", check=False)
     unlock()
 
 
