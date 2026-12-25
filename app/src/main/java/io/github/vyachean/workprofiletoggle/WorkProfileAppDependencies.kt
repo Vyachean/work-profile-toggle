@@ -15,7 +15,7 @@ internal class WorkProfileAppDependencies(
     context: Context,
 ) {
     private val appContext: Context = context.applicationContext
-    private val clock: Clock = Clock.systemDefaultZone()
+    private val clock: Clock = SystemZoneClock
 
     val preferences: SharedPreferences =
         appContext.getSharedPreferences(WORK_PROFILE_PREFERENCES_NAME, Context.MODE_PRIVATE)
