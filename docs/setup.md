@@ -31,7 +31,7 @@ Shizuku has to be started again after a phone restart. The permission you grante
 
 1. Install [ADB](https://developer.android.com/tools/adb) on the computer.
 2. Turn on [USB debugging](https://developer.android.com/studio/debug/dev-options) on the phone and connect it.
-3. Run the command. The app shows it too, with a **Copy command** button.
+3. Run the command. The app shows it too, with a **Copy command** button, under **Or from a computer**. That section is already open on Android 10 and older.
 
    ```sh
    adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE
