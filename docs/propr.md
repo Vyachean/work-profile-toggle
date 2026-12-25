@@ -4,14 +4,18 @@
 
 ## Installation-level setup
 
-The agent container needs a JDK (17 or newer) and `unzip`. A repository script cannot install system packages, so add them to the ProPR runtime packages:
+The agent container needs a JDK (17 or newer), `curl` and `unzip`. A repository script cannot install system packages, so add them to the ProPR runtime packages:
 
 ```bash
-propr runtime packages add openjdk-17-jdk-headless unzip --wait
-propr repo add vyachean/work-profile-toggle -b main
+propr runtime packages add openjdk-17-jdk-headless unzip curl --wait
 ```
 
 If the agent image's Debian release has no `openjdk-17-jdk-headless`, use a newer `openjdk-*-jdk-headless` package.
+
+## Commands
+
+- Add the `AI` label (or the processing label configured in ProPR) to an issue to have an agent implement it.
+- Comment `/review` on a pull request for a read-only review, and `/fix` to apply its findings. Both work on pull requests ProPR did not create.
 
 ## Network
 

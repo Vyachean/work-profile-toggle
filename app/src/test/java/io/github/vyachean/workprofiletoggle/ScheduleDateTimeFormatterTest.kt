@@ -26,7 +26,7 @@ class ScheduleDateTimeFormatterTest {
             locale = Locale.US,
         )
 
-        assertEquals("Jan 2, 2026, 2:00 PM", formatted)
+        assertEquals("Jan 2, 2026, 2:00 PM", formatted.withPlainSpaces())
     }
 
     @Test
@@ -48,6 +48,9 @@ class ScheduleDateTimeFormatterTest {
             locale = Locale.US,
         )
 
-        assertEquals("Jan 2, 2026, 11:00 AM", formatted)
+        assertEquals("Jan 2, 2026, 11:00 AM", formatted.withPlainSpaces())
     }
+
+    // JDK 20+ puts a narrow no-break space before AM/PM, JDK 17 a plain one.
+    private fun String.withPlainSpaces() = replace('\u202F', ' ')
 }
