@@ -186,7 +186,7 @@ Remaining work:
 
 Goal: produce a version that is safe to install and straightforward to validate.
 
-Current candidate: **0.2.0**.
+Current candidate: **0.3.0**.
 
 Checked before release:
 
