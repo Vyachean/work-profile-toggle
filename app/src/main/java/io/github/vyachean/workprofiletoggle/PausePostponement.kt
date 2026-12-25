@@ -3,7 +3,7 @@ package io.github.vyachean.workprofiletoggle
 import java.time.Instant
 
 private const val PREF_POSTPONEMENT_PAUSE_AT = "schedule_postponed_pause_at"
-private const val PREF_POSTPONEMENT_UNTIL = "schedule_postponed_until"
+internal const val PREF_POSTPONEMENT_UNTIL = "schedule_postponed_until"
 private const val PREF_POSTPONEMENT_SKIPPED = "schedule_postponed_skipped"
 
 /**

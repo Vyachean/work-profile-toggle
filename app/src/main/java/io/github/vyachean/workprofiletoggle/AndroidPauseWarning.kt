@@ -13,7 +13,6 @@ import android.text.format.DateFormat
 import java.time.Clock
 import java.time.Instant
 import java.util.Date
-import java.util.concurrent.Executors
 
 private const val ACTION_PAUSE_WARNING = "io.github.vyachean.workprofiletoggle.action.PAUSE_WARNING"
 private const val ACTION_POSTPONE_PAUSE = "io.github.vyachean.workprofiletoggle.action.POSTPONE_PAUSE"
@@ -42,19 +41,23 @@ private fun warningIntent(context: Context, action: String, pauseAt: Instant? = 
 
 internal class AndroidPauseWarningPlanner(
     private val context: Context,
+    private val shownWarning: ShownPauseWarning,
     private val clock: Clock,
 ) : PauseWarningPlanner {
     override fun plan(pauseAt: Instant?) {
         val alarmManager = context.getSystemService(AlarmManager::class.java)
         val operation = warningIntent(context, ACTION_PAUSE_WARNING)
-        // A shown warning stays only while it still names the planned pause.
-        val manager = context.getSystemService(NotificationManager::class.java)
-        val outdated = manager.activeNotifications.any {
-            it.id == PAUSE_WARNING_ID && it.notification.extras.getLong(EXTRA_PAUSE_AT) != pauseAt?.toEpochMilli()
-        }
-        if (outdated) manager.cancel(PAUSE_WARNING_ID)
+        shownWarning.keepOnly(pauseAt)
 
         try {
+            // A shown warning stays only while it still names the planned pause.
+            val manager = context.getSystemService(NotificationManager::class.java)
+            val outdated = manager.activeNotifications.any {
+                it.id == PAUSE_WARNING_ID &&
+                    it.notification.extras.getLong(EXTRA_PAUSE_AT) != pauseAt?.toEpochMilli()
+            }
+            if (outdated) manager.cancel(PAUSE_WARNING_ID)
+
             alarmManager.cancel(operation)
             if (pauseAt == null) return
             // Inside the last minutes before a pause the warning is due at once.
@@ -72,7 +75,7 @@ internal class AndroidPauseWarningNotifier(
 ) : PauseWarningNotifier {
     private val manager = context.getSystemService(NotificationManager::class.java)
 
-    override fun show(pauseAt: Instant) {
+    override fun show(pauseAt: Instant): Boolean {
         manager.createNotificationChannel(
             NotificationChannel(
                 PAUSE_WARNING_CHANNEL,
@@ -80,7 +83,7 @@ internal class AndroidPauseWarningNotifier(
                 NotificationManager.IMPORTANCE_HIGH,
             ),
         )
-        if (!pauseWarningsAllowed(context)) return
+        if (!pauseWarningsAllowed(context)) return false
 
         val time = DateFormat.getTimeFormat(context).format(Date(pauseAt.toEpochMilli()))
         val open = PendingIntent.getActivity(
@@ -101,6 +104,7 @@ internal class AndroidPauseWarningNotifier(
             .addAction(action(R.string.pause_warning_skip, ACTION_SKIP_PAUSE, pauseAt))
             .build()
         manager.notify(PAUSE_WARNING_ID, notification)
+        return true
     }
 
     override fun dismiss() = manager.cancel(PAUSE_WARNING_ID)
@@ -122,7 +126,7 @@ class PauseWarningReceiver : BroadcastReceiver() {
         val asyncResult = goAsync() ?: return
         val appContext = context.applicationContext
 
-        runner.dispatch(
+        scheduleReceiverRunner.dispatch(
             pendingResult = object : ScheduleBoundaryPendingResult {
                 override fun finish() = asyncResult.finish()
             },
@@ -135,14 +139,6 @@ class PauseWarningReceiver : BroadcastReceiver() {
                         ACTION_SKIP_PAUSE -> handler.skipToday(pauseAt)
                     }
                 }
-            },
-        )
-    }
-
-    companion object {
-        private val runner = ScheduleBoundaryAsyncRunner(
-            Executors.newSingleThreadExecutor { runnable ->
-                Thread(runnable, "pause-warning-receiver")
             },
         )
     }

@@ -3,7 +3,6 @@ package io.github.vyachean.workprofiletoggle
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import java.util.concurrent.Executors
 
 internal const val ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_CHANGED =
     "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"
@@ -31,7 +30,7 @@ class ScheduleRescheduleReceiver : BroadcastReceiver() {
             dependencies = WorkProfileAppDependencies(context.applicationContext),
             updateShortcuts = intent.action == Intent.ACTION_MY_PACKAGE_REPLACED,
         )
-        runner.dispatch(
+        scheduleReceiverRunner.dispatch(
             pendingResult = AndroidScheduleReschedulePendingResult(asyncResult),
             handler = handler,
         )
@@ -45,13 +44,6 @@ class ScheduleRescheduleReceiver : BroadcastReceiver() {
         }
     }
 
-    companion object {
-        private val runner = ScheduleBoundaryAsyncRunner(
-            Executors.newSingleThreadExecutor { runnable ->
-                Thread(runnable, "schedule-reschedule-receiver")
-            },
-        )
-    }
 }
 
 private class ScheduleRescheduleHandler(

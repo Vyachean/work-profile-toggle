@@ -38,6 +38,8 @@ internal class WorkProfileAppDependencies(
         keyValueStore = keyValueStore,
     )
 
+    private val shownPauseWarning = ShownPauseWarning(keyValueStore)
+
     private val scheduleBoundaryPendingIntent by lazy {
         AndroidScheduleBoundaryPendingIntentFactory(appContext).create()
     }
@@ -59,7 +61,7 @@ internal class WorkProfileAppDependencies(
             runtimeResultStore = scheduleRuntimeResultStore,
             clock = clock,
             postponementStore = pausePostponementStore,
-            pauseWarningPlanner = AndroidPauseWarningPlanner(appContext, clock),
+            pauseWarningPlanner = AndroidPauseWarningPlanner(appContext, shownPauseWarning, clock),
         )
     }
 
@@ -119,11 +121,22 @@ internal class WorkProfileAppDependencies(
         )
     }
 
+    val scheduleChange: ScheduleChange by lazy {
+        ScheduleChange(
+            scheduleStore = scheduleStore,
+            postponementStore = pausePostponementStore,
+            replan = { scheduleBoundaryPlanner.refresh() },
+            boundaryHandler = scheduleBoundaryHandler,
+            clock = clock,
+        )
+    }
+
     val pauseWarningHandler: PauseWarningHandler by lazy {
         PauseWarningHandler(
             scheduleStore = scheduleStore,
             postponementStore = pausePostponementStore,
             notifier = AndroidPauseWarningNotifier(appContext, clock),
+            shownWarning = shownPauseWarning,
             canStillPause = ::isSelectedProfileActive,
             replan = { scheduleBoundaryPlanner.refresh() },
             clock = clock,

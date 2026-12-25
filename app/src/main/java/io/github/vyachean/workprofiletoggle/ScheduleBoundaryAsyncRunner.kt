@@ -1,6 +1,12 @@
 package io.github.vyachean.workprofiletoggle
 
 import java.util.concurrent.Executor
+import java.util.concurrent.Executors
+
+/** One thread for all schedule receivers, so a button and a boundary never run at once. */
+internal val scheduleReceiverRunner = ScheduleBoundaryAsyncRunner(
+    Executors.newSingleThreadExecutor { runnable -> Thread(runnable, "schedule-receiver") },
+)
 
 internal class ScheduleBoundaryAsyncRunner(
     private val executor: Executor,

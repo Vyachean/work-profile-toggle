@@ -68,12 +68,12 @@ class PauseWarningTest {
     }
 
     @Test
-    fun skippingKeepsTheProfileOnUntilTheDayEndsWithoutAnotherWarning() {
+    fun skippingKeepsTheProfileOnUntilTheNightEndsWithoutAnotherWarning() {
         handler(at(2, 17, 50)).skipToday(at(2, 18, 0).toInstant())
 
-        assertNext(at(2, 20, 0), at(3, 0, 0), WorkProfileScheduleExpectedState.PAUSED)
+        assertNext(at(2, 20, 0), at(3, 4, 0), WorkProfileScheduleExpectedState.PAUSED)
         assertNull(ready(at(2, 20, 0)).pauseToWarnAbout())
-        assertEquals(WorkProfileScheduleExpectedState.PAUSED, ready(at(3, 0, 0)).expectedState)
+        assertEquals(WorkProfileScheduleExpectedState.PAUSED, ready(at(3, 4, 0)).expectedState)
         // The next work day is not affected.
         assertNext(at(5, 12, 0), at(5, 18, 0), WorkProfileScheduleExpectedState.PAUSED)
     }
@@ -105,6 +105,78 @@ class PauseWarningTest {
     }
 
     @Test
+    fun skippingAMidnightPauseCountsForThePreviousDay() {
+        schedules.save(workDays.copy(pauseAt = ScheduleTime(hour = 0, minute = 0)))
+
+        handler(at(2, 23, 50)).skipToday(at(3, 0, 0).toInstant())
+
+        assertEquals(at(3, 4, 0).toInstant(), postponements.load()?.until)
+    }
+
+    @Test
+    fun skippingShortlyBeforeTheNightEndsStillGivesHalfAnHour() {
+        schedules.save(workDays.copy(pauseAt = ScheduleTime(hour = 3, minute = 50)))
+
+        handler(at(3, 3, 45)).skipToday(at(3, 3, 50).toInstant())
+
+        assertEquals(at(3, 4, 20).toInstant(), postponements.load()?.until)
+    }
+
+    @Test
+    fun aDismissedWarningIsNotShownAgain() {
+        handler(at(2, 17, 50)).warn()
+        handler(at(2, 17, 55)).warn()
+
+        assertEquals(1, notifier.shown.size)
+    }
+
+    @Test
+    fun editingTheScheduleDuringAPostponementAppliesTheHeldBackPause() {
+        handler(at(2, 17, 50)).postpone(at(2, 18, 0).toInstant())
+
+        val handled = change(at(2, 18, 10), workDays.copy(resumeAt = ScheduleTime(hour = 8, minute = 0)))
+
+        assertEquals(1, handled)
+        assertNull(postponements.load())
+    }
+
+    @Test
+    fun editingTheScheduleBeforeThePlannedPauseOnlyReplans() {
+        handler(at(2, 17, 50)).postpone(at(2, 18, 0).toInstant())
+
+        val handled = change(at(2, 17, 55), workDays.copy(resumeAt = ScheduleTime(hour = 8, minute = 0)))
+
+        assertEquals(0, handled)
+        assertNull(postponements.load())
+    }
+
+    @Test
+    fun aTimeZoneChangeDoesNotResumeAProfilePausedByTheSchedule() {
+        handler(at(2, 17, 50)).postpone(at(2, 18, 0).toInstant())
+
+        val east = at(2, 18, 10).withZoneSameInstant(ZoneId.of("UTC+01:00"))
+
+        assertEquals(WorkProfileScheduleExpectedState.PAUSED, ready(east).expectedState)
+    }
+
+    /** @return how often the boundary was applied at once. */
+    private fun change(now: ZonedDateTime, schedule: WorkProfileSchedule): Int {
+        var handled = 0
+        ScheduleChange(
+            scheduleStore = schedules,
+            postponementStore = postponements,
+            replan = { replans += 1 },
+            boundaryHandler = object : ScheduleBoundaryHandler {
+                override fun handleBoundary() {
+                    handled += 1
+                }
+            },
+            clock = Clock.fixed(now.toInstant(), zone),
+        ).save(schedule)
+        return handled
+    }
+
+    @Test
     fun anOutdatedWarningChangesNothing() {
         handler(at(2, 18, 5)).postpone(at(2, 18, 0).toInstant())
 
@@ -126,6 +198,7 @@ class PauseWarningTest {
         scheduleStore = schedules,
         postponementStore = postponements,
         notifier = notifier,
+        shownWarning = ShownPauseWarning(store),
         canStillPause = { active },
         replan = { replans += 1 },
         clock = Clock.fixed(now.toInstant(), zone),
@@ -137,8 +210,9 @@ class PauseWarningTest {
     private class RecordingNotifier : PauseWarningNotifier {
         val shown = mutableListOf<Instant>()
 
-        override fun show(pauseAt: Instant) {
+        override fun show(pauseAt: Instant): Boolean {
             shown += pauseAt
+            return true
         }
 
         override fun dismiss() = Unit

@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.UserHandle
@@ -39,13 +40,21 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
     var message: HomeMessage? by mutableStateOf(null)
         private set
 
+    // Held in a field because SharedPreferences keeps listeners only weakly.
+    private val postponementListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == PREF_POSTPONEMENT_UNTIL) refresh()
+    }
+
     init {
+        // A button on the pause warning can move the pause while the screen is open.
+        dependencies.preferences.registerOnSharedPreferenceChangeListener(postponementListener)
         // Shizuku can be started or stopped while the screen is open.
         shizukuGateway.startListening { refresh() }
     }
 
     override fun onCleared() {
         shizukuGateway.stopListening()
+        dependencies.preferences.unregisterOnSharedPreferenceChangeListener(postponementListener)
     }
 
     /** Called whenever the screen comes to the front. */
@@ -183,6 +192,7 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
                 schedule = dependencies.scheduleStore.load(),
                 exactAlarmAccessState = exactAlarmAccess.state(),
                 runtimeResult = dependencies.scheduleRuntimeResultStore.load(),
+                postponement = dependencies.pausePostponementStore.load(),
             ),
         )
     }
@@ -203,10 +213,7 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
 
     private fun updateSchedule(change: (WorkProfileSchedule) -> WorkProfileSchedule) {
         val schedule = change(dependencies.scheduleStore.load())
-        dependencies.scheduleStore.save(ScheduleSavePolicy.normalizeForSave(schedule))
-        // A changed schedule starts over.
-        dependencies.pausePostponementStore.clear()
-        dependencies.scheduleBoundaryPlanner.refresh()
+        dependencies.scheduleChange.save(ScheduleSavePolicy.normalizeForSave(schedule))
         refresh()
     }
 

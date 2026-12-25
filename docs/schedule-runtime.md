@@ -161,9 +161,11 @@ Postponing from the warning is the only way to override a future boundary. See [
 Ten minutes before a scheduled pause the app shows a notification with two actions:
 
 - **Postpone 30 min** moves this pause 30 minutes later. It can be used again on the next warning.
-- **Not today** keeps the profile on until the end of that day. It is then paused at midnight without a warning, or stays on if a scheduled resume comes first.
+- **Not today** keeps the profile on until 04:00 after the day of the pause, a pause planned before 04:00 counting for the previous day, and for at least 30 minutes. It is then paused without a warning, or stays on if a scheduled resume comes first.
 
-The saved schedule does not change. The moved pause is stored next to it, so it survives a reboot, an app update and resynchronization, and it is shown in the Schedule card. A pause moved to or past the next resume is dropped. Changing, turning off or clearing the schedule discards it.
+The saved schedule does not change. The moved pause is stored next to it, so it survives a reboot, an app update and resynchronization, and it is shown in the Schedule card. A pause moved to or past the next resume is dropped. Changing, turning off or clearing the schedule discards it. If the schedule is changed and stays on after the planned time of the postponed pause, the new schedule is applied at once. A time zone change that moves the planned pause off the schedule discards it too.
+
+A swiped warning is not shown again for the same pause.
 
 The warning needs notification permission on Android 13 and newer. The app asks when the schedule is turned on, and the Schedule card offers it again while it is missing. Without it the profile is paused on schedule as before. No warning is shown if the profile is already paused or the permission to switch it is missing.
 
