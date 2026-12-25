@@ -324,6 +324,15 @@ Do not add these to the primary user path:
 - network features;
 - telemetry.
 
+## Current screen layout
+
+- A status card shows the state and the one primary action.
+- A permission card with the ADB command appears only while the permission is missing.
+- The Schedule card appears once setup is ready, or when a schedule is already saved. It has a switch, two time tiles, seven day toggles, and a problem note when something blocks it.
+- The information button in the top bar opens Diagnostics. It replaces the Advanced section described above.
+
+The sketches in this document describe states and wording, not the exact layout.
+
 ## Acceptance criteria for the first UI implementation
 
 A user should be able to open the app and understand within a few seconds:

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="app_accent">#424242</color>
+    <color name="app_accent">#00658E</color>
+    <color name="ic_launcher_background">#00658E</color>
+    <color name="window_background">#F7F9FF</color>
 </resources>

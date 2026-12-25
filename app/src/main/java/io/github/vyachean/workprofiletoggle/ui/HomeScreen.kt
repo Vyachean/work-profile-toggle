@@ -1,351 +1,279 @@
 package io.github.vyachean.workprofiletoggle.ui
 
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import io.github.vyachean.workprofiletoggle.HomePrimaryState
 import io.github.vyachean.workprofiletoggle.HomeUiState
-import io.github.vyachean.workprofiletoggle.ScheduleDateTimeFormatter
-import io.github.vyachean.workprofiletoggle.ScheduleEditorEnableToggleAction
-import io.github.vyachean.workprofiletoggle.ScheduleExactAlarmAccessState
+import io.github.vyachean.workprofiletoggle.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun HomeScreen(
     state: HomeUiState,
-    eventHandler: HomeScreenEventHandler,
-    modifier: Modifier = Modifier,
+    actions: HomeScreenActions,
+    onOpenDiagnostics: () -> Unit = {},
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
+    var choosingProfile by rememberSaveable { mutableStateOf(false) }
+
     Scaffold(
-        modifier = modifier,
         topBar = {
             TopAppBar(
-                title = {
-                    Text(text = HomeScreenText.appTitle())
+                title = { Text(stringResource(R.string.app_name)) },
+                actions = {
+                    IconButton(onClick = onOpenDiagnostics) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_info),
+                            contentDescription = stringResource(R.string.diagnostics_title),
+                        )
+                    }
                 },
             )
         },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
-        val scrollState = rememberScrollState()
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .verticalScroll(scrollState)
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            PrimaryStatusCard(state = state, eventHandler = eventHandler)
-            SetupCard(state = state, eventHandler = eventHandler)
-            ScheduleCard(state = state, eventHandler = eventHandler)
-            AdvancedCard(eventHandler = eventHandler)
+            val cardWidth = Modifier.widthIn(max = 600.dp).fillMaxWidth()
+            StatusCard(state, actions, onChooseProfile = { choosingProfile = true }, modifier = cardWidth)
+            if (state.primary == HomePrimaryState.SETUP_REQUIRED) {
+                PermissionCard(actions, modifier = cardWidth)
+            }
+            // A schedule is offered once setup is done; a saved one stays visible so its problems show.
+            if (state.setup.ready || state.schedule.configured) {
+                ScheduleCard(state.schedule, actions, modifier = cardWidth)
+            }
         }
+    }
+
+    if (choosingProfile) {
+        ProfilePickerDialog(
+            options = state.setup.profileOptions,
+            selectedLabel = state.setup.selectedProfileLabel,
+            onSelect = {
+                choosingProfile = false
+                actions.selectProfile(it)
+            },
+            onDismiss = { choosingProfile = false },
+        )
     }
 }
 
-@Composable
-private fun PrimaryStatusCard(
-    state: HomeUiState,
-    eventHandler: HomeScreenEventHandler,
-) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(
-                text = HomeScreenText.primaryTitle(state.primary),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                text = HomeScreenText.primaryDescription(state.primary, state.setup.selectedProfileLabel),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            PrimaryActionRow(state = state.primary, eventHandler = eventHandler)
-        }
-    }
-}
+private data class StatusStyle(
+    @DrawableRes val icon: Int,
+    val container: Color,
+    val content: Color,
+    val accent: Color,
+    val onAccent: Color,
+)
 
 @Composable
-private fun PrimaryActionRow(
-    state: HomePrimaryState,
-    eventHandler: HomeScreenEventHandler,
-) {
-    when (state) {
-        HomePrimaryState.WORK_PROFILE_ACTIVE -> Button(
-            onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.PauseWorkProfile) },
-        ) {
-            Text(HomeScreenText.pauseAction())
-        }
-        HomePrimaryState.WORK_PROFILE_PAUSED -> Button(
-            onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.ResumeWorkProfile) },
-        ) {
-            Text(HomeScreenText.resumeAction())
-        }
-        HomePrimaryState.CHOOSE_WORK_PROFILE -> Button(
-            onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.ChangeProfile) },
-        ) {
-            Text(HomeScreenText.chooseProfileAction())
-        }
-        HomePrimaryState.NO_WORK_PROFILE,
+private fun statusStyle(state: HomePrimaryState): StatusStyle {
+    val colors = MaterialTheme.colorScheme
+    return when (state) {
+        HomePrimaryState.WORK_PROFILE_ACTIVE -> StatusStyle(
+            R.drawable.ic_work, colors.primaryContainer, colors.onPrimaryContainer, colors.primary, colors.onPrimary,
+        )
+        HomePrimaryState.WORK_PROFILE_PAUSED -> StatusStyle(
+            R.drawable.ic_pause, colors.surfaceContainerHighest, colors.onSurface, colors.secondary, colors.onSecondary,
+        )
+        HomePrimaryState.CHOOSE_WORK_PROFILE -> StatusStyle(
+            R.drawable.ic_work, colors.secondaryContainer, colors.onSecondaryContainer, colors.primary, colors.onPrimary,
+        )
         HomePrimaryState.SETUP_REQUIRED,
-        HomePrimaryState.WORK_PROFILE_UNKNOWN -> OutlinedButton(
-            onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.CheckAgain) },
-        ) {
-            Text(HomeScreenText.checkAgainAction())
-        }
-    }
-}
-
-@Composable
-private fun SetupCard(
-    state: HomeUiState,
-    eventHandler: HomeScreenEventHandler,
-) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = HomeScreenText.setupTitle(),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-            InfoRow(
-                label = HomeScreenText.workProfileLabel(),
-                value = if (state.setup.profileFound) HomeScreenText.foundValue() else HomeScreenText.missingValue(),
-            )
-            InfoRow(
-                label = HomeScreenText.selectedProfileLabel(),
-                value = state.setup.selectedProfileLabel ?: HomeScreenText.notSelectedValue(),
-            )
-            InfoRow(
-                label = HomeScreenText.permissionLabel(),
-                value = if (state.setup.permissionGranted) HomeScreenText.grantedValue() else HomeScreenText.missingValue(),
-            )
-            if (state.setup.profileFound) {
-                OutlinedButton(
-                    onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.ChangeProfile) },
-                ) {
-                    Text(HomeScreenText.chooseProfileAction())
-                }
-            }
-            if (!state.setup.permissionGranted) {
-                Text(
-                    text = HomeScreenText.setupPermissionDescription(),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                OutlinedButton(
-                    onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.CopySetupText) },
-                ) {
-                    Text(HomeScreenText.copySetupTextAction())
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ScheduleCard(
-    state: HomeUiState,
-    eventHandler: HomeScreenEventHandler,
-) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(
-                text = HomeScreenText.scheduleTitle(),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                InfoRow(
-                    label = HomeScreenText.scheduleStatusLabel(),
-                    value = HomeScreenText.scheduleStatus(state.schedule.savedState),
-                )
-                if (state.schedule.configured) {
-                    InfoRow(
-                        label = HomeScreenText.pauseTimeLabel(),
-                        value = HomeScreenText.scheduleTime(state.schedule.pauseAt),
-                    )
-                    InfoRow(
-                        label = HomeScreenText.resumeTimeLabel(),
-                        value = HomeScreenText.scheduleTime(state.schedule.resumeAt),
-                    )
-                    InfoRow(
-                        label = HomeScreenText.activeDaysLabel(),
-                        value = HomeScreenText.activeDays(state.schedule.activeDays),
-                    )
-                    Text(
-                        text = HomeScreenText.exactAlarmAccess(state.schedule.exactAlarmAccessState),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-                state.schedule.runtimeStatus?.nextAction?.let { nextAction ->
-                    val configuration = LocalConfiguration.current
-                    val formattedBoundary = remember(nextAction.boundary.at, configuration) {
-                        ScheduleDateTimeFormatter.formatForDisplay(nextAction.boundary.at)
-                    }
-                    InfoRow(
-                        label = HomeScreenText.nextActionLabel(),
-                        value = HomeScreenText.nextActionValue(
-                            type = nextAction.type,
-                            formattedBoundary = formattedBoundary,
-                        ),
-                    )
-                }
-                state.schedule.runtimeStatus?.issue?.let { runtimeIssue ->
-                    InfoRow(
-                        label = HomeScreenText.issueLabel(),
-                        value = HomeScreenText.issue(runtimeIssue),
-                        isError = true,
-                    )
-                }
-            }
-            if (
-                state.schedule.configured &&
-                state.schedule.exactAlarmAccessState == ScheduleExactAlarmAccessState.MISSING
-            ) {
-                Text(
-                    text = HomeScreenText.exactAlarmAccessDescription(),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                OutlinedButton(
-                    onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.OpenExactAlarmSettings) },
-                ) {
-                    Text(HomeScreenText.openExactAlarmSettingsAction())
-                }
-            }
-            ScheduleEditorActions(state = state, eventHandler = eventHandler)
-        }
-    }
-}
-
-@Composable
-private fun AdvancedCard(eventHandler: HomeScreenEventHandler) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(
-                text = HomeScreenText.advancedTitle(),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-            OutlinedButton(
-                onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.ShowAdvanced) },
-            ) {
-                Text(HomeScreenText.diagnosticsAction())
-            }
-        }
-    }
-}
-
-@Composable
-private fun InfoRow(
-    label: String,
-    value: String,
-    isError: Boolean = false,
-) {
-    Row(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        Spacer(modifier = Modifier.width(12.dp))
-        Text(
-            text = value,
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyMedium,
-            color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
-            fontWeight = FontWeight.Medium,
-            textAlign = TextAlign.End,
+        HomePrimaryState.NO_WORK_PROFILE,
+        HomePrimaryState.WORK_PROFILE_UNKNOWN -> StatusStyle(
+            R.drawable.ic_warning, colors.tertiaryContainer, colors.onTertiaryContainer, colors.tertiary, colors.onTertiary,
         )
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ScheduleEditorActions(
+private fun StatusCard(
     state: HomeUiState,
-    eventHandler: HomeScreenEventHandler,
+    actions: HomeScreenActions,
+    onChooseProfile: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        FlowRow(
+    val style = statusStyle(state.primary)
+    Card(
+        modifier = modifier,
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = style.container, contentColor = style.content),
+    ) {
+        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Box(
+                    modifier = Modifier.size(56.dp).background(style.accent, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        painter = painterResource(style.icon),
+                        contentDescription = null,
+                        tint = style.onAccent,
+                        modifier = Modifier.size(28.dp),
+                    )
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(text = statusTitle(state.primary), style = MaterialTheme.typography.headlineSmall)
+                    Text(text = statusDescription(state), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            val buttonModifier = Modifier.fillMaxWidth().height(56.dp)
+            when (state.primary) {
+                HomePrimaryState.WORK_PROFILE_ACTIVE -> PrimaryButton(
+                    R.drawable.ic_pause, R.string.home_screen_pause_action, buttonModifier, actions::pauseWorkProfile,
+                )
+                HomePrimaryState.WORK_PROFILE_PAUSED -> PrimaryButton(
+                    R.drawable.ic_play, R.string.home_screen_resume_action, buttonModifier, actions::resumeWorkProfile,
+                )
+                HomePrimaryState.CHOOSE_WORK_PROFILE -> Button(onClick = onChooseProfile, modifier = buttonModifier) {
+                    Text(stringResource(R.string.home_screen_choose_profile_action))
+                }
+                HomePrimaryState.NO_WORK_PROFILE,
+                HomePrimaryState.WORK_PROFILE_UNKNOWN -> Button(onClick = actions::checkAgain, modifier = buttonModifier) {
+                    Text(stringResource(R.string.check_again))
+                }
+                HomePrimaryState.SETUP_REQUIRED -> Unit
+            }
+            if (state.setup.profileOptions.size > 1 && state.primary != HomePrimaryState.CHOOSE_WORK_PROFILE) {
+                TextButton(onClick = onChooseProfile, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                    Text(stringResource(R.string.change_profile), color = style.content)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PrimaryButton(
+    @DrawableRes icon: Int,
+    text: Int,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    Button(onClick = onClick, modifier = modifier) {
+        Icon(painter = painterResource(icon), contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+        Text(stringResource(text), style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+@Composable
+private fun PermissionCard(actions: HomeScreenActions, modifier: Modifier = Modifier) {
+    SectionCard(modifier) {
+        Text(stringResource(R.string.permission_card_title), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.adb_setup_description), style = MaterialTheme.typography.bodyMedium)
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+            shape = MaterialTheme.shapes.medium,
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            OutlinedButton(onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.SetPauseTime) }) {
-                Text(HomeScreenText.setPauseTimeAction())
-            }
-            OutlinedButton(onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.SetResumeTime) }) {
-                Text(HomeScreenText.setResumeTimeAction())
-            }
-        }
-        OutlinedButton(onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.ChooseActiveDays) }) {
-            Text(HomeScreenText.chooseActiveDaysAction())
-        }
-        val enableToggle = state.schedule.editor.enableToggle
-        if (enableToggle != null) {
-            val event = when (enableToggle.action) {
-                ScheduleEditorEnableToggleAction.ENABLE -> HomeScreenEvent.EnableSchedule
-                ScheduleEditorEnableToggleAction.DISABLE -> HomeScreenEvent.DisableSchedule
-            }
-            Button(onClick = { eventHandler.onHomeScreenEvent(event) }) {
+            SelectionContainer {
                 Text(
-                    when (enableToggle.action) {
-                        ScheduleEditorEnableToggleAction.ENABLE -> HomeScreenText.enableScheduleAction()
-                        ScheduleEditorEnableToggleAction.DISABLE -> HomeScreenText.disableScheduleAction()
-                    },
+                    text = stringResource(R.string.adb_grant_command),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontFamily = FontFamily.Monospace,
+                    modifier = Modifier.padding(12.dp),
                 )
             }
-        } else if (state.schedule.editor.showEnableRequirements) {
-            Text(
-                text = HomeScreenText.enableScheduleRequirements(),
-                style = MaterialTheme.typography.bodySmall,
-            )
         }
-        if (state.schedule.canCopyDiagnostics) {
-            OutlinedButton(onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.CopyDiagnostics) }) {
-                Text(HomeScreenText.copyDiagnosticsAction())
-            }
+        Button(onClick = actions::copySetupText, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.copy_command))
         }
-        if (state.schedule.editor.canClear) {
-            Spacer(modifier = Modifier.height(4.dp))
-            OutlinedButton(onClick = { eventHandler.onHomeScreenEvent(HomeScreenEvent.ClearSchedule) }) {
-                Text(HomeScreenText.clearScheduleAction())
-            }
+        OutlinedButton(onClick = actions::checkAgain, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.check_again))
         }
+    }
+}
+
+@Composable
+internal fun SectionCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Card(
+        modifier = modifier,
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            content = content,
+        )
+    }
+}
+
+@Composable
+private fun statusTitle(state: HomePrimaryState): String = stringResource(
+    when (state) {
+        HomePrimaryState.NO_WORK_PROFILE -> R.string.home_screen_no_work_profile_title
+        HomePrimaryState.CHOOSE_WORK_PROFILE -> R.string.home_screen_choose_work_profile_title
+        HomePrimaryState.SETUP_REQUIRED -> R.string.setup_required
+        HomePrimaryState.WORK_PROFILE_PAUSED -> R.string.home_screen_work_profile_paused_title
+        HomePrimaryState.WORK_PROFILE_ACTIVE -> R.string.home_screen_work_profile_active_title
+        HomePrimaryState.WORK_PROFILE_UNKNOWN -> R.string.home_screen_work_profile_unknown_title
+    },
+)
+
+@Composable
+private fun statusDescription(state: HomeUiState): String {
+    val label = state.setup.selectedProfileLabel.orEmpty()
+    return when (state.primary) {
+        HomePrimaryState.NO_WORK_PROFILE -> stringResource(R.string.home_screen_no_work_profile_description)
+        HomePrimaryState.CHOOSE_WORK_PROFILE -> stringResource(R.string.home_screen_choose_work_profile_description)
+        HomePrimaryState.SETUP_REQUIRED -> stringResource(R.string.home_screen_setup_required_description)
+        HomePrimaryState.WORK_PROFILE_PAUSED ->
+            stringResource(R.string.home_screen_work_profile_paused_labeled_description, label)
+        HomePrimaryState.WORK_PROFILE_ACTIVE ->
+            stringResource(R.string.home_screen_work_profile_active_labeled_description, label)
+        HomePrimaryState.WORK_PROFILE_UNKNOWN -> stringResource(R.string.home_screen_work_profile_unknown_description)
     }
 }

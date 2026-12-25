@@ -56,9 +56,11 @@ It does not:
 
 ## Screenshots
 
-Stable README screenshots should be committed under `docs/screenshots/` and linked from this section.
+| Active | Paused | Dark | Permission setup |
+| --- | --- | --- | --- |
+| ![Work profile active](docs/screenshots/active.png) | ![Work profile paused](docs/screenshots/paused.png) | ![Dark theme](docs/screenshots/dark.png) | ![Permission setup](docs/screenshots/setup.png) |
 
-Automatic screenshot generation is planned as deterministic Compose screenshot tests. See [Screenshots plan](docs/screenshots.md).
+Rendered by the Compose screenshot tests. See [Screenshots](docs/screenshots.md).
 
 ## Install and setup
 
@@ -74,7 +76,7 @@ Basic setup:
 
 1. Install the APK.
 2. Open the app and select the work profile to control.
-3. Copy and run the ADB permission command shown by the Setup card.
+3. Copy and run the ADB permission command shown by the app.
 4. Configure pause time, resume time, and active days.
 5. Grant exact alarm access if the Schedule card reports that it is missing.
 6. Enable the schedule.

@@ -52,7 +52,7 @@ Uninstalling clears the selected profile, saved schedule, permission grant, and 
 Open the app and select the existing work profile that it should control.
 
 - If one switchable profile is available, the app may select it automatically.
-- If several switchable profiles are available, use **Choose profile**.
+- If several switchable profiles are available, use **Choose profile**, or **Change profile** once one is selected.
 - The Android owner profile is intentionally excluded because quiet mode cannot be applied to it.
 
 The selected profile is persisted across app restarts and updates that keep app data.
@@ -61,7 +61,7 @@ The selected profile is persisted across app restarts and updates that keep app 
 
 Work-profile pause and resume require the protected Android permission `android.permission.MODIFY_QUIET_MODE`.
 
-When the permission is missing, the Setup card shows a copy action for the required command. Run it from a trusted computer with ADB:
+When the permission is missing, the app shows the required command with a **Copy command** button. Run it from a trusted computer with ADB:
 
 ```sh
 adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE
@@ -107,7 +107,7 @@ The Schedule card uses these user-facing settings:
 - **Pause time** — when the work profile should become paused;
 - **Active days** — days on which the active work interval begins.
 
-Configure all three values. When the schedule is complete, the app offers **Enable schedule**.
+Tap a time to change it and tap a day letter to switch it on or off. When both times and at least one day are set, the switch on the Schedule card turns the schedule on.
 
 The intended state is:
 
@@ -124,21 +124,13 @@ Manual pause and resume actions remain available. The next schedule boundary rec
 
 Automatic scheduling uses Android exact alarms so boundaries are applied close to the configured time. On Android 12 and newer, Android may require explicit Alarms & reminders access.
 
-After schedule values are configured, the Schedule card shows one of these states:
-
-```text
-Exact alarm access: Granted
-Exact alarm access: Missing
-Exact alarm access: Not required on this Android version
-```
-
-When access is missing, use the settings action shown by the app. Grant access, then return to Work Profile Toggle. The app refreshes schedule planning after returning from settings and when Android broadcasts exact-alarm access changes.
+When access is missing, the Schedule card says so and shows an **Allow alarms** button. Grant access, then return to Work Profile Toggle. The app refreshes schedule planning after returning from settings and when Android broadcasts exact-alarm access changes.
 
 An enabled schedule with missing exact-alarm access is shown as blocked and no exact boundary alarm is scheduled.
 
 ## Diagnostics
 
-The Home screen keeps technical information under **Advanced → Diagnostics**.
+The Home screen keeps technical information on the Diagnostics screen, opened with the information button in the top bar.
 
 Diagnostics includes:
 

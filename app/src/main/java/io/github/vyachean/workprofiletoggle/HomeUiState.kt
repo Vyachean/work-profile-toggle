@@ -22,6 +22,12 @@ internal data class HomeSetupState(
     val profileFound: Boolean,
     val selectedProfileLabel: String?,
     val permissionGranted: Boolean,
+    val profileOptions: List<HomeProfileOption> = emptyList(),
+)
+
+internal data class HomeProfileOption(
+    val serialNumber: Long,
+    val label: String,
 )
 
 internal data class HomeScheduleUiState(
@@ -52,6 +58,7 @@ internal data class HomeUiStateInput(
     val schedule: WorkProfileSchedule,
     val exactAlarmAccessState: ScheduleExactAlarmAccessState,
     val scheduleRuntimeResult: ScheduleRuntimeResult?,
+    val profileOptions: List<HomeProfileOption> = emptyList(),
 )
 
 internal object HomeUiStateFactory {
@@ -80,6 +87,7 @@ internal object HomeUiStateFactory {
             profileFound = input.availableProfileCount > 0,
             selectedProfileLabel = input.selectedProfileLabel,
             permissionGranted = input.permissionGranted,
+            profileOptions = input.profileOptions,
         )
     }
 

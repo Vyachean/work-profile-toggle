@@ -1,6 +1,7 @@
 package io.github.vyachean.workprofiletoggle.ui
 
 import androidx.compose.runtime.Composable
+import io.github.vyachean.workprofiletoggle.HomeProfileOption
 import io.github.vyachean.workprofiletoggle.HomeUiState
 import io.github.vyachean.workprofiletoggle.HomeUiStateFactory
 import io.github.vyachean.workprofiletoggle.HomeUiStateInput
@@ -19,7 +20,7 @@ import java.time.ZonedDateTime
 @Composable
 internal fun HomeScreenScreenshotFixture(state: HomeUiState) {
     WorkProfileToggleTheme {
-        HomeScreenRoute(
+        HomeScreen(
             state = state,
             actions = NoOpHomeScreenActions,
         )
@@ -70,6 +71,10 @@ internal object HomeScreenScreenshotStates {
     fun chooseWorkProfile(): HomeUiState {
         return createState(
             availableProfileCount = 2,
+            profileOptions = listOf(
+                HomeProfileOption(serialNumber = 10, label = "Profile 1"),
+                HomeProfileOption(serialNumber = 11, label = "Profile 2"),
+            ),
             selectedProfileLabel = null,
             selectedProfileQuietMode = null,
             schedule = WorkProfileSchedule(),
@@ -134,6 +139,7 @@ internal object HomeScreenScreenshotStates {
         schedule: WorkProfileSchedule = enabledSchedule,
         exactAlarmAccessState: ScheduleExactAlarmAccessState = ScheduleExactAlarmAccessState.GRANTED,
         runtimeResult: ScheduleRuntimeResult? = null,
+        profileOptions: List<HomeProfileOption> = emptyList(),
     ): HomeUiState {
         return HomeUiStateFactory.from(
             input = HomeUiStateInput(
@@ -145,6 +151,7 @@ internal object HomeScreenScreenshotStates {
                 schedule = schedule,
                 exactAlarmAccessState = exactAlarmAccessState,
                 scheduleRuntimeResult = runtimeResult,
+                profileOptions = profileOptions,
             ),
             now = now,
         )
