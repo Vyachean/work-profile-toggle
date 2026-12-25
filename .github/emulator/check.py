@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""End-to-end check of the release APK on an emulator that has a real work profile.
+
+Needs a booted, rootable emulator on adb. Usage: check.py <apk> <output dir>
+"""
+
+import os
+import re
+import subprocess
+import sys
+import time
+import traceback
+import xml.etree.ElementTree as ET
+
+PACKAGE = "io.github.vyachean.workprofiletoggle"
+PREFS = f"/data/data/{PACKAGE}/shared_prefs/work_profile_toggle.xml"
+QUIET_MODE_FLAG = 0x80
+
+apk, out = sys.argv[1], sys.argv[2]
+os.makedirs(out, exist_ok=True)
+results = []
+
+
+def adb(*args, check=True, timeout=120):
+    done = subprocess.run(["adb", *args], capture_output=True, text=True, timeout=timeout)
+    if check and done.returncode != 0:
+        raise RuntimeError(f"adb {' '.join(args)}: {done.stdout}{done.stderr}")
+    return done.stdout
+
+
+def shell(command, **kwargs):
+    return adb("shell", command, **kwargs)
+
+
+def wait_for(what, predicate, timeout=60, step=2):
+    deadline = time.time() + timeout
+    while True:
+        value = predicate()
+        if value:
+            return value
+        if time.time() > deadline:
+            raise AssertionError(f"Timed out after {timeout}s waiting for {what}")
+        time.sleep(step)
+
+
+def screenshot(name):
+    with open(os.path.join(out, f"{name}.png"), "wb") as file:
+        subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=file, timeout=60)
+
+
+def nodes():
+    shell("uiautomator dump /sdcard/ui.xml", check=False)
+    xml = shell("cat /sdcard/ui.xml", check=False)
+    if not xml.startswith("<?xml"):
+        return []
+    return list(ET.fromstring(xml.encode()).iter("node"))
+
+
+def find(text):
+    for node in nodes():
+        if node.get("text") == text:
+            return node
+    return None
+
+
+def tap(text, timeout=30):
+    node = wait_for(f"'{text}' on screen", lambda: find(text), timeout)
+    left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
+    shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+
+
+def open_app():
+    shell(f"am start -W -n {PACKAGE}/.MainActivity")
+
+
+def work_user():
+    for line in shell("pm list users").splitlines():
+        match = re.search(r"UserInfo\{(\d+):work:([0-9a-f]+)\}", line)
+        if match:
+            return int(match.group(1)), int(match.group(2), 16)
+    raise AssertionError("The work profile is gone")
+
+
+def paused():
+    return bool(work_user()[1] & QUIET_MODE_FLAG)
+
+
+def wait_paused(expected, timeout=60):
+    wait_for(f"work profile paused={expected}", lambda: paused() == expected, timeout)
+
+
+def unlock():
+    shell("input keyevent KEYCODE_WAKEUP")
+    shell("wm dismiss-keyguard", check=False)
+
+
+def wait_boot():
+    adb("wait-for-device", timeout=300)
+    wait_for(
+        "boot",
+        lambda: shell("getprop sys.boot_completed", check=False).strip() == "1",
+        timeout=300,
+    )
+    time.sleep(10)
+    unlock()
+
+
+def device_time(minutes_ahead):
+    return shell(f"date -d @$(($(date +%s) + {minutes_ahead * 60})) +%H:%M").strip()
+
+
+def set_schedule(resume_at, pause_at):
+    """Writes the schedule straight to storage, then opens the app so that it plans the alarm."""
+    shell(f"am force-stop {PACKAGE}")
+    xml = shell(f"cat {PREFS}")
+    root = ET.fromstring(xml.encode())
+    for element in list(root):
+        if element.get("name", "").startswith("schedule_"):
+            root.remove(element)
+    ET.SubElement(root, "boolean", name="schedule_enabled", value="true")
+    for name, value in (("schedule_resume_at", resume_at), ("schedule_pause_at", pause_at)):
+        ET.SubElement(root, "string", name=name).text = value
+    local = os.path.join(out, "prefs.xml")
+    ET.ElementTree(root).write(local, encoding="utf-8", xml_declaration=True)
+    adb("push", local, "/data/local/tmp/prefs.xml")
+    # Writing into the existing file keeps its owner and SELinux label.
+    shell(f"cat /data/local/tmp/prefs.xml > {PREFS}")
+    open_app()
+
+
+def alarm_registered():
+    return PACKAGE in shell("dumpsys alarm")
+
+
+def scenario(name, body):
+    print(f"--- {name}", flush=True)
+    try:
+        body()
+        results.append((name, "passed", ""))
+    except Exception as error:  # report every scenario, not only the first failure
+        traceback.print_exc()
+        results.append((name, "FAILED", str(error).splitlines()[0]))
+    screenshot(re.sub(r"\W+", "-", name.lower()))
+
+
+def setup():
+    created = shell("pm create-user --profileOf 0 --managed work")
+    user = int(re.search(r"id (\d+)", created).group(1))
+    shell(f"am start-user -w {user}")
+    adb("install", apk, timeout=300)
+    shell(f"appops set {PACKAGE} SCHEDULE_EXACT_ALARM allow")
+    unlock()
+
+
+def permission():
+    open_app()
+    wait_for("the setup screen", lambda: find("Check again"))
+    screenshot("setup-screen")
+    shell(f"pm grant {PACKAGE} android.permission.MODIFY_QUIET_MODE")
+    tap("Check again")
+    wait_for("the Pause button", lambda: find("Pause"))
+
+
+def manual():
+    open_app()
+    tap("Pause")
+    wait_paused(True)
+    wait_for("the Resume button", lambda: find("Resume"))
+    screenshot("paused-screen")
+    tap("Resume")
+    wait_paused(False)
+
+
+def scheduled_pause():
+    set_schedule(resume_at=device_time(-60), pause_at=device_time(2))
+    wait_for("a registered alarm", alarm_registered)
+    shell("input keyevent KEYCODE_HOME")
+    assert not paused(), "paused before the boundary"
+    wait_paused(True, timeout=200)
+
+
+def scheduled_resume():
+    set_schedule(resume_at=device_time(2), pause_at=device_time(60))
+    wait_paused(True)
+    shell("input keyevent KEYCODE_HOME")
+    wait_paused(False, timeout=200)
+
+
+def reboot():
+    set_schedule(resume_at=device_time(-60), pause_at=device_time(5))
+    wait_for("a registered alarm", alarm_registered)
+    shell("input keyevent KEYCODE_HOME")
+    adb("reboot")
+    time.sleep(10)
+    wait_boot()
+    adb("root")
+    adb("wait-for-device")
+    # The app is not opened here: the boot receiver has to register the alarm.
+    wait_for("an alarm after reboot", alarm_registered, timeout=120)
+    assert not paused(), "paused before the boundary"
+    wait_paused(True, timeout=400)
+
+
+adb("root")
+adb("wait-for-device")
+scenario("Setup", setup)
+scenario("Permission", permission)
+scenario("Manual pause and resume", manual)
+scenario("Scheduled pause", scheduled_pause)
+scenario("Scheduled resume", scheduled_resume)
+scenario("Schedule after reboot", reboot)
+
+with open(os.path.join(out, "logcat.txt"), "w") as file:
+    file.write(adb("logcat", "-d", check=False))
+
+table = "| Scenario | Result | Detail |\n|---|---|---|\n" + "".join(
+    f"| {name} | {result} | {detail} |\n" for name, result, detail in results
+)
+print(table)
+with open(os.environ.get("GITHUB_STEP_SUMMARY", os.path.join(out, "summary.md")), "a") as file:
+    file.write(table)
+sys.exit(any(result != "passed" for _, result, _ in results))
