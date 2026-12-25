@@ -140,7 +140,7 @@ A force stop cancels alarms until the app is opened or the device restarts. Savi
 
 An unexpected error while reconciling is recorded as a runtime exception and does not stop planning of the next boundary.
 
-Scheduled resume never shows the unlock screen. Pause and Resume started by the user, including shortcuts, let Android ask to unlock the work profile.
+On Android 11 and newer, scheduled resume never shows the unlock screen. Pause and Resume started by the user, including shortcuts, let Android ask to unlock the work profile.
 
 ## Manual override behavior
 

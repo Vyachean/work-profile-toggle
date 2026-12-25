@@ -1,97 +1,84 @@
 # Work Profile Toggle
 
-Android app for pausing, resuming, and scheduling an existing Android work profile.
+Turn your Android work profile off after work and back on in the morning, automatically.
 
-The main goal is to provide a Digital Wellbeing-style work-profile schedule for devices where the built-in Google or OEM schedule feature is missing or unavailable.
-
-## Status
-
-Work Profile Toggle is an early MVP under real-device validation.
-
-Current release candidate: **0.1.5**.
-
-Current baseline:
-
-- a Compose Material 3 Home screen shows setup, work-profile state, schedule status, saved values, next action, and recovery guidance;
-- manual pause and resume work after the required ADB-granted permission is available;
-- schedule settings are persisted and displayed in the Home screen;
-- the app plans and runs work-profile schedule boundaries with Android exact alarms;
-- the schedule-driven pause and resume path was initially validated on a real device in version 0.1.3;
-- the Compose runtime UI introduced in version 0.1.5 still requires release smoke validation;
-- device and OEM behavior needs broader validation.
-
-The app requires Android 9 (API 28) or newer. Validation priority is the latest Android versions; older supported versions are best-effort where they do not add significant product or maintenance complexity.
-
-## Who it is for
-
-This app is for users who:
-
-- already have an Android work profile;
-- want that work profile to be active during chosen work hours and paused outside them;
-- do not have a suitable built-in work-profile schedule feature on their device;
-- can grant the required protected Android permission with ADB.
-
-## What it does
-
-- Detects switchable Android work profiles and lets the user select one.
-- Pauses or resumes the selected work profile from the Home screen.
-- Stores and runs work-hours schedule settings.
-- Shows saved pause time, resume time, active days, the next scheduled action, and relevant runtime issues.
-- Opens exact-alarm settings when reliable scheduling is blocked.
-- Keeps raw profile information, toggle actions, shortcut status, and runtime details under Diagnostics.
-- Provides launcher shortcuts and legacy Android shortcuts for automation apps such as MacroDroid.
-- Reschedules the next work-profile boundary after reboot, app update, manual time change, timezone change, profile changes, schedule changes, and exact-alarm access changes.
-
-## What it does not do
-
-Work Profile Toggle is not a Shelter, Island, or Android enterprise management replacement.
-
-It does not:
-
-- create, provision, or delete work profiles;
-- install, clone, freeze, or manage apps inside a profile;
-- replace Android enterprise/work-profile provisioning tools;
-- duplicate Tasker, MacroDroid, or launcher functionality;
-- act as a generic task scheduler or automation engine.
-
-## Screenshots
-
-| Active | Paused | Dark | Permission setup |
+| Active | Paused | Dark | First launch |
 | --- | --- | --- | --- |
 | ![Work profile active](docs/screenshots/active.png) | ![Work profile paused](docs/screenshots/paused.png) | ![Dark theme](docs/screenshots/dark.png) | ![Permission setup](docs/screenshots/setup.png) |
 
-Rendered by the Compose screenshot tests. See [Screenshots](docs/screenshots.md).
+Some phones can schedule the work profile in Digital Wellbeing or in the manufacturer's settings. This app is for phones that cannot.
 
-## Install and setup
+## What you get
 
-Package name:
+- **One button** to pause or resume your work profile.
+- **A weekly schedule:** choose when work starts, when it ends, and on which days.
+- **Shortcuts** for your launcher and for automation apps such as MacroDroid.
+- **No network access, ads or analytics.**
+
+## Before you start
+
+You need:
+
+- Android 9 or newer;
+- a work profile that already exists on the phone;
+- a way to give the app one permission, once:
+  - on the phone itself with [Shizuku](https://shizuku.rikka.app/) 11 or newer (no root; without a computer on Android 11 or newer), or
+  - from a computer with [ADB](https://developer.android.com/tools/adb).
+
+## Get started
+
+> These instructions describe the next release. Version 0.1.5 looks different and cannot use Shizuku: give it the permission from a computer.
+
+1. Install the app in one of two ways:
+
+   - **With [Obtainium](https://github.com/ImranR98/Obtainium)** (recommended, it tells you when a new version is out): tap the button below on your phone, or add `https://github.com/Vyachean/work-profile-toggle` in Obtainium.
+
+     [<img src="docs/images/badge-obtainium.png" alt="Get it on Obtainium" width="161">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.vyachean.workprofiletoggle%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FVyachean%2Fwork-profile-toggle%22%2C%22author%22%3A%22Vyachean%22%2C%22name%22%3A%22Work%20Profile%20Toggle%22%7D)
+
+   - **By hand:** download the latest `work-profile-toggle-vX.Y.Z.apk` from [Releases](https://github.com/Vyachean/work-profile-toggle/releases) and open it.
+
+2. Open the app. If you have several work profiles, choose one.
+3. Give the app the permission, in one of two ways.
+
+   **On the phone, with Shizuku:**
+
+   1. Install and start Shizuku. On Android 11 or newer it can start through wireless debugging.
+   2. In Work Profile Toggle, under **On this phone, with Shizuku**, tap **Grant with Shizuku**. The app first offers **Get Shizuku** or **Open Shizuku** if it is not installed or not running.
+   3. Allow access in the Shizuku prompt.
+
+   Shizuku has to be started again after a phone restart, but the permission you granted stays.
+
+   **From a computer:** turn on [USB debugging](https://developer.android.com/studio/debug/dev-options), connect the phone and run:
+
+   ```sh
+   adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE
+   ```
+
+4. If the setup card is still there, tap **Check again**. Pause and Resume now work.
+5. Set **Resume at**, **Pause at** and the days, then turn the schedule on. It takes effect from the next of these times.
+6. If the app shows **Allow alarms**, tap it and allow access, so the schedule runs on time.
+
+Something not working? See the [setup guide and troubleshooting](docs/setup.md).
+
+## Good to know
+
+- This is an early version. It has had little testing across phone models, so check that the schedule works on yours during the first days.
+- Android may ask you to unlock the work profile when you resume it. On Android 11 and newer a scheduled resume does not prompt you; the app tells you if unlocking was needed.
+- The app does not create, remove or manage work profiles or the apps inside them.
+
+## Verify the download
+
+Release APKs are signed with one key. If you check apps with a tool such as [AppVerifier](https://github.com/soupslurpr/AppVerifier), compare with:
 
 ```text
 io.github.vyachean.workprofiletoggle
+75:9A:CC:E0:AA:D9:E9:F3:73:91:2D:A4:B6:2B:5F:4A:46:07:2F:0E:3B:92:A7:77:E6:6C:D8:CC:5B:61:37:89
 ```
 
-Signed release APKs are published through GitHub Releases. Development APKs are available as GitHub Actions artifacts from successful `main` runs.
+## Help and feedback
 
-Basic setup:
+[Report a problem or suggest an improvement](https://github.com/vyachean/work-profile-toggle/issues/new/choose). For a schedule problem, attach the text from **Copy schedule diagnostics**. It leaves out profile names and identifiers.
 
-1. Install the APK.
-2. Open the app and select the work profile to control.
-3. Copy and run the ADB permission command shown by the app.
-4. Configure pause time, resume time, and active days.
-5. Grant exact alarm access if the Schedule card reports that it is missing.
-6. Enable the schedule.
+## For developers
 
-Full instructions: [Setup guide](docs/setup.md).
-
-## Documentation
-
-- [Documentation index](docs/README.md)
-- [Setup guide](docs/setup.md)
-- [Product model](docs/product.md)
-- [Platform notes](docs/platform.md)
-- [Schedule runtime design](docs/schedule-runtime.md)
-- [Roadmap](docs/roadmap.md)
-- [Screenshots plan](docs/screenshots.md)
-- [Release process](docs/release.md)
-- [Release smoke test](docs/smoke-test.md)
-- [Documentation maintenance](docs/maintenance.md)
+[Project documentation](docs/README.md) covers the product model, platform limits, schedule runtime, testing and releases. [AGENTS.md](AGENTS.md) holds the working rules.
