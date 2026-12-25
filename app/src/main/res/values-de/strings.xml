@@ -9,13 +9,10 @@
     <string name="copy_schedule_diagnostics">Zeitplan-Diagnose kopieren</string>
     <string name="schedule_diagnostics_clip_label">Zeitplan-Diagnose</string>
     <string name="schedule_time_not_set">Nicht gesetzt</string>
-    <string name="schedule_set_pause_time">Pausenzeit festlegen</string>
-    <string name="schedule_set_resume_time">Startzeit festlegen</string>
-    <string name="schedule_save">Speichern</string>
     <string name="diagnostics_title">Diagnose</string>
     <string name="adb_setup_description">Führe diesen Befehl an einem Computer mit ADB aus:</string>
-    <string name="shortcut_enable_short_label">Pause: %1$s</string>
-    <string name="shortcut_disable_short_label">Start: %1$s</string>
+    <string name="shortcut_enable_short_label">Pausieren: %1$s</string>
+    <string name="shortcut_disable_short_label">Aktivieren: %1$s</string>
     <string name="shortcut_toggle_short_label">Wechsel: %1$s</string>
     <string name="shortcut_enable_long_label">Arbeitsprofil pausieren: %1$s</string>
     <string name="shortcut_disable_long_label">Arbeitsprofil aktivieren: %1$s</string>
@@ -74,7 +71,7 @@
     <string name="change_profile">Profil wechseln</string>
     <string name="toggle_action">Umschalten</string>
     <string name="profile_details">Kennung: %1$s\nSeriennummer: %2$s\nRuhemodus: %3$s</string>
-    <string name="schedule_resume_label">Start um</string>
+    <string name="schedule_resume_label">Aktivierung um</string>
     <string name="schedule_pause_label">Pause um</string>
     <string name="schedule_switch_description">Zeitplan verwenden</string>
     <string name="schedule_allow_alarms">Wecker erlauben</string>
@@ -84,7 +81,7 @@
     <string name="schedule_summary_on">An</string>
     <string name="schedule_summary_blocked">Wecker-Zugriff fehlt</string>
     <string name="schedule_summary_next_pause">Pause: %1$s, %2$s</string>
-    <string name="schedule_summary_next_resume">Start: %1$s, %2$s</string>
+    <string name="schedule_summary_next_resume">Aktivierung: %1$s, %2$s</string>
     <string name="schedule_summary_postponed">Pause verschoben. %1$s</string>
     <string name="schedule_summary_skipped">Heute keine Pause. %1$s</string>
     <string name="pause_warning_channel">Hinweis vor einer Pause</string>
@@ -95,7 +92,7 @@
     <string name="pause_warning_allow">Benachrichtigungen erlauben</string>
     <string name="clear_schedule_title">Zeitplan löschen?</string>
     <string name="clear_schedule_description">Zeiten und Tage werden entfernt. Das Arbeitsprofil bleibt, wie es ist.</string>
-    <string name="permission_description">Android erlaubt dieser App das Pausieren des Arbeitsprofils erst nach einer einmaligen Berechtigung.</string>
+    <string name="permission_description">Um dein Arbeitsprofil zu pausieren, braucht die App eine Berechtigung. Android hat dafür keine Schaltfläche „Zulassen“, deshalb erteilst du sie einmal selbst.</string>
     <string name="shizuku_setup_title">Auf diesem Telefon, mit Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku ist eine separate App, die die Berechtigung ab Android 11 ohne Computer erteilen kann.</string>
     <string name="shizuku_not_running_description">Starte Shizuku und komm dann hierher zurück.</string>
@@ -140,4 +137,10 @@
         <item>Samstag</item>
         <item>Sonntag</item>
     </string-array>
+    <string name="pause_warning_lead">%1$d Min. vorher</string>
+    <string name="pause_warning_off">Nicht warnen</string>
+    <string name="permission_details_title">Was ist das für eine Berechtigung?</string>
+    <string name="permission_details_what">Sie heißt MODIFY_QUIET_MODE und erlaubt der App, dein Arbeitsprofil zu pausieren und zu aktivieren. Android gibt sie System-Apps, nicht den Apps, die du installierst.</string>
+    <string name="permission_details_limits">Sie gibt keinen Zugriff auf deine Apps, Dateien oder Nachrichten.</string>
+    <string name="permission_details_shizuku">Shizuku ist eine separate kostenlose App, die Befehle wie ein per ADB verbundener Computer ausführen kann. Diese App nutzt sie für einen einzigen Befehl, der die Berechtigung erteilt. Danach kannst du Shizuku beenden oder deinstallieren: Die Berechtigung bleibt.</string>
 </resources>

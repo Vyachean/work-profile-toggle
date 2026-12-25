@@ -158,7 +158,7 @@ Postponing from the warning is the only way to override a future boundary. See [
 
 ## Warning and postponing
 
-Ten minutes before a scheduled pause the app shows a notification with two actions:
+Before a scheduled pause (10 minutes by default; the user can choose 5, 15 or 30, or turn the warning off) the app shows a notification with two actions:
 
 - **Postpone 30 min** moves this pause 30 minutes later. It can be used again on the next warning.
 - **Not today** keeps the profile on until 04:00 after the day of the pause, a pause planned at or before 04:00 counting for the previous day, and for at least 30 minutes. It is then paused without a warning, or stays on if a scheduled resume comes first.

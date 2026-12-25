@@ -9,13 +9,10 @@
     <string name="copy_schedule_diagnostics">Скопировать диагностику расписания</string>
     <string name="schedule_diagnostics_clip_label">Диагностика расписания</string>
     <string name="schedule_time_not_set">Не задано</string>
-    <string name="schedule_set_pause_time">Время паузы</string>
-    <string name="schedule_set_resume_time">Время включения</string>
-    <string name="schedule_save">Сохранить</string>
     <string name="diagnostics_title">Диагностика</string>
     <string name="adb_setup_description">Выполните эту команду на компьютере с ADB:</string>
-    <string name="shortcut_enable_short_label">Пауза: %1$s</string>
-    <string name="shortcut_disable_short_label">Вкл.: %1$s</string>
+    <string name="shortcut_enable_short_label">Приостановить: %1$s</string>
+    <string name="shortcut_disable_short_label">Включить: %1$s</string>
     <string name="shortcut_toggle_short_label">Перекл.: %1$s</string>
     <string name="shortcut_enable_long_label">Приостановить рабочий профиль: %1$s</string>
     <string name="shortcut_disable_long_label">Включить рабочий профиль: %1$s</string>
@@ -36,7 +33,7 @@
     <string name="operation_toggle_quiet_mode">переключение рабочего профиля</string>
     <string name="operation_returned">Операция «%1$s» для %2$s вернула %3$s в %4$s.</string>
     <string name="operation_failed">Операция «%1$s» не выполнена, %2$s: %3$s</string>
-    <string name="home_screen_pause_action">Пауза</string>
+    <string name="home_screen_pause_action">Приостановить</string>
     <string name="home_screen_resume_action">Включить</string>
     <string name="home_screen_choose_profile_action">Выбрать профиль</string>
     <string name="home_screen_clear_schedule_action">Очистить расписание</string>
@@ -74,8 +71,8 @@
     <string name="change_profile">Сменить профиль</string>
     <string name="toggle_action">Переключить</string>
     <string name="profile_details">Идентификатор: %1$s\nСерийный номер: %2$s\nТихий режим: %3$s</string>
-    <string name="schedule_resume_label">Включить</string>
-    <string name="schedule_pause_label">Пауза</string>
+    <string name="schedule_resume_label">Включение</string>
+    <string name="schedule_pause_label">Приостановка</string>
     <string name="schedule_switch_description">Работа по расписанию</string>
     <string name="schedule_allow_alarms">Разрешить будильники</string>
     <string name="schedule_summary_not_set">Укажите время включения и паузы, чтобы запустить расписание.</string>
@@ -83,19 +80,19 @@
     <string name="schedule_summary_off">Выключено</string>
     <string name="schedule_summary_on">Включено</string>
     <string name="schedule_summary_blocked">Нужен доступ к будильникам</string>
-    <string name="schedule_summary_next_pause">Пауза: %1$s, %2$s</string>
+    <string name="schedule_summary_next_pause">Приостановка: %1$s, %2$s</string>
     <string name="schedule_summary_next_resume">Включение: %1$s, %2$s</string>
     <string name="schedule_summary_postponed">Пауза отложена. %1$s</string>
     <string name="schedule_summary_skipped">Сегодня без паузы. %1$s</string>
-    <string name="pause_warning_channel">Предупреждение перед паузой</string>
+    <string name="pause_warning_channel">Предупреждение перед приостановкой</string>
     <string name="pause_warning_title">Рабочий профиль будет приостановлен в %1$s</string>
     <string name="pause_warning_postpone">Отложить на 30 мин</string>
     <string name="pause_warning_skip">Не сегодня</string>
-    <string name="pause_warning_blocked">Разрешите уведомления, чтобы получать предупреждение перед паузой и откладывать её.</string>
+    <string name="pause_warning_blocked">Разрешите уведомления, чтобы получать предупреждение перед приостановкой и откладывать её.</string>
     <string name="pause_warning_allow">Разрешить уведомления</string>
     <string name="clear_schedule_title">Очистить расписание?</string>
     <string name="clear_schedule_description">Время и дни будут удалены. Рабочий профиль останется в текущем состоянии.</string>
-    <string name="permission_description">Android разрешает приложению приостанавливать рабочий профиль только после однократной выдачи разрешения.</string>
+    <string name="permission_description">Чтобы приостанавливать рабочий профиль, приложению нужно одно разрешение. Кнопки «Разрешить» для него в Android нет, поэтому вы выдаёте его сами, один раз.</string>
     <string name="shizuku_setup_title">На этом телефоне через Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku — отдельное приложение, которое может выдать разрешение без компьютера на Android 11 и новее.</string>
     <string name="shizuku_not_running_description">Запустите Shizuku и вернитесь сюда.</string>
@@ -118,7 +115,7 @@
     <string name="link_open_failed_message">Не удалось открыть ссылку.</string>
     <string name="quick_settings_tile_label">Рабочий профиль</string>
     <string name="quick_settings_subtitle_active">Включён</string>
-    <string name="quick_settings_subtitle_paused">На паузе</string>
+    <string name="quick_settings_subtitle_paused">Приостановлен</string>
     <string name="quick_settings_subtitle_setup_needed">Нужна настройка</string>
     <string name="section_expanded">Развёрнуто</string>
     <string name="section_collapsed">Свёрнуто</string>
@@ -140,4 +137,10 @@
         <item>Суббота</item>
         <item>Воскресенье</item>
     </string-array>
+    <string name="pause_warning_lead">За %1$d мин</string>
+    <string name="pause_warning_off">Не предупреждать</string>
+    <string name="permission_details_title">Что это за разрешение?</string>
+    <string name="permission_details_what">Оно называется MODIFY_QUIET_MODE и позволяет приложению приостанавливать и включать рабочий профиль. Android выдаёт его системным приложениям, но не тем, что вы устанавливаете.</string>
+    <string name="permission_details_limits">Доступа к вашим приложениям, файлам и сообщениям оно не даёт.</string>
+    <string name="permission_details_shizuku">Shizuku — отдельное бесплатное приложение, которое может выполнять команды так же, как компьютер, подключённый по ADB. Этому приложению оно нужно для одной команды, выдающей разрешение. После этого Shizuku можно остановить или удалить: разрешение останется.</string>
 </resources>

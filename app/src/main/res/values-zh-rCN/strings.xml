@@ -9,9 +9,6 @@
     <string name="copy_schedule_diagnostics">复制定时诊断信息</string>
     <string name="schedule_diagnostics_clip_label">定时诊断信息</string>
     <string name="schedule_time_not_set">未设置</string>
-    <string name="schedule_set_pause_time">设置暂停时间</string>
-    <string name="schedule_set_resume_time">设置恢复时间</string>
-    <string name="schedule_save">保存</string>
     <string name="diagnostics_title">诊断</string>
     <string name="adb_setup_description">在装有 ADB 的电脑上运行此命令：</string>
     <string name="shortcut_enable_short_label">暂停：%1$s</string>
@@ -95,7 +92,7 @@
     <string name="pause_warning_allow">允许通知</string>
     <string name="clear_schedule_title">要清除定时吗？</string>
     <string name="clear_schedule_description">时间和日期将被删除。工作资料保持当前状态。</string>
-    <string name="permission_description">本应用需要一次性授权，Android 才允许它暂停工作资料。</string>
+    <string name="permission_description">要暂停工作资料，应用需要一项权限。Android 没有为它提供“允许”按钮，因此需要您自己授予一次。</string>
     <string name="shizuku_setup_title">在本机用 Shizuku 授权</string>
     <string name="shizuku_not_installed_description">Shizuku 是一个独立应用，在 Android 11 及以上版本无需电脑即可授予权限。</string>
     <string name="shizuku_not_running_description">启动 Shizuku，然后返回这里。</string>
@@ -140,4 +137,10 @@
         <item>星期六</item>
         <item>星期日</item>
     </string-array>
+    <string name="pause_warning_lead">提前 %1$d 分钟</string>
+    <string name="pause_warning_off">不提醒</string>
+    <string name="permission_details_title">这是什么权限？</string>
+    <string name="permission_details_what">它叫 MODIFY_QUIET_MODE，让应用可以暂停和恢复工作资料。Android 只把它给系统应用，不给您安装的应用。</string>
+    <string name="permission_details_limits">它不会让应用访问您的应用、文件或消息。</string>
+    <string name="permission_details_shizuku">Shizuku 是另一款免费应用，能像通过 ADB 连接的电脑一样执行命令。本应用只用它执行一条授予该权限的命令。之后可以停止或卸载 Shizuku，权限依然保留。</string>
 </resources>

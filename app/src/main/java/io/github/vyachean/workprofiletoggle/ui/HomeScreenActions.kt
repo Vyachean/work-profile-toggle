@@ -18,6 +18,7 @@ internal interface HomeScreenActions {
     fun setActiveDays(days: Set<ScheduleDay>)
     fun setScheduleEnabled(enabled: Boolean)
     fun openExactAlarmSettings()
+    fun setPauseWarningLead(minutes: Int)
     fun allowPauseWarnings()
     fun clearSchedule()
     fun copyScheduleDiagnostics()

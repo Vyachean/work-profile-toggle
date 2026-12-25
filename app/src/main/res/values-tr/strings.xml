@@ -9,13 +9,10 @@
     <string name="copy_schedule_diagnostics">Zamanlama tanılamasını kopyala</string>
     <string name="schedule_diagnostics_clip_label">Zamanlama tanılaması</string>
     <string name="schedule_time_not_set">Ayarlanmadı</string>
-    <string name="schedule_set_pause_time">Duraklatma saati</string>
-    <string name="schedule_set_resume_time">Devam saati</string>
-    <string name="schedule_save">Kaydet</string>
     <string name="diagnostics_title">Tanılama</string>
     <string name="adb_setup_description">Bu komutu ADB kurulu bir bilgisayardan çalıştırın:</string>
     <string name="shortcut_enable_short_label">Duraklat: %1$s</string>
-    <string name="shortcut_disable_short_label">Aç: %1$s</string>
+    <string name="shortcut_disable_short_label">Devam ettir: %1$s</string>
     <string name="shortcut_toggle_short_label">Aç/kapat: %1$s</string>
     <string name="shortcut_enable_long_label">İş profilini duraklat: %1$s</string>
     <string name="shortcut_disable_long_label">İş profilini devam ettir: %1$s</string>
@@ -75,7 +72,7 @@
     <string name="toggle_action">Aç/kapat</string>
     <string name="profile_details">Tanıtıcı: %1$s\nSeri no: %2$s\nSessiz mod: %3$s</string>
     <string name="schedule_resume_label">Devam</string>
-    <string name="schedule_pause_label">Duraklat</string>
+    <string name="schedule_pause_label">Duraklatma</string>
     <string name="schedule_switch_description">Zamanlamayı kullan</string>
     <string name="schedule_allow_alarms">Alarmlara izin ver</string>
     <string name="schedule_summary_not_set">Açmak için iki saati de ayarlayın.</string>
@@ -95,7 +92,7 @@
     <string name="pause_warning_allow">Bildirimlere izin ver</string>
     <string name="clear_schedule_title">Zamanlama temizlensin mi?</string>
     <string name="clear_schedule_description">Saatler ve günler silinecek. İş profili şu anki durumunda kalır.</string>
-    <string name="permission_description">Android, bu uygulamanın iş profilini duraklatmasına ancak bir kerelik bir izinden sonra olanak tanır.</string>
+    <string name="permission_description">Uygulamanın iş profilini duraklatmak için bir izne ihtiyacı var. Android’de bu izin için bir İzin ver düğmesi yok, bu yüzden izni bir kez kendiniz verirsiniz.</string>
     <string name="shizuku_setup_title">Bu telefonda, Shizuku ile</string>
     <string name="shizuku_not_installed_description">Shizuku, Android 11 ve sonrasında izni bilgisayarsız verebilen ayrı bir uygulamadır.</string>
     <string name="shizuku_not_running_description">Shizuku’yu başlatın, sonra buraya dönün.</string>
@@ -140,4 +137,10 @@
         <item>Cumartesi</item>
         <item>Pazar</item>
     </string-array>
+    <string name="pause_warning_lead">%1$d dk önce</string>
+    <string name="pause_warning_off">Uyarı yok</string>
+    <string name="permission_details_title">Bu hangi izin?</string>
+    <string name="permission_details_what">Adı MODIFY_QUIET_MODE. Uygulamanın iş profilini duraklatmasını ve devam ettirmesini sağlar. Android bunu sistem uygulamalarına verir, sizin yüklediklerinize vermez.</string>
+    <string name="permission_details_limits">Uygulamalarınıza, dosyalarınıza veya mesajlarınıza erişim vermez.</string>
+    <string name="permission_details_shizuku">Shizuku, ADB ile bağlı bir bilgisayar gibi komut çalıştırabilen ayrı ve ücretsiz bir uygulamadır. Bu uygulama onu yalnızca izni veren tek bir komut için kullanır. Sonrasında Shizuku’yu durdurabilir veya kaldırabilirsiniz: izin kalır.</string>
 </resources>

@@ -12,7 +12,7 @@ Some phones can schedule the work profile in Digital Wellbeing or in the manufac
 
 - **One button** to pause or resume your work profile.
 - **A weekly schedule:** choose when work starts, when it ends, and on which days.
-- **A warning 10 minutes before a scheduled pause:** postpone it by 30 minutes, or choose **Not today**.
+- **A warning before a scheduled pause,** 10 minutes ahead by default: postpone it by 30 minutes, or choose **Not today**.
 - **A Quick Settings tile** to pause or resume without opening the app.
 - **Shortcuts** for your launcher and for automation apps such as MacroDroid.
 - **Your language:** English, Arabic, Bengali, Chinese (Simplified), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish and Vietnamese.
@@ -24,7 +24,7 @@ You need:
 
 - Android 9 or newer;
 - a work profile on the phone ([how to get one](docs/setup.md#no-work-profile-yet));
-- a way to give the app one permission, once:
+- a way to give the app one permission, once (it lets the app pause and resume the profile, and nothing else; [why it is needed](docs/setup.md#2-give-the-permission)):
   - on the phone itself with [Shizuku](https://shizuku.rikka.app/) 11 or newer (no root; without a computer on Android 11 or newer), or
   - from a computer with [ADB](https://developer.android.com/tools/adb).
 

@@ -42,6 +42,7 @@ internal data class HomeScheduleUiState(
     val canCopyDiagnostics: Boolean,
     val editor: ScheduleEditorUiState,
     val pauseWarningsBlocked: Boolean = false,
+    val pauseWarningLeadMinutes: Int = PAUSE_WARNING_DEFAULT_LEAD,
 )
 
 internal enum class HomeScheduleSavedState {
@@ -64,6 +65,7 @@ internal data class HomeUiStateInput(
     val shizuku: ShizukuAvailability = ShizukuAvailability.NOT_INSTALLED,
     val pausePostponement: PausePostponement? = null,
     val pauseWarningsAllowed: Boolean = true,
+    val pauseWarningLeadMinutes: Int = PAUSE_WARNING_DEFAULT_LEAD,
 )
 
 internal object HomeUiStateFactory {
@@ -114,7 +116,9 @@ internal object HomeUiStateFactory {
             ),
             canCopyDiagnostics = configured,
             editor = ScheduleEditorUiStateFactory.from(input.schedule),
-            pauseWarningsBlocked = input.schedule.enabled && !input.pauseWarningsAllowed,
+            pauseWarningsBlocked = input.schedule.enabled && !input.pauseWarningsAllowed &&
+                input.pauseWarningLeadMinutes != PAUSE_WARNING_OFF,
+            pauseWarningLeadMinutes = input.pauseWarningLeadMinutes,
         )
     }
 

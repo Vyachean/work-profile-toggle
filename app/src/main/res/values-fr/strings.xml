@@ -9,16 +9,13 @@
     <string name="copy_schedule_diagnostics">Copier le diagnostic du planning</string>
     <string name="schedule_diagnostics_clip_label">Diagnostic du planning</string>
     <string name="schedule_time_not_set">Non définie</string>
-    <string name="schedule_set_pause_time">Heure de mise en pause</string>
-    <string name="schedule_set_resume_time">Heure de reprise</string>
-    <string name="schedule_save">Enregistrer</string>
     <string name="diagnostics_title">Diagnostic</string>
     <string name="adb_setup_description">Exécutez cette commande depuis un ordinateur avec ADB :</string>
     <string name="shortcut_enable_short_label">Pause : %1$s</string>
-    <string name="shortcut_disable_short_label">Activer : %1$s</string>
+    <string name="shortcut_disable_short_label">Reprendre : %1$s</string>
     <string name="shortcut_toggle_short_label">Basculer : %1$s</string>
     <string name="shortcut_enable_long_label">Mettre en pause le profil pro : %1$s</string>
-    <string name="shortcut_disable_long_label">Réactiver le profil pro : %1$s</string>
+    <string name="shortcut_disable_long_label">Reprendre le profil pro : %1$s</string>
     <string name="shortcut_toggle_long_label">Basculer le profil pro : %1$s</string>
     <string name="legacy_shortcut_picker_title">Choisir l\'action du raccourci</string>
     <string name="legacy_shortcut_picker_description">Sélectionnez le profil et l\'action pour créer un raccourci Android classique destiné aux applications d\'automatisation.</string>
@@ -32,12 +29,12 @@
     <string name="profile_serial_diagnostic_label">Profil avec erreur de numéro de série</string>
     <string name="profile_serial_invalid">numéro de série non valide -1</string>
     <string name="operation_enable_quiet_mode">mise en pause du profil pro</string>
-    <string name="operation_disable_quiet_mode">réactivation du profil pro</string>
+    <string name="operation_disable_quiet_mode">reprise du profil pro</string>
     <string name="operation_toggle_quiet_mode">bascule du profil pro</string>
     <string name="operation_returned">L\'opération « %1$s » pour %2$s a renvoyé %3$s à %4$s.</string>
     <string name="operation_failed">L\'opération « %1$s » a échoué avec %2$s : %3$s</string>
     <string name="home_screen_pause_action">Mettre en pause</string>
-    <string name="home_screen_resume_action">Réactiver</string>
+    <string name="home_screen_resume_action">Reprendre</string>
     <string name="home_screen_choose_profile_action">Choisir un profil</string>
     <string name="home_screen_clear_schedule_action">Effacer le planning</string>
     <string name="home_screen_no_work_profile_title">Aucun profil professionnel</string>
@@ -64,7 +61,7 @@
     <string name="home_screen_issue_runtime_exception">Le dernier changement prévu a échoué. Voir le diagnostic.</string>
     <string name="shortcut_outdated">Ce raccourci est obsolète. Recréez-le depuis Work Profile Toggle.</string>
     <string name="action_failed_message">Impossible de modifier le profil professionnel. Voir le diagnostic.</string>
-    <string name="action_resume_pending_message">Si Android le demande, déverrouillez le profil professionnel pour terminer la réactivation.</string>
+    <string name="action_resume_pending_message">Si Android le demande, déverrouillez le profil professionnel pour terminer la reprise.</string>
     <string name="action_pause_rejected_message">Android n\'a pas mis le profil professionnel en pause.</string>
     <string name="permission_card_title">Accorder l\'autorisation</string>
     <string name="copy_command">Copier la commande</string>
@@ -95,7 +92,7 @@
     <string name="pause_warning_allow">Autoriser les notifications</string>
     <string name="clear_schedule_title">Effacer le planning ?</string>
     <string name="clear_schedule_description">Les heures et les jours seront supprimés. Le profil professionnel reste en l\'état.</string>
-    <string name="permission_description">Android n\'autorise cette application à mettre en pause le profil professionnel qu\'après une autorisation accordée une seule fois.</string>
+    <string name="permission_description">Pour mettre en pause votre profil professionnel, l\'application a besoin d\'une autorisation. Android n\'a pas de bouton Autoriser pour elle : vous l\'accordez vous-même, une seule fois.</string>
     <string name="shizuku_setup_title">Sur ce téléphone, avec Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku est une application distincte qui peut accorder l\'autorisation sans ordinateur à partir d\'Android 11.</string>
     <string name="shizuku_not_running_description">Démarrez Shizuku, puis revenez ici.</string>
@@ -140,4 +137,10 @@
         <item>Samedi</item>
         <item>Dimanche</item>
     </string-array>
+    <string name="pause_warning_lead">%1$d min avant</string>
+    <string name="pause_warning_off">Ne pas prévenir</string>
+    <string name="permission_details_title">Quelle est cette autorisation ?</string>
+    <string name="permission_details_what">Elle s\'appelle MODIFY_QUIET_MODE et permet à l\'application de mettre en pause et de reprendre votre profil professionnel. Android la donne aux applications système, pas à celles que vous installez.</string>
+    <string name="permission_details_limits">Elle ne donne accès ni à vos applications, ni à vos fichiers, ni à vos messages.</string>
+    <string name="permission_details_shizuku">Shizuku est une application gratuite distincte qui peut exécuter des commandes comme un ordinateur connecté en ADB. Cette application s\'en sert pour une seule commande, qui accorde l\'autorisation. Ensuite, vous pouvez arrêter ou désinstaller Shizuku : l\'autorisation reste.</string>
 </resources>

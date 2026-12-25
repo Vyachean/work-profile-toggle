@@ -11,6 +11,7 @@ import android.content.Intent
 import android.graphics.drawable.Icon
 import android.text.format.DateFormat
 import java.time.Clock
+import java.time.Duration
 import java.time.Instant
 import java.util.Date
 
@@ -43,25 +44,29 @@ internal class AndroidPauseWarningPlanner(
     private val context: Context,
     private val shownWarning: ShownPauseWarning,
     private val clock: Clock,
+    private val settings: PauseWarningSettings,
 ) : PauseWarningPlanner {
     override fun plan(pauseAt: Instant?) {
+        val lead = settings.leadMinutes()
+        // With the warning off there is nothing to warn about.
+        val warnedPause = pauseAt?.takeIf { lead != PAUSE_WARNING_OFF }
         val alarmManager = context.getSystemService(AlarmManager::class.java)
         val operation = warningIntent(context, ACTION_PAUSE_WARNING)
-        shownWarning.keepOnly(pauseAt)
+        shownWarning.keepOnly(warnedPause)
 
         try {
             // A shown warning stays only while it still names the planned pause.
             val manager = context.getSystemService(NotificationManager::class.java)
             val outdated = manager.activeNotifications.any {
                 it.id == PAUSE_WARNING_ID &&
-                    it.notification.extras.getLong(EXTRA_PAUSE_AT) != pauseAt?.toEpochMilli()
+                    it.notification.extras.getLong(EXTRA_PAUSE_AT) != warnedPause?.toEpochMilli()
             }
             if (outdated) manager.cancel(PAUSE_WARNING_ID)
 
             alarmManager.cancel(operation)
-            if (pauseAt == null) return
+            if (warnedPause == null) return
             // Inside the last minutes before a pause the warning is due at once.
-            val warnAt = maxOf(pauseAt.minus(PAUSE_WARNING_LEAD), clock.instant().plusSeconds(1))
+            val warnAt = maxOf(warnedPause.minus(Duration.ofMinutes(lead.toLong())), clock.instant().plusSeconds(1))
             alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, warnAt.toEpochMilli(), operation)
         } catch (_: RuntimeException) {
             // The warning is optional; the pause itself is planned separately.

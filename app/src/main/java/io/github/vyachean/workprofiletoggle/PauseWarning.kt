@@ -6,13 +6,29 @@ import java.time.Instant
 import java.time.LocalTime
 import java.time.ZonedDateTime
 
-/** How long before a scheduled pause the warning is shown. */
-internal val PAUSE_WARNING_LEAD: Duration = Duration.ofMinutes(10)
+/** How long before a scheduled pause the warning can be shown, in minutes. */
+internal val PAUSE_WARNING_LEAD_OPTIONS = listOf(5, 10, 15, 30)
+internal const val PAUSE_WARNING_OFF = 0
+internal const val PAUSE_WARNING_DEFAULT_LEAD = 10
+private const val PREF_PAUSE_WARNING_LEAD = "schedule_pause_warning_minutes"
 internal val PAUSE_POSTPONE_STEP: Duration = Duration.ofMinutes(30)
 
 /** For "Not today" a day ends at this time, so a late evening pause still covers the night. */
 private val SKIP_DAY_END: LocalTime = LocalTime.of(4, 0)
 private const val PREF_SHOWN_PAUSE_WARNING = "schedule_shown_pause_warning"
+
+/** The user's choice of warning: minutes before a pause, or [PAUSE_WARNING_OFF]. */
+internal class PauseWarningSettings(
+    private val keyValueStore: KeyValueStore,
+) {
+    fun leadMinutes(): Int = keyValueStore.getString(PREF_PAUSE_WARNING_LEAD)?.toIntOrNull()
+        ?.takeIf { it == PAUSE_WARNING_OFF || it in PAUSE_WARNING_LEAD_OPTIONS }
+        ?: PAUSE_WARNING_DEFAULT_LEAD
+
+    fun save(minutes: Int) {
+        keyValueStore.edit { putString(PREF_PAUSE_WARNING_LEAD, minutes.toString()) }
+    }
+}
 
 /** Remembers the pause already warned about, so a swiped warning stays away. */
 internal class ShownPauseWarning(
@@ -59,13 +75,28 @@ internal class PauseWarningHandler(
     private val canStillPause: () -> Boolean,
     private val replan: () -> Unit,
     private val clock: Clock,
+    private val settings: PauseWarningSettings,
 ) {
     fun warn() {
+        val lead = settings.leadMinutes()
+        if (lead == PAUSE_WARNING_OFF) return
         val now = ZonedDateTime.now(clock)
         val pauseAt = evaluate(now)?.pauseToWarnAbout() ?: return
-        if (Duration.between(now.toInstant(), pauseAt) > PAUSE_WARNING_LEAD) return
+        if (Duration.between(now.toInstant(), pauseAt) > Duration.ofMinutes(lead.toLong())) return
         if (shownWarning.load() == pauseAt || !canStillPause()) return
         if (notifier.show(pauseAt)) shownWarning.save(pauseAt)
+    }
+
+    /**
+     * Called after the lead time changed. A warning shown earlier than the new lead would have
+     * shown it is withdrawn, so that it comes again at the new time.
+     */
+    fun leadChanged() {
+        val lead = settings.leadMinutes()
+        val shown = shownWarning.load() ?: return
+        if (Duration.between(clock.instant(), shown) <= Duration.ofMinutes(lead.toLong())) return
+        shownWarning.save(null)
+        notifier.dismiss()
     }
 
     /** @param pauseAt the pause named in the warning; an outdated warning changes nothing. */

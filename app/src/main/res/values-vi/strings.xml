@@ -9,13 +9,10 @@
     <string name="copy_schedule_diagnostics">Sao chép thông tin chẩn đoán lịch</string>
     <string name="schedule_diagnostics_clip_label">Chẩn đoán lịch</string>
     <string name="schedule_time_not_set">Chưa đặt</string>
-    <string name="schedule_set_pause_time">Đặt giờ tạm dừng</string>
-    <string name="schedule_set_resume_time">Đặt giờ bật lại</string>
-    <string name="schedule_save">Lưu</string>
     <string name="diagnostics_title">Chẩn đoán</string>
     <string name="adb_setup_description">Chạy lệnh này trên máy tính có ADB:</string>
     <string name="shortcut_enable_short_label">Tạm dừng: %1$s</string>
-    <string name="shortcut_disable_short_label">Bật: %1$s</string>
+    <string name="shortcut_disable_short_label">Bật lại: %1$s</string>
     <string name="shortcut_toggle_short_label">Chuyển: %1$s</string>
     <string name="shortcut_enable_long_label">Tạm dừng hồ sơ công việc: %1$s</string>
     <string name="shortcut_disable_long_label">Bật lại hồ sơ công việc: %1$s</string>
@@ -95,7 +92,7 @@
     <string name="pause_warning_allow">Cho phép thông báo</string>
     <string name="clear_schedule_title">Xóa lịch?</string>
     <string name="clear_schedule_description">Giờ và ngày sẽ bị xóa. Hồ sơ công việc giữ nguyên trạng thái hiện tại.</string>
-    <string name="permission_description">Android chỉ cho phép ứng dụng này tạm dừng hồ sơ công việc sau khi được cấp quyền một lần.</string>
+    <string name="permission_description">Để tạm dừng hồ sơ công việc, ứng dụng cần một quyền. Android không có nút Cho phép cho quyền này nên bạn tự cấp, chỉ một lần.</string>
     <string name="shizuku_setup_title">Ngay trên điện thoại, bằng Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku là một ứng dụng riêng, có thể cấp quyền mà không cần máy tính trên Android 11 trở lên.</string>
     <string name="shizuku_not_running_description">Khởi động Shizuku rồi quay lại đây.</string>
@@ -140,4 +137,10 @@
         <item>Thứ Bảy</item>
         <item>Chủ Nhật</item>
     </string-array>
+    <string name="pause_warning_lead">Trước %1$d phút</string>
+    <string name="pause_warning_off">Không cảnh báo</string>
+    <string name="permission_details_title">Đây là quyền gì?</string>
+    <string name="permission_details_what">Quyền này tên là MODIFY_QUIET_MODE, cho phép ứng dụng tạm dừng và bật lại hồ sơ công việc. Android cấp quyền này cho ứng dụng hệ thống, không cấp cho ứng dụng bạn cài.</string>
+    <string name="permission_details_limits">Quyền này không cho truy cập ứng dụng, tệp hay tin nhắn của bạn.</string>
+    <string name="permission_details_shizuku">Shizuku là một ứng dụng miễn phí riêng, chạy được lệnh giống như máy tính kết nối qua ADB. Ứng dụng này chỉ dùng nó cho một lệnh cấp quyền. Sau đó bạn có thể dừng hoặc gỡ Shizuku: quyền vẫn giữ nguyên.</string>
 </resources>

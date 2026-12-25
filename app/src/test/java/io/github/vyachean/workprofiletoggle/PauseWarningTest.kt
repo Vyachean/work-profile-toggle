@@ -45,6 +45,60 @@ class PauseWarningTest {
     }
 
     @Test
+    fun warnsAsEarlyAsTheUserChose() {
+        PauseWarningSettings(store).save(30)
+
+        handler(at(2, 17, 29)).warn()
+        assertEquals(emptyList<Instant>(), notifier.shown)
+
+        handler(at(2, 17, 30)).warn()
+        assertEquals(listOf(at(2, 18, 0).toInstant()), notifier.shown)
+    }
+
+    @Test
+    fun aShorterLeadWithdrawsAnEarlierWarningAndShowsItAgainLater() {
+        PauseWarningSettings(store).save(30)
+        handler(at(2, 17, 30)).warn()
+
+        PauseWarningSettings(store).save(5)
+        handler(at(2, 17, 40)).leadChanged()
+        handler(at(2, 17, 55)).warn()
+
+        assertEquals(1, notifier.dismissed)
+        assertEquals(List(2) { at(2, 18, 0).toInstant() }, notifier.shown)
+    }
+
+    @Test
+    fun aLeadThatIsAlreadyDueKeepsTheShownWarning() {
+        handler(at(2, 17, 50)).warn()
+
+        PauseWarningSettings(store).save(30)
+        handler(at(2, 17, 52)).leadChanged()
+        handler(at(2, 17, 52)).warn()
+
+        assertEquals(0, notifier.dismissed)
+        assertEquals(1, notifier.shown.size)
+    }
+
+    @Test
+    fun doesNotWarnWhenTheWarningIsOff() {
+        PauseWarningSettings(store).save(PAUSE_WARNING_OFF)
+
+        handler(at(2, 17, 55)).warn()
+
+        assertEquals(emptyList<Instant>(), notifier.shown)
+    }
+
+    @Test
+    fun warnsTenMinutesBeforeUnlessAKnownChoiceWasSaved() {
+        assertEquals(10, PauseWarningSettings(store).leadMinutes())
+
+        PauseWarningSettings(store).save(7)
+
+        assertEquals(10, PauseWarningSettings(store).leadMinutes())
+    }
+
+    @Test
     fun doesNotWarnAboutAProfileThatIsAlreadyPaused() {
         active = false
 
@@ -243,6 +297,7 @@ class PauseWarningTest {
         canStillPause = { active },
         replan = { replans += 1 },
         clock = Clock.fixed(now.toInstant(), zone),
+        settings = PauseWarningSettings(store),
     )
 
     private fun at(day: Int, hour: Int, minute: Int): ZonedDateTime =
@@ -256,6 +311,10 @@ class PauseWarningTest {
             return true
         }
 
-        override fun dismiss() = Unit
+        var dismissed = 0
+
+        override fun dismiss() {
+            dismissed += 1
+        }
     }
 }
