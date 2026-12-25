@@ -113,6 +113,10 @@ def device_time(minutes_ahead):
 def set_schedule(resume_at, pause_at):
     """Writes the schedule straight to storage, then opens the app so that it plans the alarm."""
     shell(f"am force-stop {PACKAGE}")
+    # Android drops a force-stopped app's alarms a moment later, on a busy emulator several
+    # seconds later. Opening the app before that would lose the alarm it has just registered.
+    wait_for("the old alarm to be dropped", lambda: not alarm_registered())
+    time.sleep(10)
     xml = shell(f"cat {PREFS}")
     root = ET.fromstring(xml.encode())
     for element in list(root):
@@ -245,9 +249,11 @@ def missed_boundary():
 
 
 def repeated_pause():
-    open_app()
-    tap("Resume")
-    wait_paused(False)
+    # A failed repeat must not make the following ones fail too.
+    if paused():
+        open_app()
+        tap("Resume")
+        wait_paused(False)
     scheduled_pause()
 
 
