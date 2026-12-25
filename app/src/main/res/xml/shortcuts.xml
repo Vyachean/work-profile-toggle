@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Declared in the manifest rather than published at run time, so that automation such as Samsung
+  Modes and Routines can list them. Android starts them on behalf of this app, which lets the
+  target stay closed to other apps. They act on the profile chosen in the app.
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@drawable/ic_shortcut_pause"
+        android:shortcutId="pause"
+        android:shortcutLongLabel="@string/shortcut_pause_profile_label"
+        android:shortcutShortLabel="@string/home_screen_pause_action">
+        <intent
+            android:action="io.github.vyachean.workprofiletoggle.action.ENABLE_QUIET_MODE"
+            android:targetClass="io.github.vyachean.workprofiletoggle.SelectedProfileActionActivity"
+            android:targetPackage="io.github.vyachean.workprofiletoggle" />
+    </shortcut>
+    <shortcut
+        android:icon="@drawable/ic_shortcut_resume"
+        android:shortcutId="resume"
+        android:shortcutLongLabel="@string/shortcut_resume_profile_label"
+        android:shortcutShortLabel="@string/home_screen_resume_action">
+        <intent
+            android:action="io.github.vyachean.workprofiletoggle.action.DISABLE_QUIET_MODE"
+            android:targetClass="io.github.vyachean.workprofiletoggle.SelectedProfileActionActivity"
+            android:targetPackage="io.github.vyachean.workprofiletoggle" />
+    </shortcut>
+    <shortcut
+        android:icon="@drawable/ic_shortcut_toggle"
+        android:shortcutId="toggle"
+        android:shortcutLongLabel="@string/shortcut_toggle_profile_label"
+        android:shortcutShortLabel="@string/toggle_action">
+        <intent
+            android:action="io.github.vyachean.workprofiletoggle.action.TOGGLE_QUIET_MODE"
+            android:targetClass="io.github.vyachean.workprofiletoggle.SelectedProfileActionActivity"
+            android:targetPackage="io.github.vyachean.workprofiletoggle" />
+    </shortcut>
+</shortcuts>

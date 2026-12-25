@@ -107,7 +107,11 @@ class LegacyShortcutPickerActivity : Activity() {
                 Intent.EXTRA_SHORTCUT_ICON_RESOURCE,
                 Intent.ShortcutIconResource.fromContext(
                     this@LegacyShortcutPickerActivity,
-                    R.drawable.ic_shortcut_quiet_mode,
+                    when (action) {
+                        QuietModeAction.Enable -> R.drawable.ic_shortcut_pause
+                        QuietModeAction.Disable -> R.drawable.ic_shortcut_resume
+                        QuietModeAction.Toggle -> R.drawable.ic_shortcut_toggle
+                    },
                 ),
             )
         }

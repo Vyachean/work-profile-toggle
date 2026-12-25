@@ -4,7 +4,6 @@ import android.app.AlarmManager
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
-import android.content.pm.ShortcutManager
 import android.os.UserManager
 import java.text.SimpleDateFormat
 import java.time.Clock
@@ -187,14 +186,6 @@ internal class WorkProfileAppDependencies(
         val selected = workProfileRepository.resolveProfileSelection(discovery.labeledEntries).selected
             ?: return false
         return quietModeController.isQuietModeEnabled(selected.userHandle).getOrNull() == false
-    }
-
-    val shortcutController: ShortcutController by lazy {
-        ShortcutController(
-            context = appContext,
-            shortcutToken = shortcutToken,
-            shortcutManager = appContext.getSystemService(ShortcutManager::class.java),
-        )
     }
 
     fun formatFailure(operation: String, error: Throwable): String {

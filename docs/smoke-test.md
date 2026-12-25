@@ -213,11 +213,12 @@ The Home screen's **Next action** is calculated from the saved schedule and curr
 
 ## Shortcut behavior
 
-1. Refresh launcher shortcuts by opening the app with a selected profile.
-2. Run Pause, Resume, and Toggle shortcuts.
+1. Choose a work profile in the app, then long-press the app icon.
+2. Run the Pause, Resume, and Toggle shortcuts.
 3. Confirm that each shortcut performs its action without bringing the main UI to the foreground.
 4. Test the legacy shortcut picker through the intended automation app when compatibility is part of the release scope.
 5. Recreate old shortcuts if they open the app instead of running the action.
+6. On a Samsung phone, add Pause and Resume as actions of two routines and run them, also with the screen locked.
 
 ## Release acceptance
 

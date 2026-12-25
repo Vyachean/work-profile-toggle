@@ -42,7 +42,7 @@ Avoid exposing these terms in the main user flow unless the user opens an advanc
 - UserHandle
 - Serial number
 - Raw profile identifiers
-- Dynamic shortcut internals
+- Shortcut internals
 - Raw exceptions
 
 `Resume time` is the start of the active work interval. `Pause time` is the end of the active work interval.
@@ -71,7 +71,7 @@ The current app can:
 - discover switchable work profiles associated with the current user;
 - persist one selected work profile;
 - pause, resume, or toggle a profile after setup;
-- expose dynamic launcher shortcuts;
+- expose manifest Pause, Resume and Toggle shortcuts for the selected profile, for launchers and automation such as Samsung Modes and Routines;
 - expose a legacy Android shortcut picker for automation apps;
 - save and run schedule settings for the selected work profile;
 - calculate same-day and overnight schedule boundaries;
