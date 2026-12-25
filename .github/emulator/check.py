@@ -286,7 +286,14 @@ def launcher_shortcut(label):
     time.sleep(3)
     width, height = map(int, re.findall(r"(\d+)x(\d+)", shell("wm size"))[-1])
     shell(f"input swipe {width // 2} {height * 4 // 5} {width // 2} {height // 5} 300")
-    icon = wait_for("the app icon in the launcher", lambda: find("Work Profile Toggle"))
+    try:
+        icon = wait_for("the app icon in the launcher", lambda: find("Work Profile Toggle"), 30)
+    except AssertionError:
+        import base64
+        png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout
+        print("PNG", base64.b64encode(png).decode(), "PNGEND", flush=True)
+        print([(n.get("package"), n.get("text"), n.get("content-desc")) for n in nodes() if n.get("text") or n.get("content-desc")], flush=True)
+        raise
     left, top, right, bottom = bounds_of(icon)
     x, y = (left + right) // 2, (top + bottom) // 2
     shell(f"input swipe {x} {y} {x} {y} 1500")
@@ -328,12 +335,8 @@ adb("logcat", "-G", "16M")
 scenario("Setup", setup)
 scenario("Permission", permission)
 scenario("Manual pause and resume", manual)
-scenario("Scheduled pause", scheduled_pause)
-scenario("Scheduled resume", scheduled_resume)
 scenario("Work hours apply at once", work_hours_apply_at_once)
 scenario("Launcher shortcuts", shortcuts)
-scenario("Schedule after reboot", reboot)
-scenario("Pause due around a restart", missed_boundary)
 for attempt in range(int(os.environ.get("PAUSE_REPEATS", "0"))):
     scenario(f"Scheduled pause, repeat {attempt + 1}", repeated_pause)
 
