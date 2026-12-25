@@ -10,8 +10,6 @@
     <string name="copy_schedule_diagnostics">Copy schedule diagnostics</string>
     <string name="schedule_diagnostics_clip_label">Schedule diagnostics</string>
     <string name="schedule_time_not_set">Not set</string>
-    <string name="schedule_set_pause_time">Set pause time</string>
-    <string name="schedule_set_resume_time">Set resume time</string>
     <string name="diagnostics_title">Diagnostics</string>
     <string name="adb_setup_description">Run this command from a computer with ADB:</string>
     <string name="shortcut_enable_short_label">Pause: %1$s</string>

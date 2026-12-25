@@ -33,11 +33,11 @@ import io.github.vyachean.workprofiletoggle.ScheduleTime
 
 /**
  * Android's own time picker: the clock dial with a switch to typing, in the system's colors and
- * the phone's 12 or 24 hour format. It costs the APK nothing.
+ * the phone's 12 or 24 hour format. It costs the APK nothing. A dialog title would push the
+ * buttons off the screen in landscape, so it has none.
  */
 @Composable
 internal fun SystemTimePicker(
-    title: String,
     initialTime: ScheduleTime,
     onConfirm: (ScheduleTime) -> Unit,
     onDismiss: () -> Unit,
@@ -59,7 +59,6 @@ internal fun SystemTimePicker(
             initialTime.minute,
             DateFormat.is24HourFormat(context),
         )
-        dialog.setTitle(title)
         dialog.setOnDismissListener { currentOnDismiss() }
         dialog.show()
         onDispose {

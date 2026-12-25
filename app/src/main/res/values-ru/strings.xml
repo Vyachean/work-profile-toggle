@@ -9,8 +9,6 @@
     <string name="copy_schedule_diagnostics">Скопировать диагностику расписания</string>
     <string name="schedule_diagnostics_clip_label">Диагностика расписания</string>
     <string name="schedule_time_not_set">Не задано</string>
-    <string name="schedule_set_pause_time">Время приостановки</string>
-    <string name="schedule_set_resume_time">Время включения</string>
     <string name="diagnostics_title">Диагностика</string>
     <string name="adb_setup_description">Выполните эту команду на компьютере с ADB:</string>
     <string name="shortcut_enable_short_label">Приостановить: %1$s</string>

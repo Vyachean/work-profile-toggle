@@ -9,8 +9,6 @@
     <string name="copy_schedule_diagnostics">일정 진단 정보 복사</string>
     <string name="schedule_diagnostics_clip_label">일정 진단 정보</string>
     <string name="schedule_time_not_set">설정 안 됨</string>
-    <string name="schedule_set_pause_time">일시중지 시간 설정</string>
-    <string name="schedule_set_resume_time">다시 시작 시간 설정</string>
     <string name="diagnostics_title">진단</string>
     <string name="adb_setup_description">ADB가 설치된 컴퓨터에서 다음 명령어를 실행하세요.</string>
     <string name="shortcut_enable_short_label">일시중지: %1$s</string>

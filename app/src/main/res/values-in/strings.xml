@@ -9,8 +9,6 @@
     <string name="copy_schedule_diagnostics">Salin diagnostik jadwal</string>
     <string name="schedule_diagnostics_clip_label">Diagnostik jadwal</string>
     <string name="schedule_time_not_set">Belum diatur</string>
-    <string name="schedule_set_pause_time">Atur waktu jeda</string>
-    <string name="schedule_set_resume_time">Atur waktu lanjut</string>
     <string name="diagnostics_title">Diagnostik</string>
     <string name="adb_setup_description">Jalankan perintah ini dari komputer dengan ADB:</string>
     <string name="shortcut_enable_short_label">Jeda: %1$s</string>

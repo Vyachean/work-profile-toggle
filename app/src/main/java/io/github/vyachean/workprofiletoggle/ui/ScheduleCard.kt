@@ -129,7 +129,6 @@ internal fun ScheduleCard(
     when (dialog) {
         ScheduleDialog.NONE -> Unit
         ScheduleDialog.RESUME_TIME -> SystemTimePicker(
-            title = stringResource(R.string.schedule_set_resume_time),
             initialTime = schedule.editor.resumeInitialTime,
             onConfirm = {
                 dialog = ScheduleDialog.NONE
@@ -138,7 +137,6 @@ internal fun ScheduleCard(
             onDismiss = { dialog = ScheduleDialog.NONE },
         )
         ScheduleDialog.PAUSE_TIME -> SystemTimePicker(
-            title = stringResource(R.string.schedule_set_pause_time),
             initialTime = schedule.editor.pauseInitialTime,
             onConfirm = {
                 dialog = ScheduleDialog.NONE

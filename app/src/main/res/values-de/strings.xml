@@ -9,8 +9,6 @@
     <string name="copy_schedule_diagnostics">Zeitplan-Diagnose kopieren</string>
     <string name="schedule_diagnostics_clip_label">Zeitplan-Diagnose</string>
     <string name="schedule_time_not_set">Nicht gesetzt</string>
-    <string name="schedule_set_pause_time">Pausenzeit festlegen</string>
-    <string name="schedule_set_resume_time">Aktivierungszeit</string>
     <string name="diagnostics_title">Diagnose</string>
     <string name="adb_setup_description">Führe diesen Befehl an einem Computer mit ADB aus:</string>
     <string name="shortcut_enable_short_label">Pausieren: %1$s</string>

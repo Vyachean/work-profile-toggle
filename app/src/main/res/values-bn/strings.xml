@@ -9,8 +9,6 @@
     <string name="copy_schedule_diagnostics">সময়সূচির ডায়াগনস্টিক তথ্য কপি করুন</string>
     <string name="schedule_diagnostics_clip_label">সময়সূচির ডায়াগনস্টিক তথ্য</string>
     <string name="schedule_time_not_set">সেট করা নেই</string>
-    <string name="schedule_set_pause_time">বিরতির সময় দিন</string>
-    <string name="schedule_set_resume_time">চালুর সময় দিন</string>
     <string name="diagnostics_title">ডায়াগনস্টিক্স</string>
     <string name="adb_setup_description">ADB আছে এমন কম্পিউটার থেকে এই কমান্ডটি চালান:</string>
     <string name="shortcut_enable_short_label">বিরতি: %1$s</string>

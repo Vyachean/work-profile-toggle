@@ -9,8 +9,6 @@
     <string name="copy_schedule_diagnostics">शेड्यूल की जाँच रिपोर्ट कॉपी करें</string>
     <string name="schedule_diagnostics_clip_label">शेड्यूल की जाँच रिपोर्ट</string>
     <string name="schedule_time_not_set">सेट नहीं</string>
-    <string name="schedule_set_pause_time">रोकने का समय चुनें</string>
-    <string name="schedule_set_resume_time">चालू करने का समय चुनें</string>
     <string name="diagnostics_title">डायग्नोस्टिक्स</string>
     <string name="adb_setup_description">ADB वाले कंप्यूटर से यह कमांड चलाएँ:</string>
     <string name="shortcut_enable_short_label">रोकें: %1$s</string>

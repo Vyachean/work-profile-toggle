@@ -9,8 +9,6 @@
     <string name="copy_schedule_diagnostics">Sao chép thông tin chẩn đoán lịch</string>
     <string name="schedule_diagnostics_clip_label">Chẩn đoán lịch</string>
     <string name="schedule_time_not_set">Chưa đặt</string>
-    <string name="schedule_set_pause_time">Đặt giờ tạm dừng</string>
-    <string name="schedule_set_resume_time">Đặt giờ bật lại</string>
     <string name="diagnostics_title">Chẩn đoán</string>
     <string name="adb_setup_description">Chạy lệnh này trên máy tính có ADB:</string>
     <string name="shortcut_enable_short_label">Tạm dừng: %1$s</string>

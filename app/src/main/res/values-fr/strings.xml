@@ -9,8 +9,6 @@
     <string name="copy_schedule_diagnostics">Copier le diagnostic du planning</string>
     <string name="schedule_diagnostics_clip_label">Diagnostic du planning</string>
     <string name="schedule_time_not_set">Non définie</string>
-    <string name="schedule_set_pause_time">Heure de mise en pause</string>
-    <string name="schedule_set_resume_time">Heure de reprise</string>
     <string name="diagnostics_title">Diagnostic</string>
     <string name="adb_setup_description">Exécutez cette commande depuis un ordinateur avec ADB :</string>
     <string name="shortcut_enable_short_label">Pause : %1$s</string>

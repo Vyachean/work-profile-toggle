@@ -9,8 +9,6 @@
     <string name="copy_schedule_diagnostics">Copia diagnostica della programmazione</string>
     <string name="schedule_diagnostics_clip_label">Diagnostica della programmazione</string>
     <string name="schedule_time_not_set">Non impostata</string>
-    <string name="schedule_set_pause_time">Ora di pausa</string>
-    <string name="schedule_set_resume_time">Ora di ripresa</string>
     <string name="diagnostics_title">Diagnostica</string>
     <string name="adb_setup_description">Esegui questo comando da un computer con ADB:</string>
     <string name="shortcut_enable_short_label">Pausa: %1$s</string>

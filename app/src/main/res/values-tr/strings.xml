@@ -9,8 +9,6 @@
     <string name="copy_schedule_diagnostics">Zamanlama tanılamasını kopyala</string>
     <string name="schedule_diagnostics_clip_label">Zamanlama tanılaması</string>
     <string name="schedule_time_not_set">Ayarlanmadı</string>
-    <string name="schedule_set_pause_time">Duraklatma saati</string>
-    <string name="schedule_set_resume_time">Devam saati</string>
     <string name="diagnostics_title">Tanılama</string>
     <string name="adb_setup_description">Bu komutu ADB kurulu bir bilgisayardan çalıştırın:</string>
     <string name="shortcut_enable_short_label">Duraklat: %1$s</string>

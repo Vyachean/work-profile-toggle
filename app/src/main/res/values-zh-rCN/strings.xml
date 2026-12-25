@@ -9,8 +9,6 @@
     <string name="copy_schedule_diagnostics">复制定时诊断信息</string>
     <string name="schedule_diagnostics_clip_label">定时诊断信息</string>
     <string name="schedule_time_not_set">未设置</string>
-    <string name="schedule_set_pause_time">设置暂停时间</string>
-    <string name="schedule_set_resume_time">设置恢复时间</string>
     <string name="diagnostics_title">诊断</string>
     <string name="adb_setup_description">在装有 ADB 的电脑上运行此命令：</string>
     <string name="shortcut_enable_short_label">暂停：%1$s</string>
