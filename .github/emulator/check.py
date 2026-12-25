@@ -297,7 +297,11 @@ def launcher_shortcut(label):
     print([(n.get("text"), n.get("content-desc")) for n in nodes() if n.get("text") or n.get("content-desc")], flush=True)
     print(shell(f"dumpsys shortcut | grep -A40 'Package: {PACKAGE}' | head -60", check=False), flush=True)
     short = label.split()[0]
-    item = wait_for(f"the '{label}' shortcut", lambda: find(label) or find(short))
+    # A node without children is falsy, so `find(label) or find(short)` would drop a match.
+    item = wait_for(
+        f"the '{label}' shortcut",
+        lambda: next((n for n in nodes() if n.get("text") in (label, short)), None),
+    )
     screenshot(f"shortcuts-{short.lower()}")
     left, top, right, bottom = bounds_of(item)
     shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
