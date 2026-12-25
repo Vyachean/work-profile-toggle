@@ -13,6 +13,7 @@ This directory contains the durable project documentation for product behavior, 
 - [Screenshots](screenshots.md) — deterministic Compose screenshot strategy, required states, display variants, and baseline policy.
 - [Roadmap](roadmap.md) — canonical implementation stage, release readiness, and known follow-up status.
 - [Documentation maintenance](maintenance.md) — documentation authority, consistency rules, and audit checklist.
+- [ProPR](propr.md) — build environment for ProPR agent runs and the installation-level setup it needs.
 
 Repository-level working rules are in [`AGENTS.md`](../AGENTS.md). The concise public product entry point is [`README.md`](../README.md).
 
