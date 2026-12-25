@@ -125,13 +125,28 @@ The runtime reschedules from persisted settings after:
 - timezone change;
 - manual time change;
 - exact-alarm access change;
-- returning to the app after exact-alarm settings.
+- opening the app.
 
 Direct Boot support is not enabled. Schedule state is stored in credential-protected app storage and becomes available after the device has been unlocked following a reboot.
+
+## Missed boundaries
+
+When the app regains control after reboot, app update, a time or timezone change, exact-alarm access change, or when the user opens it, an enabled schedule is resynchronized:
+
+- if the planned boundary time has passed, or the expected state differs from the one planned, the selected profile is reconciled immediately and the next boundary is planned;
+- otherwise the alarm for the same boundary is registered again and the last boundary result is kept.
+
+A force stop cancels alarms until the app is opened or the device restarts. Saving or enabling a schedule does not change the profile until the next boundary.
+
+An unexpected error while reconciling is recorded as a runtime exception and does not stop planning of the next boundary.
+
+Scheduled resume never shows the unlock screen. Pause and Resume started by the user, including shortcuts, let Android ask to unlock the work profile.
 
 ## Manual override behavior
 
 Manual actions remain allowed.
+
+If an alarm was lost and a boundary passed, opening the app applies the scheduled state, even when the profile was switched manually after that boundary.
 
 Baseline rule:
 

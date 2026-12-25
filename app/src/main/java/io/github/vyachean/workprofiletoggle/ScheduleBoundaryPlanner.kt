@@ -23,6 +23,25 @@ internal class ScheduleBoundaryPlanner(
         }
     }
 
+    /**
+     * Registers the alarm for an unchanged plan again. The stored result of the last
+     * boundary is kept unless registering fails.
+     */
+    fun restoreAlarm(): ScheduleBoundaryPlanResult {
+        val now = ZonedDateTime.now(clock)
+        return when (val calculation = WorkProfileScheduleCalculator.evaluate(scheduleStore.load(), now)) {
+            is WorkProfileScheduleCalculation.Ready -> scheduleBoundary(
+                calculation = calculation,
+                now = now,
+                recordSuccess = false,
+            )
+            is WorkProfileScheduleCalculation.Blocked -> cancelBlockedSchedule(
+                reason = calculation.reason,
+                now = now,
+            )
+        }
+    }
+
     fun cancel(): ScheduleBoundaryPlanResult {
         val now = ZonedDateTime.now(clock)
         return when (val result = alarmScheduler.cancel()) {
@@ -40,6 +59,7 @@ internal class ScheduleBoundaryPlanner(
     private fun scheduleBoundary(
         calculation: WorkProfileScheduleCalculation.Ready,
         now: ZonedDateTime,
+        recordSuccess: Boolean = true,
     ): ScheduleBoundaryPlanResult {
         val request = ScheduleAlarmRequest(
             triggerAt = calculation.nextBoundary.at,
@@ -47,13 +67,15 @@ internal class ScheduleBoundaryPlanner(
         )
         return when (val result = alarmScheduler.schedule(request)) {
             is ScheduleAlarmScheduleResult.Scheduled -> {
-                runtimeResultStore.save(
-                    readyResult(
-                        now = now,
-                        expectedState = calculation.expectedState,
-                        nextBoundary = calculation.nextBoundary,
-                    ),
-                )
+                if (recordSuccess) {
+                    runtimeResultStore.save(
+                        readyResult(
+                            now = now,
+                            expectedState = calculation.expectedState,
+                            nextBoundary = calculation.nextBoundary,
+                        ),
+                    )
+                }
                 ScheduleBoundaryPlanResult.Scheduled(calculation.nextBoundary)
             }
             is ScheduleAlarmScheduleResult.Blocked -> {

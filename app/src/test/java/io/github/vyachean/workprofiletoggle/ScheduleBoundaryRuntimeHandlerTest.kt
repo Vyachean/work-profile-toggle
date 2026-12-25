@@ -212,6 +212,29 @@ class ScheduleBoundaryRuntimeHandlerTest {
     }
 
     @Test
+    fun plansNextBoundaryWhenReconciliationThrows() {
+        val stores = stores()
+        stores.scheduleStore.save(readySchedule())
+        val nextBoundary = boundaryAt(hour = 17, expectedState = WorkProfileScheduleExpectedState.PAUSED)
+        val handler = ScheduleBoundaryRuntimeHandler(
+            scheduleStore = stores.scheduleStore,
+            runtimeResultStore = stores.runtimeResultStore,
+            workProfileReconciler = object : ScheduleWorkProfileReconciler {
+                override fun reconcile(expectedState: WorkProfileScheduleExpectedState) =
+                    throw IllegalStateException("boom")
+            },
+            refreshBoundaryPlan = { ScheduleBoundaryPlanResult.Scheduled(nextBoundary) },
+            clock = Clock.fixed(triggerTime.toInstant(), zone),
+        )
+
+        handler.handleBoundary()
+
+        val result = stores.runtimeResultStore.load()
+        assertEquals(nextBoundary, result?.nextBoundary)
+        assertEquals(ScheduleRuntimeFailureCategory.RUNTIME_EXCEPTION, result?.failureCategory)
+    }
+
+    @Test
     fun savesRuntimeExceptionResultWhenBoundaryHandlingFails() {
         val stores = stores()
         val fixture = runtimeFixture(stores)

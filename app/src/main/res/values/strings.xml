@@ -146,4 +146,8 @@
     <string name="home_screen_issue_android_request_rejected">Android request rejected</string>
     <string name="home_screen_issue_exact_alarm_access_missing">Exact alarm access missing</string>
     <string name="home_screen_issue_runtime_exception">Runtime exception</string>
+    <string name="shortcut_outdated">This shortcut is outdated. Create it again from Work Profile Toggle.</string>
+    <string name="action_failed_message">Could not change the work profile. See Diagnostics for details.</string>
+    <string name="action_resume_pending_message">Unlock the work profile if Android asks, to finish resuming it.</string>
+    <string name="action_pause_rejected_message">Android did not pause the work profile.</string>
 </resources>

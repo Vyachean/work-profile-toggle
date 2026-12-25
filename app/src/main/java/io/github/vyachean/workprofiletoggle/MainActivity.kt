@@ -2,11 +2,14 @@ package io.github.vyachean.workprofiletoggle
 
 import android.app.AlertDialog
 import android.app.TimePickerDialog
+import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.UserHandle
 import android.text.format.DateFormat
@@ -43,7 +46,11 @@ class MainActivity : ComponentActivity() {
     private lateinit var actionDispatcher: WorkProfileActionDispatcher
     private var screenContent by mutableStateOf<MainScreenContent?>(null)
     private var lastResult: String = ""
-    private var exactAlarmSettingsRequested = false
+    private val profileStateReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            refresh()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -79,16 +86,6 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        if (savedInstanceState == null) {
-            handleShortcutIntent(intent)
-        }
-        refresh()
-    }
-
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        setIntent(intent)
-        handleShortcutIntent(intent)
         refresh()
     }
 
@@ -96,13 +93,29 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         if (!::scheduleStore.isInitialized) return
 
-        if (exactAlarmSettingsRequested) {
-            exactAlarmSettingsRequested = false
-            if (scheduleStore.load() != WorkProfileSchedule()) {
-                scheduleBoundaryPlanner.refresh()
-            }
-        }
+        // Alarms can be lost (force stop, vendor battery managers), so plan again on every visit.
+        dependencies.scheduleResync.resync()
         refresh()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_MANAGED_PROFILE_AVAILABLE)
+            addAction(Intent.ACTION_MANAGED_PROFILE_UNAVAILABLE)
+            addAction(Intent.ACTION_MANAGED_PROFILE_UNLOCKED)
+        }
+        // System broadcasts only, so the receiver does not need to be exported.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(profileStateReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(profileStateReceiver, filter)
+        }
+    }
+
+    override fun onStop() {
+        unregisterReceiver(profileStateReceiver)
+        super.onStop()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -312,9 +325,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun requestScheduleExactAlarmAccess() {
-        exactAlarmSettingsRequested = true
         if (!scheduleExactAlarmAccess.openAppSettings()) {
-            exactAlarmSettingsRequested = false
             Toast.makeText(
                 this,
                 getString(R.string.schedule_exact_alarm_settings_unavailable),
@@ -433,17 +444,34 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun handleShortcutIntent(intent: Intent) {
-        handleActionResult(actionDispatcher.dispatchShortcut(intent))
+    private fun dispatchAction(userHandle: UserHandle, action: QuietModeAction) {
+        val result = actionDispatcher.dispatch(userHandle, action, userInitiated = true)
+        handleActionResult(result)
+        showFailureMessage(userHandle, result)
     }
 
-    private fun dispatchAction(userHandle: UserHandle, action: QuietModeAction) {
-        handleActionResult(actionDispatcher.dispatch(userHandle, action))
+    private fun showFailureMessage(userHandle: UserHandle, result: WorkProfileActionResult) {
+        val message = when (result) {
+            is WorkProfileActionResult.Failed -> R.string.action_failed_message
+            is WorkProfileActionResult.Completed -> {
+                if (result.changed) return
+                val resume = when (result.requestedAction) {
+                    QuietModeAction.Disable -> true
+                    QuietModeAction.Enable -> false
+                    QuietModeAction.Toggle -> readQuietMode(userHandle).value == true
+                }
+                // Android returns false while it asks to unlock the profile.
+                if (resume) R.string.action_resume_pending_message else R.string.action_pause_rejected_message
+            }
+            else -> return
+        }
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
     }
 
     private fun handleActionResult(result: WorkProfileActionResult) {
         when (result) {
             WorkProfileActionResult.Ignored -> Unit
+            WorkProfileActionResult.UntrustedShortcut -> Unit
             WorkProfileActionResult.MissingProfileSerial -> setLastResult(getString(R.string.shortcut_missing_serial))
             is WorkProfileActionResult.UnknownProfile -> setLastResult(
                 getString(R.string.shortcut_unknown_profile, result.serialNumber),

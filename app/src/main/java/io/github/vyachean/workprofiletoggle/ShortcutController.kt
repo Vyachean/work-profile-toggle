@@ -10,6 +10,7 @@ import java.util.Locale
 internal class ShortcutController(
     private val context: Context,
     private val shortcutManager: ShortcutManager?,
+    private val shortcutToken: ShortcutToken,
 ) {
     private var lastShortcutSignature: List<ShortcutDescriptor>? = null
 
@@ -33,6 +34,7 @@ internal class ShortcutController(
                         .setIntent(shortcutIntent(descriptor.action, descriptor.serialNumber))
                         .build()
                 }
+                resignPinnedShortcuts(manager, shortcutDescriptors.map { it.id }.toSet())
                 lastShortcutSignature = shortcutDescriptors
             }
 
@@ -41,6 +43,22 @@ internal class ShortcutController(
                 maxShortcuts = maxShortcuts,
             )
         }
+    }
+
+    /** Pinned shortcuts outside the dynamic set would otherwise keep a missing token. */
+    private fun resignPinnedShortcuts(manager: ShortcutManager, dynamicIds: Set<String>) {
+        val updates = manager.pinnedShortcuts
+            .filterNot { it.id in dynamicIds }
+            .mapNotNull { pinned ->
+                val action = QuietModeAction.entries.firstOrNull {
+                    pinned.id.startsWith("${it.name.lowercase(Locale.ROOT)}-")
+                } ?: return@mapNotNull null
+                val serialNumber = pinned.id.substringAfter('-').toLongOrNull() ?: return@mapNotNull null
+                ShortcutInfo.Builder(context, pinned.id)
+                    .setIntent(shortcutIntent(action, serialNumber))
+                    .build()
+            }
+        if (updates.isNotEmpty()) manager.updateShortcuts(updates)
     }
 
     private fun quietModeShortcutDescriptors(
@@ -70,6 +88,7 @@ internal class ShortcutController(
         return Intent(context, QuietModeActionActivity::class.java).apply {
             this.action = action.intentAction
             putExtra(EXTRA_PROFILE_SERIAL, serialNumber)
+            putExtra(EXTRA_SHORTCUT_TOKEN, shortcutToken.value(action, serialNumber))
             flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
         }
     }

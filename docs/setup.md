@@ -165,4 +165,6 @@ Some automation apps do not show Android dynamic launcher shortcuts. For compati
 
 In MacroDroid, add an action that launches an Android shortcut, choose Work Profile Toggle, then select the required profile/action pair.
 
-Picker-created shortcuts run through a no-display action activity. If a shortcut created by an older app version opens the main UI, recreate it.
+Picker-created shortcuts run through a no-display action activity.
+
+Shortcuts created by version 0.1.5 or older carry no secret and are rejected with a message. Create them again in the automation app. Launcher shortcuts are updated automatically. If a shortcut created by an older app version opens the main UI, recreate it.

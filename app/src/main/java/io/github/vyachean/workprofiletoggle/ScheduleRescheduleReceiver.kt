@@ -28,9 +28,8 @@ class ScheduleRescheduleReceiver : BroadcastReceiver() {
         if (asyncResult == null) return
 
         val handler = ScheduleRescheduleHandler(
-            scheduleBoundaryPlanner = WorkProfileAppDependencies(
-                context.applicationContext,
-            ).scheduleBoundaryPlanner,
+            dependencies = WorkProfileAppDependencies(context.applicationContext),
+            updateShortcuts = intent.action == Intent.ACTION_MY_PACKAGE_REPLACED,
         )
         runner.dispatch(
             pendingResult = AndroidScheduleReschedulePendingResult(asyncResult),
@@ -56,9 +55,22 @@ class ScheduleRescheduleReceiver : BroadcastReceiver() {
 }
 
 private class ScheduleRescheduleHandler(
-    private val scheduleBoundaryPlanner: ScheduleBoundaryPlanner,
+    private val dependencies: WorkProfileAppDependencies,
+    private val updateShortcuts: Boolean,
 ) : ScheduleBoundaryHandler {
     override fun handleBoundary() {
-        scheduleBoundaryPlanner.refresh()
+        // Published shortcuts must carry the current token before they are used again.
+        if (updateShortcuts) {
+            val discovery = dependencies.workProfileRepository.discoverProfiles()
+            // A failed discovery must not remove the published shortcuts.
+            if (discovery.error == null) {
+                dependencies.shortcutController.updateShortcuts(discovery.labeledEntries)
+            }
+        }
+        dependencies.scheduleResync.resync()
+    }
+
+    override fun handleFailure(exception: Exception) {
+        dependencies.scheduleBoundaryHandler.handleFailure(exception)
     }
 }

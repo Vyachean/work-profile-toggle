@@ -63,13 +63,17 @@ The runtime recalculates and reschedules the next boundary after:
 - manual time changes;
 - timezone changes;
 - exact-alarm access changes;
-- returning from exact-alarm settings.
+- opening the app.
+
+If a boundary was missed, the profile is reconciled at that moment.
 
 Schedule state is stored in credential-protected app storage. Direct Boot support is not enabled, so persisted state becomes available after the device has been unlocked following a reboot.
 
 Android background execution and work-profile behavior remain platform-dependent. The detailed runtime contract is in [Schedule runtime design](schedule-runtime.md).
 
 ## Shortcut behavior
+
+Shortcuts carry a per-install secret, because the shortcut activity has to be exported for automation apps. A request without it is ignored. `MainActivity` does not execute shortcut actions.
 
 Launcher shortcuts are best-effort Android integrations:
 
