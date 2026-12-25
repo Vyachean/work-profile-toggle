@@ -26,7 +26,7 @@
             android:targetPackage="io.github.vyachean.workprofiletoggle" />
     </shortcut>
     <shortcut
-        android:icon="@drawable/ic_shortcut_toggle"
+        android:icon="@drawable/ic_shortcut_quiet_mode"
         android:shortcutId="toggle"
         android:shortcutLongLabel="@string/shortcut_toggle_profile_label"
         android:shortcutShortLabel="@string/toggle_action">

@@ -110,7 +110,7 @@ class LegacyShortcutPickerActivity : Activity() {
                     when (action) {
                         QuietModeAction.Enable -> R.drawable.ic_shortcut_pause
                         QuietModeAction.Disable -> R.drawable.ic_shortcut_resume
-                        QuietModeAction.Toggle -> R.drawable.ic_shortcut_toggle
+                        QuietModeAction.Toggle -> R.drawable.ic_shortcut_quiet_mode
                     },
                 ),
             )

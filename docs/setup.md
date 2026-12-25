@@ -87,7 +87,7 @@ Open Quick Settings, choose to edit the tiles and add **Work profile**. Tap it t
 
 **Launcher.** Long-press the app icon to get **Pause**, **Resume** and **Toggle**, if your launcher supports shortcuts. They act on the work profile chosen in the app.
 
-**Samsung Modes and Routines.** Use them if you want the profile to follow something other than work hours, for example a place or a Wi-Fi network:
+**Samsung Modes and Routines.** Use them if you want the profile to follow something other than work hours, for example a place or a Wi-Fi network. This has not been tried on a Samsung phone yet.
 
 1. Open **Settings → Modes and Routines → Routines** and add a routine.
 2. Under **If**, choose when it runs.
