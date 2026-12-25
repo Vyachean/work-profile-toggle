@@ -73,6 +73,7 @@ internal class WorkProfileAppDependencies(
     val actionDispatcher: WorkProfileActionDispatcher = WorkProfileActionDispatcher(
         workProfileRepository = workProfileRepository,
         quietModeController = quietModeController,
+        shortcutToken = shortcutToken,
     )
 
     private val scheduleWorkProfileController: ScheduleWorkProfileController by lazy {
@@ -97,9 +98,22 @@ internal class WorkProfileAppDependencies(
         )
     }
 
+    val scheduleResync: ScheduleResync by lazy {
+        ScheduleResync(
+            scheduleStore = scheduleStore,
+            runtimeResultStore = scheduleRuntimeResultStore,
+            boundaryPlanner = scheduleBoundaryPlanner,
+            boundaryHandler = scheduleBoundaryHandler,
+            clock = clock,
+        )
+    }
+
+    val shortcutToken: ShortcutToken = ShortcutToken(keyValueStore)
+
     val shortcutController: ShortcutController by lazy {
         ShortcutController(
             context = appContext,
+            shortcutToken = shortcutToken,
             shortcutManager = appContext.getSystemService(ShortcutManager::class.java),
         )
     }

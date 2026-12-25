@@ -1,6 +1,7 @@
 package io.github.vyachean.workprofiletoggle
 
 import android.content.SharedPreferences
+import android.os.Process
 import android.os.UserHandle
 import android.os.UserManager
 
@@ -83,7 +84,7 @@ class WorkProfileRepository(
         val handlesBySerialNumber = mutableMapOf<Long, UserHandle>()
         val diagnosticEntries = mutableListOf<ProfileEntry.Diagnostic>()
 
-        profiles.forEach { userHandle ->
+        profiles.filter { it != Process.myUserHandle() }.forEach { userHandle ->
             runCatching { userManager.getSerialNumberForUser(userHandle) }
                 .fold(
                     onSuccess = { serialNumber ->

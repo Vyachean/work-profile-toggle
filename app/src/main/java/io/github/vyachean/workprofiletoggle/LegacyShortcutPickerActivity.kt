@@ -92,6 +92,10 @@ class LegacyShortcutPickerActivity : Activity() {
         val shortcutIntent = Intent(this, QuietModeActionActivity::class.java).apply {
             this.action = action.intentAction
             putExtra(EXTRA_PROFILE_SERIAL, profile.identifier.serialNumber)
+            putExtra(
+                EXTRA_SHORTCUT_TOKEN,
+                WorkProfileAppDependencies(this@LegacyShortcutPickerActivity).shortcutToken.value(),
+            )
             flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
         }
         val shortcutName = shortcutLongLabel(action, profile.label)

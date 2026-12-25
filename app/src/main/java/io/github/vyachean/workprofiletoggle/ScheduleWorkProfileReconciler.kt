@@ -43,9 +43,15 @@ internal class AndroidScheduleWorkProfileController(
         handle: ScheduleWorkProfileHandle,
         requestedAction: QuietModeAction,
     ): ScheduleWorkProfileDispatchResult {
-        return when (val result = actionDispatcher.dispatch(handle.androidHandle().userHandle, requestedAction)) {
+        val result = actionDispatcher.dispatch(
+            userHandle = handle.androidHandle().userHandle,
+            requestedAction = requestedAction,
+            userInitiated = false,
+        )
+        return when (result) {
             WorkProfileActionResult.Ignored -> ScheduleWorkProfileDispatchResult.Ignored
             WorkProfileActionResult.MissingProfileSerial -> ScheduleWorkProfileDispatchResult.MissingProfile
+            WorkProfileActionResult.UntrustedShortcut -> ScheduleWorkProfileDispatchResult.Ignored
             is WorkProfileActionResult.UnknownProfile -> ScheduleWorkProfileDispatchResult.MissingProfile
             is WorkProfileActionResult.Failed -> ScheduleWorkProfileDispatchResult.Failed(result.error)
             is WorkProfileActionResult.Completed -> ScheduleWorkProfileDispatchResult.Completed
