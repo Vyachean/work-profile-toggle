@@ -30,7 +30,7 @@ inside configured work hours  -> work profile active
 outside configured work hours -> work profile paused
 ```
 
-The switch applies the expected state at once. A change of hours or days is applied two seconds after the last edit, or when the screen is left, and only if it changes the state the schedule asks for right now; otherwise a choice made by hand stays. Both need the next boundary to be planned. Hours that start and end at the same time are not saved: the previous ones keep running until the other time changes. A change made on the screen may show the unlock screen. Manual Pause and Resume remain available, and the status card says until when the profile stays as it is.
+The switch applies the expected state at once. A change of hours or days is applied two seconds after the last edit, or when the screen is left, and only if it changes the state the schedule asks for right now; otherwise a choice made by hand stays. Both need the next boundary to be planned. Hours that start and end at the same time, or have no day chosen, are not saved: the previous ones keep running until the edit is completed. An alarm or a successful action by hand ends the waiting, so a later apply cannot undo it. Edits finished off screen never ask to unlock the profile. A change made on the screen may show the unlock screen. Manual Pause and Resume remain available, and the status card says until when the profile stays as it is.
 
 ## Implemented runtime model
 

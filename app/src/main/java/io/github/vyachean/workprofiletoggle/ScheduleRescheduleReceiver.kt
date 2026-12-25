@@ -61,7 +61,7 @@ private class ScheduleRescheduleHandler(
         }
         dependencies.scheduleResync.resync()
         // An edit may have been waiting when the process died.
-        dependencies.scheduleChange.applyPending()
+        dependencies.scheduleChange.applyPending(inBackground = true)
     }
 
     override fun handleFailure(exception: Exception) {

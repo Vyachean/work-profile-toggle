@@ -10,8 +10,12 @@ internal class ScheduleBoundaryRuntimeHandler(
     private val refreshBoundaryPlan: () -> ScheduleBoundaryPlanResult,
     private val clock: Clock,
     private val postponementStore: PausePostponementStore,
+    private val beforeBoundary: () -> Unit = {},
 ) : ScheduleBoundaryHandler {
-    override fun handleBoundary() = synchronized(SCHEDULE_LOCK) { applySchedule() }
+    override fun handleBoundary() = synchronized(SCHEDULE_LOCK) {
+        beforeBoundary()
+        applySchedule()
+    }
 
     private fun applySchedule() {
         val triggerTime = ZonedDateTime.now(clock)

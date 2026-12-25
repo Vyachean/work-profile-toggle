@@ -90,6 +90,8 @@ internal class WorkProfileAppDependencies(
         quietModeController = quietModeController,
         shortcutToken = shortcutToken,
         onChangedByHand = { paused ->
+            // An edit still waiting to be applied must not undo this.
+            scheduleChange.settle()
             // What the last scheduled change failed to do no longer matters.
             scheduleRuntimeResultStore.clearActionFailure()
             // A profile resumed by hand may be due a warning that was not shown while it was paused.
@@ -117,6 +119,7 @@ internal class WorkProfileAppDependencies(
             refreshBoundaryPlan = { scheduleBoundaryPlanner.refresh() },
             clock = clock,
             postponementStore = pausePostponementStore,
+            beforeBoundary = { scheduleChange.settle() },
         )
     }
 
@@ -157,6 +160,7 @@ internal class WorkProfileAppDependencies(
             postponementStore = pausePostponementStore,
             replan = { scheduleBoundaryPlanner.refresh() },
             applyNow = applyScheduleNow,
+            applyInBackground = scheduleBoundaryHandler,
             clock = clock,
         )
     }

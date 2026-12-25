@@ -75,7 +75,7 @@ Before a scheduled pause, a notification offers:
 - **Postpone 30 min:** pause later. You can postpone again at the next warning.
 - **Not today:** keep the profile on until 04:00 the next day, unless a scheduled resume comes first. For a pause planned between midnight and 04:00, it holds until 04:00 the same morning, and always for at least 30 minutes.
 
-The warning comes 10 minutes ahead. To change that or turn it off, tap **Warning before a pause** on the **Work hours** card and choose 5, 10, 15 or 30 minutes, or **Don’t warn**.
+The warning comes 10 minutes ahead. To change that or turn it off, tap **Warn before the end** on the **Work hours** card and choose 5, 10, 15 or 30 minutes, or **Don’t warn**.
 
 Your saved hours do not change. On Android 13 and newer, allow notifications when the app asks, or tap **Allow notifications** on the **Work hours** card. Without them the profile pauses on schedule. Power saving can delay the warning.
 

@@ -242,4 +242,4 @@ With the profile on, set hours that do not include now and check that it is paus
 
 ## Pause warning
 
-Set a pause 12 minutes ahead. Check that the warning arrives about 10 minutes before it, that **Postpone 30 min** and **Not today** move the pause and are shown in the status card, and that a postponed pause survives a reboot. Change **Warning before a pause** to 5 minutes and then to **Don’t warn**, and check that the warning follows. Check the time picker in light and dark theme and after rotating the phone.
+Set a pause 12 minutes ahead. Check that the warning arrives about 10 minutes before it, that **Postpone 30 min** and **Not today** move the pause and are shown in the status card, and that a postponed pause survives a reboot. Change **Warn before the end** to 5 minutes and then to **Don’t warn**, and check that the warning follows. Check the time picker in light and dark theme and after rotating the phone.

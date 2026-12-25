@@ -16,7 +16,7 @@ private const val NO_STATE = "NONE"
 /**
  * Edits the work hours. An edit is saved and its alarm planned at once; [applyPending] switches
  * the profile later, so that half finished edits do not close work apps. A postponed pause
- * survives an edit that keeps the pause it was made from, and is discarded otherwise.
+ * survives edits that end up keeping the pause it was made from, and is discarded otherwise.
  */
 internal class ScheduleChange(
     private val keyValueStore: KeyValueStore,
@@ -24,9 +24,14 @@ internal class ScheduleChange(
     private val postponementStore: PausePostponementStore,
     private val replan: () -> ScheduleBoundaryPlanResult,
     private val applyNow: ScheduleBoundaryHandler,
+    /** For edits finished while the app is not on screen: must not ask to unlock the profile. */
+    private val applyInBackground: ScheduleBoundaryHandler,
     private val clock: Clock,
 ) {
-    /** Hours that start and end at the same time are kept here, and the saved ones keep running. */
+    /**
+     * Hours that cannot run yet (start and end at the same time, or no day chosen) are kept
+     * here, and the saved ones stay as they are.
+     */
     fun draft(): WorkProfileSchedule? {
         val start = ScheduleTime.fromStorageValue(keyValueStore.getString(PREF_DRAFT_RESUME_AT)) ?: return null
         val end = ScheduleTime.fromStorageValue(keyValueStore.getString(PREF_DRAFT_PAUSE_AT)) ?: return null
@@ -40,7 +45,9 @@ internal class ScheduleChange(
     fun edit(change: (WorkProfileSchedule) -> WorkProfileSchedule) = synchronized(SCHEDULE_LOCK) {
         val saved = scheduleStore.load()
         val edited = change(draft() ?: saved)
-        if (edited.resumeAt != null && edited.resumeAt == edited.pauseAt) {
+        val sameTimes = edited.resumeAt != null && edited.resumeAt == edited.pauseAt
+        val noDays = saved.enabled && edited.activeDays.isEmpty()
+        if (sameTimes || noDays) {
             saveDraft(edited)
             // The switch still works on the saved hours while a draft waits.
             if (edited.enabled != saved.enabled) save(saved.copy(enabled = edited.enabled))
@@ -56,12 +63,23 @@ internal class ScheduleChange(
      * Switches the profile if the edits since the last call changed what the hours ask for right
      * now. Otherwise a choice made by hand stays.
      */
-    fun applyPending() = synchronized(SCHEDULE_LOCK) {
+    fun applyPending(inBackground: Boolean = false) = synchronized(SCHEDULE_LOCK) {
         val before = keyValueStore.getString(PREF_STATE_BEFORE_EDIT) ?: return@synchronized
-        keyValueStore.edit { remove(PREF_STATE_BEFORE_EDIT) }
+        settle()
         // Without a planned alarm the profile would be switched and never switched back.
         if (replan() !is ScheduleBoundaryPlanResult.Scheduled) return@synchronized
-        if (expectedState() != before) applyNow.handleBoundary()
+        if (expectedState() != before) (if (inBackground) applyInBackground else applyNow).handleBoundary()
+    }
+
+    /**
+     * Ends the waiting without switching anything: an alarm or a choice made by hand has
+     * decided the profile's state since the edit.
+     */
+    fun settle() = synchronized(SCHEDULE_LOCK) {
+        if (keyValueStore.getString(PREF_STATE_BEFORE_EDIT) == null) return@synchronized
+        keyValueStore.edit { remove(PREF_STATE_BEFORE_EDIT) }
+        val postponement = postponementStore.load() ?: return@synchronized
+        if (!hasPauseAt(scheduleStore.load(), postponement.pauseAt)) postponementStore.clear()
     }
 
     fun discard() = synchronized(SCHEDULE_LOCK) {
@@ -70,18 +88,11 @@ internal class ScheduleChange(
     }
 
     private fun save(schedule: WorkProfileSchedule) {
-        val now = ZonedDateTime.now(clock)
-        // Null unless a postponement is in effect under the schedule being replaced.
-        val postponement = ready(scheduleStore.load(), now, postponementStore.load())?.postponement
         if (keyValueStore.getString(PREF_STATE_BEFORE_EDIT) == null) {
             val before = expectedState()
             keyValueStore.edit { putString(PREF_STATE_BEFORE_EDIT, before) }
         }
         scheduleStore.save(schedule)
-
-        if (postponement == null || !hasPauseAt(schedule, postponement.pauseAt)) {
-            postponementStore.clear()
-        }
         replan()
     }
 

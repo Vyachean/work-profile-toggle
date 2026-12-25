@@ -156,7 +156,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         unregisterReceiver(profileStateReceiver)
-        if (!isChangingConfigurations) viewModel.applyScheduleEdits()
+        if (!isChangingConfigurations) viewModel.applyScheduleEdits(inBackground = true)
         super.onStop()
     }
 }

@@ -141,12 +141,12 @@
     <string name="status_postponed_until">Pausa adiada para %1$s</string>
     <string name="status_skipped_until">Sem pausa hoje. Ativo até %1$s</string>
     <string-array name="schedule_day_names_until">
-        <item>Segunda-feira</item>
-        <item>Terça-feira</item>
-        <item>Quarta-feira</item>
-        <item>Quinta-feira</item>
-        <item>Sexta-feira</item>
-        <item>Sábado</item>
-        <item>Domingo</item>
+        <item>segunda-feira</item>
+        <item>terça-feira</item>
+        <item>quarta-feira</item>
+        <item>quinta-feira</item>
+        <item>sexta-feira</item>
+        <item>sábado</item>
+        <item>domingo</item>
     </string-array>
 </resources>

@@ -52,7 +52,9 @@ internal class WorkProfileActionDispatcher(
         return quietModeController.requestQuietMode(userHandle, executionAction, userInitiated)
             .fold(
                 onSuccess = { result ->
-                    if (userInitiated && result.changed) onChangedByHand(executionAction == QuietModeAction.Enable)
+                    // Resuming reports no change while Android asks to unlock; it is still the user's choice.
+                    val accepted = result.changed || executionAction == QuietModeAction.Disable
+                    if (userInitiated && accepted) onChangedByHand(executionAction == QuietModeAction.Enable)
                     WorkProfileActionResult.Completed(
                         requestedAction = requestedAction,
                         userHandle = userHandle,

@@ -275,6 +275,9 @@ class PauseWarningTest {
                     handled += 1
                 }
             },
+            applyInBackground = object : ScheduleBoundaryHandler {
+                override fun handleBoundary() = Unit
+            },
             clock = Clock.fixed(now.toInstant(), zone),
         )
         change.edit { schedule }

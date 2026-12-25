@@ -35,7 +35,11 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
     private val shizukuGrant = ShizukuPermissionGrant(shizukuGateway, ::isPermissionGranted)
 
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val applySchedule = Runnable { applyScheduleEdits() }
+    private val delayedApply = DelayedApply(
+        post = { mainHandler.postDelayed(it, APPLY_DELAY_MILLIS) },
+        cancel = mainHandler::removeCallbacks,
+        apply = { applyScheduleEdits() },
+    )
 
     var state: HomeUiState? by mutableStateOf(null)
         private set
@@ -59,7 +63,7 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
     }
 
     override fun onCleared() {
-        applyScheduleEdits()
+        applyScheduleEdits(inBackground = true)
         shizukuGateway.stopListening()
         dependencies.preferences.unregisterOnSharedPreferenceChangeListener(postponementListener)
     }
@@ -174,6 +178,8 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
 
     override fun setActiveDays(days: Set<ScheduleDay>) = updateSchedule { it.copy(activeDays = days) }
 
+    override fun holdScheduleEdits(hold: Boolean) = delayedApply.hold(hold)
+
     override fun setScheduleEnabled(enabled: Boolean) {
         updateSchedule { it.copy(enabled = enabled) }
         // A switch is a finished decision; there is nothing to wait for.
@@ -209,7 +215,7 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
     }
 
     override fun clearSchedule() {
-        mainHandler.removeCallbacks(applySchedule)
+        delayedApply.forget()
         dependencies.scheduleChange.discard()
         dependencies.scheduleStore.clear()
         dependencies.pausePostponementStore.clear()
@@ -246,16 +252,15 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
     }
 
     private fun updateSchedule(change: (WorkProfileSchedule) -> WorkProfileSchedule) {
-        mainHandler.removeCallbacks(applySchedule)
         dependencies.scheduleChange.edit(change)
-        mainHandler.postDelayed(applySchedule, APPLY_DELAY_MILLIS)
+        delayedApply.edited()
         refresh()
     }
 
     /** Called when the edits are over: after a pause in them, or when the screen is left. */
-    fun applyScheduleEdits() {
-        mainHandler.removeCallbacks(applySchedule)
-        dependencies.scheduleChange.applyPending()
+    fun applyScheduleEdits(inBackground: Boolean = false) {
+        delayedApply.forget()
+        dependencies.scheduleChange.applyPending(inBackground)
         refresh()
     }
 

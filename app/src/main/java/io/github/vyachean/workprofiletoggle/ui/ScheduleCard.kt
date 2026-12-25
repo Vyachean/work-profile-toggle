@@ -28,6 +28,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -125,6 +126,13 @@ internal fun ScheduleCard(
             TextButton(onClick = { dialog = ScheduleDialog.CLEAR }, modifier = Modifier.align(Alignment.End)) {
                 Text(stringResource(R.string.home_screen_clear_schedule_action))
             }
+        }
+    }
+
+    if (dialog == ScheduleDialog.RESUME_TIME || dialog == ScheduleDialog.PAUSE_TIME) {
+        DisposableEffect(Unit) {
+            actions.holdScheduleEdits(true)
+            onDispose { actions.holdScheduleEdits(false) }
         }
     }
 
@@ -310,6 +318,8 @@ private fun DayChips(selected: Set<ScheduleDay>, onChange: (Set<ScheduleDay>) ->
 private fun scheduleSummary(schedule: HomeScheduleUiState): String? {
     val start = schedule.resumeAt
     if (start != null && start == schedule.pauseAt) return stringResource(R.string.home_screen_issue_schedule_invalid)
+    val noDays = schedule.savedState == HomeScheduleSavedState.ENABLED && schedule.activeDays.isEmpty()
+    if (noDays) return stringResource(R.string.schedule_summary_incomplete)
     return when (schedule.savedState) {
         HomeScheduleSavedState.NOT_CONFIGURED -> stringResource(R.string.schedule_summary_not_set)
         HomeScheduleSavedState.DISABLED -> stringResource(
