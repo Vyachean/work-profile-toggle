@@ -94,7 +94,8 @@ class LegacyShortcutPickerActivity : Activity() {
             putExtra(EXTRA_PROFILE_SERIAL, profile.identifier.serialNumber)
             putExtra(
                 EXTRA_SHORTCUT_TOKEN,
-                WorkProfileAppDependencies(this@LegacyShortcutPickerActivity).shortcutToken.value(),
+                WorkProfileAppDependencies(this@LegacyShortcutPickerActivity).shortcutToken
+                    .value(action, profile.identifier.serialNumber),
             )
             flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
         }
@@ -146,6 +147,8 @@ class LegacyShortcutPickerActivity : Activity() {
     private fun button(text: String, onClick: () -> Unit): Button {
         return Button(this).apply {
             this.text = text
+            // Another app's overlay must not be able to steer the choice of shortcut.
+            filterTouchesWhenObscured = true
             setOnClickListener { onClick() }
         }
     }

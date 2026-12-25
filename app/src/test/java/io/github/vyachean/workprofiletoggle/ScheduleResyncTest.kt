@@ -81,6 +81,20 @@ class ScheduleResyncTest {
         assertEquals(emptyList<Long>(), fixture.backend.exact)
     }
 
+    @Test
+    fun catchesUpOnceAnAlarmCanBePlannedAgain() {
+        val fixture = fixture(
+            now = at(day = 2, hour = 10),
+            planned = null,
+            expected = null,
+            failure = ScheduleRuntimeFailureCategory.EXACT_ALARM_ACCESS_MISSING,
+        )
+
+        fixture.resync.resync()
+
+        assertEquals(1, fixture.handler.calls)
+    }
+
     private fun at(day: Int, hour: Int): ZonedDateTime = ZonedDateTime.of(2026, 1, day, hour, 0, 0, 0, zone)
 
     private fun boundary(day: Int, hour: Int, state: WorkProfileScheduleExpectedState) =
@@ -88,8 +102,8 @@ class ScheduleResyncTest {
 
     private fun fixture(
         now: ZonedDateTime,
-        planned: WorkProfileScheduleBoundary,
-        expected: WorkProfileScheduleExpectedState,
+        planned: WorkProfileScheduleBoundary?,
+        expected: WorkProfileScheduleExpectedState?,
         failure: ScheduleRuntimeFailureCategory? = null,
         saved: WorkProfileSchedule = schedule,
     ): Fixture {
@@ -99,7 +113,7 @@ class ScheduleResyncTest {
         scheduleStore.save(saved)
         results.save(
             ScheduleRuntimeResult(
-                triggerTime = planned.at.minusHours(1),
+                triggerTime = now.minusHours(1),
                 expectedState = expected,
                 selectedProfileStatus = ScheduleRuntimeProfileStatus.SELECTED,
                 requestedAction = ScheduleRuntimeRequestedAction.NONE,
