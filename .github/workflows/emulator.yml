@@ -56,7 +56,11 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Start the emulator
+        env:
+          # avdmanager and the emulator otherwise disagree on where the device lives.
+          ANDROID_AVD_HOME: ${{ runner.temp }}/avd
         run: |
+          mkdir -p "$ANDROID_AVD_HOME"
           image="system-images;android-${{ matrix.api }};google_apis;x86_64"
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$sdkmanager" --licenses > /dev/null || true
@@ -64,7 +68,15 @@ jobs:
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n check -k "$image" -d pixel_5
           nohup "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim \
             -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          timeout 600 adb wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done'
+          emulator_pid=$!
+          for _ in $(seq 120); do
+            [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && exit 0
+            kill -0 "$emulator_pid" 2>/dev/null || break
+            sleep 5
+          done
+          echo "The emulator did not boot." >&2
+          tail -n 100 "$RUNNER_TEMP/emulator.log" >&2
+          exit 1
 
       - name: Check the app
         run: python3 .github/emulator/check.py app/build/outputs/apk/release/app-release.apk emulator-report
