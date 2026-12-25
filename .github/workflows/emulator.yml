@@ -1,0 +1,95 @@
+name: Emulator check
+
+# Runs the release APK against a real work profile. Started by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      pause_repeats:
+        description: Extra scheduled pauses in a row, to look for rare failures
+        type: number
+        default: 0
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    name: Work profile on Android ${{ matrix.api }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the release APK with the CI debug key
+        run: |
+          keystore="$RUNNER_TEMP/debug.keystore"
+          tr -d '\r\n[:space:]' < .github/ci-debug.keystore.base64 | base64 --decode > "$keystore"
+          sh ./gradlew assembleRelease \
+            -PreleaseKeystorePath="$keystore" \
+            -PreleaseKeystorePassword=android \
+            -PreleaseKeyAlias=AndroidDebugKey \
+            -PreleaseKeyPassword=android
+
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Start the emulator
+        env:
+          # avdmanager and the emulator otherwise disagree on where the device lives.
+          ANDROID_AVD_HOME: ${{ runner.temp }}/avd
+        run: |
+          mkdir -p "$ANDROID_AVD_HOME"
+          image="system-images;android-${{ matrix.api }};google_apis;x86_64"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "emulator" "$image" > /dev/null
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n check -k "$image" -d pixel_5
+          nohup "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim \
+            -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          emulator_pid=$!
+          for _ in $(seq 120); do
+            [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && exit 0
+            kill -0 "$emulator_pid" 2>/dev/null || break
+            sleep 5
+          done
+          echo "The emulator did not boot." >&2
+          tail -n 100 "$RUNNER_TEMP/emulator.log" >&2
+          exit 1
+
+      - name: Check the app
+        env:
+          PAUSE_REPEATS: ${{ inputs.pause_repeats }}
+        run: python3 .github/emulator/check.py app/build/outputs/apk/release/app-release.apk emulator-report
+
+      - name: Upload screenshots and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-report-api-${{ matrix.api }}
+          path: emulator-report/
+          if-no-files-found: warn
+          retention-days: 7
