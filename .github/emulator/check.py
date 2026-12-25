@@ -36,7 +36,8 @@ def wait_for(what, predicate, timeout=60, step=2):
     deadline = time.time() + timeout
     while True:
         value = predicate()
-        if value:
+        # A UI node without children is falsy, so test for "found" explicitly.
+        if value is not None and value is not False:
             return value
         if time.time() > deadline:
             raise AssertionError(f"Timed out after {timeout}s waiting for {what}")
