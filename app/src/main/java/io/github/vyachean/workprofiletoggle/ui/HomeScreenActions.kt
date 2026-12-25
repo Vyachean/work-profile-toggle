@@ -10,6 +10,8 @@ internal interface HomeScreenActions {
     fun resumeWorkProfile()
     fun selectProfile(serialNumber: Long)
     fun copySetupText()
+    fun grantWithShizuku()
+    fun openShizuku()
     fun setPauseTime(time: ScheduleTime)
     fun setResumeTime(time: ScheduleTime)
     fun setActiveDays(days: Set<ScheduleDay>)

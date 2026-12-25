@@ -43,6 +43,14 @@ adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIF
 
 Some devices or ROMs can still reject the grant. The app therefore treats permission and quiet-mode operations as device-dependent capabilities rather than guaranteed behavior.
 
+## Setup through Shizuku
+
+[Shizuku](https://shizuku.rikka.app/) runs code with the same identity as `adb shell`, so it can grant `MODIFY_QUIET_MODE` without a computer. Without root, Shizuku itself can be started on the phone through wireless debugging on Android 11 and newer, and must be started again after a reboot. The granted permission stays.
+
+The app starts a Shizuku user service that runs one fixed command, `pm grant` of this permission to this app, and then stops it. It does not keep or use Shizuku access afterwards. Devices or ROMs that reject the ADB grant reject this one too.
+
+This path still needs validation on a real device.
+
 ## Exact alarms
 
 Automatic scheduling depends on Android exact alarms.

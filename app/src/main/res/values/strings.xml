@@ -14,7 +14,7 @@
     <string name="schedule_set_resume_time">Set resume time</string>
     <string name="schedule_save">Save</string>
     <string name="diagnostics_title">Diagnostics</string>
-    <string name="adb_setup_description">Android only lets this app pause the work profile after a one-time permission. Run this command from a computer with ADB:</string>
+    <string name="adb_setup_description">Run this command from a computer with ADB:</string>
     <string name="shortcut_enable_short_label">Pause: %1$s</string>
     <string name="shortcut_disable_short_label">Resume: %1$s</string>
     <string name="shortcut_toggle_short_label">Toggle: %1$s</string>
@@ -96,4 +96,20 @@
     <string-array name="schedule_day_names">
         <item>Monday</item><item>Tuesday</item><item>Wednesday</item><item>Thursday</item><item>Friday</item><item>Saturday</item><item>Sunday</item>
     </string-array>
+    <string name="permission_description">Android only lets this app pause the work profile after a one-time permission.</string>
+    <string name="shizuku_setup_title">On this phone, with Shizuku</string>
+    <string name="shizuku_not_installed_description">Shizuku is a separate app that can grant the permission without a computer on Android 11 and newer.</string>
+    <string name="shizuku_not_running_description">Start Shizuku, then come back here.</string>
+    <string name="shizuku_running_description">Shizuku is running. It will ask you to allow this app.</string>
+    <string name="shizuku_get_action">Get Shizuku</string>
+    <string name="shizuku_open_action">Open Shizuku</string>
+    <string name="shizuku_grant_action">Grant with Shizuku</string>
+    <string name="adb_setup_title">Or from a computer</string>
+    <string name="shizuku_granted_message">Permission granted.</string>
+    <string name="shizuku_not_running_message">Shizuku is not running.</string>
+    <string name="shizuku_unsupported_message">Update Shizuku to use it here.</string>
+    <string name="shizuku_denied_message">Allow this app in Shizuku, then try again.</string>
+    <string name="shizuku_failed_message">Could not grant the permission. See Diagnostics for details.</string>
+    <string name="shizuku_open_failed_message">Could not open Shizuku.</string>
+    <string name="shizuku_grant_failed_result">Shizuku setup failed: %1$s</string>
 </resources>

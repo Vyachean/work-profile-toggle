@@ -1,9 +1,11 @@
 package io.github.vyachean.workprofiletoggle
 
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -13,6 +15,8 @@ import androidx.activity.viewModels
 import io.github.vyachean.workprofiletoggle.ui.HomeScreenActions
 import io.github.vyachean.workprofiletoggle.ui.WorkProfileToggleApp
 import io.github.vyachean.workprofiletoggle.ui.WorkProfileToggleTheme
+
+private const val SHIZUKU_DOWNLOAD_URL = "https://shizuku.rikka.app/download/"
 
 class MainActivity : ComponentActivity() {
     private val viewModel: HomeViewModel by viewModels()
@@ -33,6 +37,10 @@ class MainActivity : ComponentActivity() {
                     viewModel.onExactAlarmSettingsUnavailable()
                 }
             }
+
+            override fun openShizuku() {
+                if (!openShizukuApp()) viewModel.onShizukuUnavailable()
+            }
         }
         setContent {
             WorkProfileToggleTheme {
@@ -45,6 +53,18 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
+        }
+    }
+
+    /** Opens Shizuku, or its download page when it is not installed. */
+    private fun openShizukuApp(): Boolean {
+        val intent = packageManager.getLaunchIntentForPackage(SHIZUKU_PACKAGE)
+            ?: Intent(Intent.ACTION_VIEW, Uri.parse(SHIZUKU_DOWNLOAD_URL))
+        return try {
+            startActivity(intent)
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
         }
     }
 

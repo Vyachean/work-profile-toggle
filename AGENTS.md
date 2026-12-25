@@ -51,7 +51,7 @@ The app should be a simple alternative for users whose devices do not expose a c
 - Avoid broad catch blocks that hide unexpected errors.
 - Do not introduce telemetry or analytics.
 - Do not request network permissions unless a future requirement explicitly needs them.
-- Keep advanced automation integrations, such as MacroDroid-specific access control or Shizuku-like permission management, out of the main path until the built-in schedule is complete.
+- Keep advanced automation integrations, such as MacroDroid-specific access control out of the main path until the built-in schedule is complete. Shizuku is used only during setup, to grant the one permission the app needs; do not add other privileged actions through it.
 
 ## Validation
 

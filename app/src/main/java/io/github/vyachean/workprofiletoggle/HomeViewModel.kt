@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.UserHandle
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -19,8 +20,6 @@ import java.time.ZonedDateTime
 import java.util.Date
 import java.util.Locale
 
-private const val MODIFY_QUIET_MODE_PERMISSION = "android.permission.MODIFY_QUIET_MODE"
-
 /** Reads the platform into screen state and carries out what the user asks for. */
 internal class HomeViewModel(application: Application) : AndroidViewModel(application), HomeScreenActions {
     private val app: Application = application
@@ -30,6 +29,8 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
     private var profileEntries: List<ProfileEntry> = emptyList()
     private var labeledProfiles: List<ProfileEntry.Labeled> = emptyList()
     private var selectedProfile: ProfileEntry.Labeled? = null
+    private val shizukuGateway = AndroidShizukuGateway(application)
+    private val shizukuGrant = ShizukuPermissionGrant(shizukuGateway, ::isPermissionGranted)
 
     var state: HomeUiState? by mutableStateOf(null)
         private set
@@ -37,6 +38,15 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
         private set
     var message: HomeMessage? by mutableStateOf(null)
         private set
+
+    init {
+        // Shizuku can be started or stopped while the screen is open.
+        shizukuGateway.startListening { refresh() }
+    }
+
+    override fun onCleared() {
+        shizukuGateway.stopListening()
+    }
 
     /** Called whenever the screen comes to the front. */
     fun onForeground() {
@@ -60,8 +70,8 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
                 availableProfileCount = selection.availableProfiles.size,
                 selectedProfileLabel = selection.selected?.profile?.label,
                 selectedProfileQuietMode = selection.selected?.let { quietMode(it.userHandle).getOrNull() },
-                permissionGranted = app.checkSelfPermission(MODIFY_QUIET_MODE_PERMISSION) ==
-                    PackageManager.PERMISSION_GRANTED,
+                permissionGranted = isPermissionGranted(),
+                shizuku = shizukuGateway.availability(),
                 schedule = schedule,
                 exactAlarmAccessState = exactAlarmAccess.state(),
                 scheduleRuntimeResult = dependencies.scheduleRuntimeResultStore.load(),
@@ -92,6 +102,43 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
         val command = "adb shell pm grant ${app.packageName} $MODIFY_QUIET_MODE_PERMISSION"
         copy(app.getString(R.string.setup_title), command)
     }
+
+    override fun grantWithShizuku() {
+        shizukuGrant.start { result ->
+            when (result) {
+                // Plans the schedule now that switching is allowed.
+                ShizukuGrantResult.Granted -> {
+                    message = HomeMessage(R.string.shizuku_granted_message)
+                    onForeground()
+                }
+                ShizukuGrantResult.NotRunning -> showShizukuProblem(R.string.shizuku_not_running_message)
+                ShizukuGrantResult.Unsupported -> showShizukuProblem(R.string.shizuku_unsupported_message)
+                ShizukuGrantResult.Denied -> showShizukuProblem(R.string.shizuku_denied_message)
+                is ShizukuGrantResult.Failed -> {
+                    record(app.getString(R.string.shizuku_grant_failed_result, result.detail))
+                    message = HomeMessage(R.string.shizuku_failed_message, offerDiagnostics = true)
+                    refresh()
+                }
+            }
+        }
+    }
+
+    private fun showShizukuProblem(@StringRes text: Int) {
+        message = HomeMessage(text)
+        refresh()
+    }
+
+    override fun openShizuku() {
+        // Starting another app needs an activity; MainActivity overrides this.
+        error("openShizuku must be handled by the activity")
+    }
+
+    fun onShizukuUnavailable() {
+        message = HomeMessage(R.string.shizuku_open_failed_message)
+    }
+
+    private fun isPermissionGranted(): Boolean =
+        app.checkSelfPermission(MODIFY_QUIET_MODE_PERMISSION) == PackageManager.PERMISSION_GRANTED
 
     override fun setPauseTime(time: ScheduleTime) = updateSchedule { it.copy(pauseAt = time) }
 

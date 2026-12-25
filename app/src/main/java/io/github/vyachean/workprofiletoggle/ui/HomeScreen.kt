@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import io.github.vyachean.workprofiletoggle.HomePrimaryState
 import io.github.vyachean.workprofiletoggle.HomeUiState
 import io.github.vyachean.workprofiletoggle.R
+import io.github.vyachean.workprofiletoggle.ShizukuAvailability
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,7 +88,7 @@ internal fun HomeScreen(
             val cardWidth = Modifier.widthIn(max = 600.dp).fillMaxWidth()
             StatusCard(state, actions, onChooseProfile = { choosingProfile = true }, modifier = cardWidth)
             if (state.primary == HomePrimaryState.SETUP_REQUIRED) {
-                PermissionCard(actions, modifier = cardWidth)
+                PermissionCard(state.setup.shizuku, actions, modifier = cardWidth)
             }
             // A schedule is offered once setup is done; a saved one stays visible so its problems show.
             if (state.setup.ready || state.schedule.configured) {
@@ -209,9 +210,40 @@ private fun PrimaryButton(
 }
 
 @Composable
-private fun PermissionCard(actions: HomeScreenActions, modifier: Modifier = Modifier) {
+private fun PermissionCard(
+    shizuku: ShizukuAvailability,
+    actions: HomeScreenActions,
+    modifier: Modifier = Modifier,
+) {
     SectionCard(modifier) {
         Text(stringResource(R.string.permission_card_title), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.permission_description), style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.shizuku_setup_title), style = MaterialTheme.typography.titleMedium)
+        Text(
+            stringResource(
+                when (shizuku) {
+                    ShizukuAvailability.NOT_INSTALLED -> R.string.shizuku_not_installed_description
+                    ShizukuAvailability.NOT_RUNNING -> R.string.shizuku_not_running_description
+                    ShizukuAvailability.RUNNING -> R.string.shizuku_running_description
+                },
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Button(
+            onClick = if (shizuku == ShizukuAvailability.RUNNING) actions::grantWithShizuku else actions::openShizuku,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                stringResource(
+                    when (shizuku) {
+                        ShizukuAvailability.NOT_INSTALLED -> R.string.shizuku_get_action
+                        ShizukuAvailability.NOT_RUNNING -> R.string.shizuku_open_action
+                        ShizukuAvailability.RUNNING -> R.string.shizuku_grant_action
+                    },
+                ),
+            )
+        }
+        Text(stringResource(R.string.adb_setup_title), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.adb_setup_description), style = MaterialTheme.typography.bodyMedium)
         Surface(
             color = MaterialTheme.colorScheme.surfaceContainerHighest,
@@ -227,10 +259,10 @@ private fun PermissionCard(actions: HomeScreenActions, modifier: Modifier = Modi
                 )
             }
         }
-        Button(onClick = actions::copySetupText, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = actions::copySetupText, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.copy_command))
         }
-        OutlinedButton(onClick = actions::checkAgain, modifier = Modifier.fillMaxWidth()) {
+        TextButton(onClick = actions::checkAgain, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.check_again))
         }
     }

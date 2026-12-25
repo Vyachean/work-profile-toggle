@@ -105,7 +105,7 @@ It must not:
 Detect switchable work profiles
   -> select or auto-select one work profile
   -> show missing work-profile control permission when required
-  -> copy and run the ADB permission command
+  -> grant it with Shizuku, or copy and run the ADB permission command
   -> show current active or paused state
   -> allow manual Pause or Resume
   -> configure Resume time, Pause time, and Active days
