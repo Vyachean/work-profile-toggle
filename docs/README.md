@@ -4,7 +4,7 @@ This directory contains the durable project documentation for product behavior, 
 
 ## Documents
 
-- [Setup guide](setup.md) — signed and development APK installation, profile selection, ADB permission setup, schedule configuration, exact-alarm access, Diagnostics, shortcuts, and troubleshooting.
+- [Setup guide](setup.md) — user guide: installation with Obtainium or by hand, permission through Shizuku or ADB, profile, schedule, shortcuts, and troubleshooting.
 - [Product model](product.md) — product goal, user-facing terminology, scope, non-goals, and the current Home and schedule flows.
 - [Platform notes](platform.md) — supported Android policy, Android API assumptions, protected permission constraints, exact-alarm behavior, reboot storage limits, and shortcut behavior.
 - [Schedule runtime design](schedule-runtime.md) — canonical schedule calculation, execution, result, diagnostics, rescheduling, and real-device validation contract.

@@ -25,16 +25,15 @@ GitHub issues and pull requests may track work and preserve history, but they mu
 
 ## README role
 
-README should explain:
+README is written for users of the app. It should explain:
 
-- what the app does;
-- who it is for;
-- current release-candidate and validation status;
-- supported Android baseline;
-- scope and non-goals;
-- the minimum setup sequence;
-- screenshots when approved screenshots exist;
-- links to deeper documentation.
+- what the app does and who needs it;
+- what it looks like;
+- what the user needs, including the supported Android baseline;
+- the shortest setup sequence, with the install options;
+- limitations a user should know, including validation status in plain words;
+- how to report a problem;
+- one link to the developer documentation.
 
 README should not duplicate detailed runtime, platform, signing, or test contracts.
 
