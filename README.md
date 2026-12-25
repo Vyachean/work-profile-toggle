@@ -12,6 +12,8 @@ Some phones can schedule the work profile in Digital Wellbeing or in the manufac
 
 - **One button** to pause or resume your work profile.
 - **A weekly schedule:** choose when work starts, when it ends, and on which days.
+- **A warning 10 minutes before a scheduled pause:** postpone it by 30 minutes, or choose **Not today**.
+- **A Quick Settings tile** to pause or resume without opening the app.
 - **Shortcuts** for your launcher and for automation apps such as MacroDroid.
 - **No network access, ads or analytics.**
 
@@ -20,14 +22,12 @@ Some phones can schedule the work profile in Digital Wellbeing or in the manufac
 You need:
 
 - Android 9 or newer;
-- a work profile that already exists on the phone;
+- a work profile on the phone ([how to get one](docs/setup.md#no-work-profile-yet));
 - a way to give the app one permission, once:
   - on the phone itself with [Shizuku](https://shizuku.rikka.app/) 11 or newer (no root; without a computer on Android 11 or newer), or
   - from a computer with [ADB](https://developer.android.com/tools/adb).
 
 ## Get started
-
-> These instructions describe the next release. Version 0.1.5 looks different and cannot use Shizuku: give it the permission from a computer.
 
 1. Install the app in one of two ways:
 
@@ -57,6 +57,7 @@ You need:
 4. If the setup card is still there, tap **Check again**. Pause and Resume now work.
 5. Set **Resume at**, **Pause at** and the days, then turn the schedule on. It takes effect from the next of these times.
 6. If the app shows **Allow alarms**, tap it and allow access, so the schedule runs on time.
+7. To get the warning before a pause, allow notifications.
 
 Something not working? See the [setup guide and troubleshooting](docs/setup.md).
 
@@ -74,6 +75,10 @@ Release APKs are signed with one key. If you check apps with a tool such as [App
 io.github.vyachean.workprofiletoggle
 75:9A:CC:E0:AA:D9:E9:F3:73:91:2D:A4:B6:2B:5F:4A:46:07:2F:0E:3B:92:A7:77:E6:6C:D8:CC:5B:61:37:89
 ```
+
+## Translations
+
+The translations have not been checked by native speakers. If something reads wrong in your language, [open an issue](https://github.com/Vyachean/work-profile-toggle/issues/new/choose) or edit `app/src/main/res/values-<language>/strings.xml` in a pull request.
 
 ## Help and feedback
 
