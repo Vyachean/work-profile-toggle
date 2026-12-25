@@ -453,11 +453,15 @@ class MainActivity : ComponentActivity() {
     private fun showFailureMessage(userHandle: UserHandle, result: WorkProfileActionResult) {
         val message = when (result) {
             is WorkProfileActionResult.Failed -> R.string.action_failed_message
-            is WorkProfileActionResult.Completed -> when {
-                result.changed -> return
+            is WorkProfileActionResult.Completed -> {
+                if (result.changed) return
+                val resume = when (result.requestedAction) {
+                    QuietModeAction.Disable -> true
+                    QuietModeAction.Enable -> false
+                    QuietModeAction.Toggle -> readQuietMode(userHandle).value == true
+                }
                 // Android returns false while it asks to unlock the profile.
-                readQuietMode(userHandle).value == true -> R.string.action_resume_pending_message
-                else -> R.string.action_pause_rejected_message
+                if (resume) R.string.action_resume_pending_message else R.string.action_pause_rejected_message
             }
             else -> return
         }

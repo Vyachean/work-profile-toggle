@@ -7,20 +7,28 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ShortcutTokenTest {
+    private val pause = QuietModeAction.Enable
+
     @Test
-    fun keepsOneTokenPerInstall() {
+    fun staysTheSameForOneInstall() {
         val store = InMemoryKeyValueStore()
 
-        assertEquals(ShortcutToken(store).value(), ShortcutToken(store).value())
-        assertNotEquals(ShortcutToken(store).value(), ShortcutToken(InMemoryKeyValueStore()).value())
+        assertEquals(ShortcutToken(store).value(pause, 10), ShortcutToken(store).value(pause, 10))
+        assertNotEquals(
+            ShortcutToken(store).value(pause, 10),
+            ShortcutToken(InMemoryKeyValueStore()).value(pause, 10),
+        )
     }
 
     @Test
-    fun acceptsOnlyItsOwnToken() {
+    fun acceptsOnlyTheActionAndProfileItWasIssuedFor() {
         val token = ShortcutToken(InMemoryKeyValueStore())
+        val value = token.value(pause, 10)
 
-        assertTrue(token.matches(token.value()))
-        assertFalse(token.matches("guess"))
-        assertFalse(token.matches(null))
+        assertTrue(token.matches(pause, 10, value))
+        assertFalse(token.matches(QuietModeAction.Disable, 10, value))
+        assertFalse(token.matches(pause, 11, value))
+        assertFalse(token.matches(pause, 10, "guess"))
+        assertFalse(token.matches(pause, 10, null))
     }
 }

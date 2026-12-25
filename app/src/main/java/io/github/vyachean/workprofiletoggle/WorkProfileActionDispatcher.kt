@@ -13,14 +13,15 @@ internal class WorkProfileActionDispatcher(
             ?: return WorkProfileActionResult.Ignored
         intent.action = null
 
-        if (!shortcutToken.matches(intent.getStringExtra(EXTRA_SHORTCUT_TOKEN))) {
-            return WorkProfileActionResult.UntrustedShortcut
-        }
-
         val serialNumber = if (intent.hasExtra(EXTRA_PROFILE_SERIAL)) {
             intent.getLongExtra(EXTRA_PROFILE_SERIAL, INVALID_SERIAL_NUMBER)
         } else {
             return WorkProfileActionResult.MissingProfileSerial
+        }
+
+        val token = intent.getStringExtra(EXTRA_SHORTCUT_TOKEN)
+        if (!shortcutToken.matches(requestedAction, serialNumber, token)) {
+            return WorkProfileActionResult.UntrustedShortcut
         }
 
         val userHandle = workProfileRepository.findUserHandle(serialNumber)

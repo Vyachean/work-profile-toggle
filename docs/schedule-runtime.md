@@ -146,6 +146,8 @@ Scheduled resume never shows the unlock screen. Pause and Resume started by the 
 
 Manual actions remain allowed.
 
+If an alarm was lost and a boundary passed, opening the app applies the scheduled state, even when the profile was switched manually after that boundary.
+
 Baseline rule:
 
 - Manual Pause or Resume changes the current state immediately.

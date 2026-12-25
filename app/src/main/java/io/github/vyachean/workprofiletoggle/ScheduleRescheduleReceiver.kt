@@ -61,9 +61,16 @@ private class ScheduleRescheduleHandler(
     override fun handleBoundary() {
         // Published shortcuts must carry the current token before they are used again.
         if (updateShortcuts) {
-            val profiles = dependencies.workProfileRepository.discoverProfiles().labeledEntries
-            dependencies.shortcutController.updateShortcuts(profiles)
+            val discovery = dependencies.workProfileRepository.discoverProfiles()
+            // A failed discovery must not remove the published shortcuts.
+            if (discovery.error == null) {
+                dependencies.shortcutController.updateShortcuts(discovery.labeledEntries)
+            }
         }
         dependencies.scheduleResync.resync()
+    }
+
+    override fun handleFailure(exception: Exception) {
+        dependencies.scheduleBoundaryHandler.handleFailure(exception)
     }
 }

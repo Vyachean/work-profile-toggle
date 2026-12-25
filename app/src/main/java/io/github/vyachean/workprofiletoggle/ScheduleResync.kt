@@ -23,8 +23,20 @@ internal class ScheduleResync(
         val lastResult = runtimeResultStore.load()
         val plannedBoundary = lastResult?.nextBoundary
 
-        if (calculation !is WorkProfileScheduleCalculation.Ready || plannedBoundary == null) {
+        if (calculation !is WorkProfileScheduleCalculation.Ready) {
             boundaryPlanner.refresh()
+            return
+        }
+
+        if (plannedBoundary == null) {
+            // No alarm was planned, so boundaries may have passed unnoticed. Catch up only
+            // once an alarm can be registered again, so that a manual choice is not
+            // overridden on every app open while access is still missing.
+            val planningFailed = lastResult?.failureCategory in PLANNING_FAILURES
+            val plan = boundaryPlanner.refresh()
+            if (planningFailed && plan is ScheduleBoundaryPlanResult.Scheduled) {
+                boundaryHandler.handleBoundary()
+            }
             return
         }
 
@@ -37,5 +49,13 @@ internal class ScheduleResync(
                 boundaryPlanner.restoreAlarm()
             else -> boundaryPlanner.refresh()
         }
+    }
+
+    private companion object {
+        val PLANNING_FAILURES = setOf(
+            ScheduleRuntimeFailureCategory.EXACT_ALARM_ACCESS_MISSING,
+            ScheduleRuntimeFailureCategory.ANDROID_REQUEST_REJECTED,
+            ScheduleRuntimeFailureCategory.RUNTIME_EXCEPTION,
+        )
     }
 }
