@@ -1,5 +1,6 @@
 package io.github.vyachean.workprofiletoggle
 
+import java.security.MessageDigest
 import java.util.UUID
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
@@ -24,7 +25,11 @@ internal class ShortcutToken(
     }
 
     fun matches(action: QuietModeAction, serialNumber: Long, candidate: String?): Boolean {
-        return candidate != null && candidate == value(action, serialNumber)
+        if (candidate == null) return false
+        return MessageDigest.isEqual(
+            candidate.toByteArray(),
+            value(action, serialNumber).toByteArray(),
+        )
     }
 
     private fun secret(): String = synchronized(lock) {

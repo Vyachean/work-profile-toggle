@@ -31,4 +31,14 @@ class ShortcutTokenTest {
         assertFalse(token.matches(pause, 10, "guess"))
         assertFalse(token.matches(pause, 10, null))
     }
+
+    @Test
+    fun rejectsTokenWithOneCharacterChanged() {
+        val token = ShortcutToken(InMemoryKeyValueStore())
+        val value = token.value(pause, 10)
+        val lastChar = if (value.last() == '0') '1' else '0'
+        val nearMiss = value.dropLast(1) + lastChar
+
+        assertFalse(token.matches(pause, 10, nearMiss))
+    }
 }
