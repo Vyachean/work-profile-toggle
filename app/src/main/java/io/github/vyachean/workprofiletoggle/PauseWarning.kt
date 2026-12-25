@@ -87,6 +87,18 @@ internal class PauseWarningHandler(
         if (notifier.show(pauseAt)) shownWarning.save(pauseAt)
     }
 
+    /**
+     * Called after the lead time changed. A warning shown earlier than the new lead would have
+     * shown it is withdrawn, so that it comes again at the new time.
+     */
+    fun leadChanged() {
+        val lead = settings.leadMinutes()
+        val shown = shownWarning.load() ?: return
+        if (Duration.between(clock.instant(), shown) <= Duration.ofMinutes(lead.toLong())) return
+        shownWarning.save(null)
+        notifier.dismiss()
+    }
+
     /** @param pauseAt the pause named in the warning; an outdated warning changes nothing. */
     fun postpone(pauseAt: Instant) = move(pauseAt, skipped = false) { pauseAt.plus(PAUSE_POSTPONE_STEP) }
 

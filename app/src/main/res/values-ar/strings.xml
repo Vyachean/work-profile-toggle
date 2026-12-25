@@ -137,7 +137,7 @@
         <item>السبت</item>
         <item>الأحد</item>
     </string-array>
-    <string name="pause_warning_lead">قبل %1$d دقيقة</string>
+    <string name="pause_warning_lead">قبل %1$d د</string>
     <string name="pause_warning_off">بدون تنبيه</string>
     <string name="permission_details_title">ما هذا الإذن؟</string>
     <string name="permission_details_what">اسمه MODIFY_QUIET_MODE، ويتيح للتطبيق إيقاف ملف العمل مؤقتًا وتشغيله. يمنحه Android لتطبيقات النظام، لا للتطبيقات التي تثبّتها.</string>

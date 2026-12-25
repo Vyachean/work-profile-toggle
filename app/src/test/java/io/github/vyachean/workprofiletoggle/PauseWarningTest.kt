@@ -56,6 +56,31 @@ class PauseWarningTest {
     }
 
     @Test
+    fun aShorterLeadWithdrawsAnEarlierWarningAndShowsItAgainLater() {
+        PauseWarningSettings(store).save(30)
+        handler(at(2, 17, 30)).warn()
+
+        PauseWarningSettings(store).save(5)
+        handler(at(2, 17, 40)).leadChanged()
+        handler(at(2, 17, 55)).warn()
+
+        assertEquals(1, notifier.dismissed)
+        assertEquals(List(2) { at(2, 18, 0).toInstant() }, notifier.shown)
+    }
+
+    @Test
+    fun aLeadThatIsAlreadyDueKeepsTheShownWarning() {
+        handler(at(2, 17, 50)).warn()
+
+        PauseWarningSettings(store).save(30)
+        handler(at(2, 17, 52)).leadChanged()
+        handler(at(2, 17, 52)).warn()
+
+        assertEquals(0, notifier.dismissed)
+        assertEquals(1, notifier.shown.size)
+    }
+
+    @Test
     fun doesNotWarnWhenTheWarningIsOff() {
         PauseWarningSettings(store).save(PAUSE_WARNING_OFF)
 
@@ -286,6 +311,10 @@ class PauseWarningTest {
             return true
         }
 
-        override fun dismiss() = Unit
+        var dismissed = 0
+
+        override fun dismiss() {
+            dismissed += 1
+        }
     }
 }

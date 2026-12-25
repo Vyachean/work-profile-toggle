@@ -1,6 +1,7 @@
 package io.github.vyachean.workprofiletoggle.ui
 
 import android.app.TimePickerDialog
+import android.os.Bundle
 import android.text.format.DateFormat
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -50,6 +53,8 @@ internal fun SystemTimePicker(
     }
     val currentOnConfirm by rememberUpdatedState(onConfirm)
     val currentOnDismiss by rememberUpdatedState(onDismiss)
+    // What was dialled so far survives a rotation.
+    val picker = rememberSaveable(saver = PickerState.Saver) { PickerState(null) }
     DisposableEffect(context, theme) {
         val dialog = TimePickerDialog(
             context,
@@ -60,12 +65,28 @@ internal fun SystemTimePicker(
             DateFormat.is24HourFormat(context),
         )
         dialog.setOnDismissListener { currentOnDismiss() }
+        picker.saved?.let(dialog::onRestoreInstanceState)
+        picker.dialog = dialog
         dialog.show()
         onDispose {
             // Closed by the screen going away, not by the user: keep it open for the next one.
             dialog.setOnDismissListener(null)
+            picker.saved = dialog.onSaveInstanceState()
+            picker.dialog = null
             dialog.dismiss()
         }
+    }
+}
+
+/** The open picker, asked for its state at the moment the screen saves its own. */
+private class PickerState(var saved: Bundle?) {
+    var dialog: TimePickerDialog? = null
+
+    companion object {
+        val Saver = Saver<PickerState, Bundle>(
+            save = { it.dialog?.onSaveInstanceState() ?: it.saved },
+            restore = { PickerState(it) },
+        )
     }
 }
 

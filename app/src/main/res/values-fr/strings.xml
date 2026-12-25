@@ -140,7 +140,7 @@
     <string name="pause_warning_lead">%1$d min avant</string>
     <string name="pause_warning_off">Ne pas prévenir</string>
     <string name="permission_details_title">Quelle est cette autorisation ?</string>
-    <string name="permission_details_what">Elle s\'appelle MODIFY_QUIET_MODE et permet à l\'application de mettre en pause et de réactiver votre profil professionnel. Android la donne aux applications système, pas à celles que vous installez.</string>
+    <string name="permission_details_what">Elle s\'appelle MODIFY_QUIET_MODE et permet à l\'application de mettre en pause et de reprendre votre profil professionnel. Android la donne aux applications système, pas à celles que vous installez.</string>
     <string name="permission_details_limits">Elle ne donne accès ni à vos applications, ni à vos fichiers, ni à vos messages.</string>
     <string name="permission_details_shizuku">Shizuku est une application gratuite distincte qui peut exécuter des commandes comme un ordinateur connecté en ADB. Cette application s\'en sert pour une seule commande, qui accorde l\'autorisation. Ensuite, vous pouvez arrêter ou désinstaller Shizuku : l\'autorisation reste.</string>
 </resources>

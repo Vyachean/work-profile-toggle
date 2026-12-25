@@ -138,7 +138,7 @@
         <item>Pazar</item>
     </string-array>
     <string name="pause_warning_lead">%1$d dk önce</string>
-    <string name="pause_warning_off">Uyarma</string>
+    <string name="pause_warning_off">Uyarı yok</string>
     <string name="permission_details_title">Bu hangi izin?</string>
     <string name="permission_details_what">Adı MODIFY_QUIET_MODE. Uygulamanın iş profilini duraklatmasını ve devam ettirmesini sağlar. Android bunu sistem uygulamalarına verir, sizin yüklediklerinize vermez.</string>
     <string name="permission_details_limits">Uygulamalarınıza, dosyalarınıza veya mesajlarınıza erişim vermez.</string>

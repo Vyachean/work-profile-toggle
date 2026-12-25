@@ -167,6 +167,7 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
 
     override fun setPauseWarningLead(minutes: Int) {
         dependencies.pauseWarningSettings.save(minutes)
+        dependencies.pauseWarningHandler.leadChanged()
         // Plans the warning for the next pause again with the new lead.
         dependencies.scheduleResync.resync()
         refresh()
