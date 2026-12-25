@@ -112,4 +112,12 @@
     <string name="shizuku_failed_message">Could not grant the permission. See Diagnostics for details.</string>
     <string name="shizuku_open_failed_message">Could not open Shizuku.</string>
     <string name="shizuku_grant_failed_result">Shizuku setup failed: %1$s</string>
+    <string name="create_profile_title">How to create a work profile</string>
+    <string name="create_profile_for_work">For work: your IT department sets it up, usually when you add your work account.</string>
+    <string name="create_profile_for_personal">For personal use: one of these free apps can create it.</string>
+    <string name="create_profile_haven_action">Haven (F-Droid)</string>
+    <string name="create_profile_shelter_action">Shelter (F-Droid)</string>
+    <string name="create_profile_island_action">Island (Google Play)</string>
+    <string name="create_profile_limit">A phone can have only one work profile.</string>
+    <string name="link_open_failed_message">Could not open the link.</string>
 </resources>

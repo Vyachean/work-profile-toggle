@@ -90,6 +90,9 @@ internal fun HomeScreen(
             if (state.primary == HomePrimaryState.SETUP_REQUIRED) {
                 PermissionCard(state.setup.shizuku, actions, modifier = cardWidth)
             }
+            if (state.primary == HomePrimaryState.NO_WORK_PROFILE) {
+                CreateProfileCard(actions, modifier = cardWidth)
+            }
             // A schedule is offered once setup is done; a saved one stays visible so its problems show.
             if (state.setup.ready || state.schedule.configured) {
                 ScheduleCard(state.schedule, actions, modifier = cardWidth)
@@ -267,6 +270,31 @@ private fun PermissionCard(
         }
     }
 }
+
+/** The app does not create profiles itself, so it points to what can. */
+@Composable
+private fun CreateProfileCard(actions: HomeScreenActions, modifier: Modifier = Modifier) {
+    SectionCard(modifier) {
+        Text(stringResource(R.string.create_profile_title), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.create_profile_for_work), style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.create_profile_for_personal), style = MaterialTheme.typography.bodyMedium)
+        // Most recently released first.
+        OutlinedButton(onClick = { actions.openLink(HAVEN_URL) }, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.create_profile_haven_action))
+        }
+        OutlinedButton(onClick = { actions.openLink(ISLAND_URL) }, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.create_profile_island_action))
+        }
+        OutlinedButton(onClick = { actions.openLink(SHELTER_URL) }, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.create_profile_shelter_action))
+        }
+        Text(stringResource(R.string.create_profile_limit), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+private const val HAVEN_URL = "https://f-droid.org/packages/io.github.kennethchoinfosec.haven/"
+private const val SHELTER_URL = "https://f-droid.org/packages/net.typeblog.shelter/"
+private const val ISLAND_URL = "https://play.google.com/store/apps/details?id=com.oasisfeng.island"
 
 @Composable
 internal fun SectionCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
