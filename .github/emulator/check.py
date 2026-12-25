@@ -133,6 +133,18 @@ def alarm_registered():
     return PACKAGE in shell("dumpsys alarm")
 
 
+def dump_state():
+    """Prints what explains a failure; run artifacts are not always at hand."""
+    for command in (
+        f"cat {PREFS}",
+        f"appops get {PACKAGE} SCHEDULE_EXACT_ALARM",
+        f"dumpsys alarm | grep -B2 -A4 {PACKAGE} | head -40",
+        "date",
+        "logcat -d -t 2000 | grep -iE 'workprofiletoggle|AndroidRuntime' | tail -30",
+    ):
+        print(f"$ {command}\n{shell(command, check=False)}", flush=True)
+
+
 def scenario(name, body):
     print(f"--- {name}", flush=True)
     try:
@@ -140,6 +152,7 @@ def scenario(name, body):
         results.append((name, "passed", ""))
     except Exception as error:  # report every scenario, not only the first failure
         traceback.print_exc()
+        dump_state()
         results.append((name, "FAILED", str(error).splitlines()[0]))
     screenshot(re.sub(r"\W+", "-", name.lower()))
 
@@ -149,7 +162,8 @@ def setup():
     user = int(re.search(r"id (\d+)", created).group(1))
     shell(f"am start-user -w {user}")
     adb("install", apk, timeout=300)
-    shell(f"appops set {PACKAGE} SCHEDULE_EXACT_ALARM allow")
+    # The alarm service reads the per-uid mode, so a per-package grant is not enough.
+    shell(f"appops set --uid {PACKAGE} SCHEDULE_EXACT_ALARM allow")
     unlock()
 
 
