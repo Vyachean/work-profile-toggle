@@ -44,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -54,7 +55,6 @@ import io.github.vyachean.workprofiletoggle.HomePrimaryState
 import io.github.vyachean.workprofiletoggle.HomeUiState
 import io.github.vyachean.workprofiletoggle.R
 import io.github.vyachean.workprofiletoggle.ShizukuAvailability
-import java.time.format.DateTimeFormatter
 import java.time.ZoneId
 import java.time.LocalDate
 import io.github.vyachean.workprofiletoggle.ScheduleStatus
@@ -382,6 +382,7 @@ private fun statusTitle(state: HomePrimaryState): String = stringResource(
 private fun scheduleStatusText(status: ScheduleStatus): String {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
+    val dayNames = stringArrayResource(R.array.schedule_day_names_until)
     val until = remember(status.until, configuration, context) {
         val local = status.until.withZoneSameInstant(ZoneId.systemDefault())
         val time = formatClockTime(context, local.hour, local.minute)
@@ -389,7 +390,7 @@ private fun scheduleStatusText(status: ScheduleStatus): String {
         if (local.toLocalDate() == LocalDate.now()) {
             time
         } else {
-            local.format(DateTimeFormatter.ofPattern("EEE", configuration.locales[0])) + ", " + time
+            dayNames[local.dayOfWeek.ordinal] + ", " + time
         }
     }
     val text = when (status.kind) {

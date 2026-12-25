@@ -152,3 +152,35 @@ fun HomeScreenPostponedPauseScreenshot() {
         state = HomeScreenScreenshotStates.postponedWithWarningsBlocked(),
     )
 }
+
+@PreviewTest
+@Preview(
+    name = "RuLargeFont",
+    showBackground = true,
+    device = "spec:width=360dp,height=1100dp,dpi=420,orientation=portrait",
+    apiLevel = 30,
+    locale = "ru",
+    fontScale = 2.0f,
+)
+@Composable
+fun HomeScreenRuLargeFontScreenshot() {
+    HomeScreenScreenshotFixture(
+        state = HomeScreenScreenshotStates.nightShift(),
+    )
+}
+
+@PreviewTest
+@Preview(
+    name = "DeNarrowLargeFont",
+    showBackground = true,
+    device = "spec:width=320dp,height=1000dp,dpi=420,orientation=portrait",
+    apiLevel = 30,
+    locale = "de",
+    fontScale = 1.5f,
+)
+@Composable
+fun HomeScreenDeNarrowLargeFontScreenshot() {
+    HomeScreenScreenshotFixture(
+        state = HomeScreenScreenshotStates.nightShift(),
+    )
+}

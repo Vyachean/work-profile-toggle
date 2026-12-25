@@ -67,6 +67,8 @@ internal data class HomeUiStateInput(
     val pausePostponement: PausePostponement? = null,
     val pauseWarningsAllowed: Boolean = true,
     val pauseWarningLeadMinutes: Int = PAUSE_WARNING_DEFAULT_LEAD,
+    /** Hours being edited that cannot be saved yet. */
+    val draft: WorkProfileSchedule? = null,
 )
 
 internal object HomeUiStateFactory {
@@ -101,7 +103,8 @@ internal object HomeUiStateFactory {
     }
 
     private fun scheduleState(input: HomeUiStateInput, now: ZonedDateTime): HomeScheduleUiState {
-        val configured = input.schedule != WorkProfileSchedule()
+        val shown = input.draft ?: input.schedule
+        val configured = input.schedule != WorkProfileSchedule() || input.draft != null
         val savedState = savedState(input.schedule, input.exactAlarmAccessState, configured)
         val paused = input.selectedProfileQuietMode
         var runtimeStatus = ScheduleRuntimeStatusSummary.from(
@@ -124,15 +127,23 @@ internal object HomeUiStateFactory {
         return HomeScheduleUiState(
             configured = configured,
             savedState = savedState,
-            pauseAt = input.schedule.pauseAt,
-            resumeAt = input.schedule.resumeAt,
-            activeDays = input.schedule.activeDays,
+            pauseAt = shown.pauseAt,
+            resumeAt = shown.resumeAt,
+            activeDays = shown.activeDays,
             exactAlarmAccessState = input.exactAlarmAccessState,
             runtimeStatus = runtimeStatus,
             // A failed change is not a choice somebody made; the card explains it instead.
             status = status.takeUnless { byHand && runtimeStatus?.issue != null },
             canCopyDiagnostics = configured,
-            editor = ScheduleEditorUiStateFactory.from(input.schedule),
+            // The switch belongs to the saved hours, the times offered to the ones on screen.
+            editor = ScheduleEditorUiStateFactory.from(input.schedule).let { editor ->
+                val offered = ScheduleEditorUiStateFactory.from(shown)
+                editor.copy(
+                    pauseInitialTime = offered.pauseInitialTime,
+                    resumeInitialTime = offered.resumeInitialTime,
+                    canClear = configured,
+                )
+            },
             pauseWarningsBlocked = input.schedule.enabled && !input.pauseWarningsAllowed &&
                 input.pauseWarningLeadMinutes != PAUSE_WARNING_OFF,
             pauseWarningLeadMinutes = input.pauseWarningLeadMinutes,

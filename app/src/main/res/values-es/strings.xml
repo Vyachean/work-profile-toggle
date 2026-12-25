@@ -77,7 +77,7 @@
     <string name="schedule_summary_incomplete">Indica el inicio, el fin y al menos un día.</string>
     <string name="schedule_summary_off">Desactivado</string>
     <string name="schedule_summary_blocked">Falta acceso a las alarmas</string>
-    <string name="pause_warning_channel">Aviso antes de una pausa</string>
+    <string name="pause_warning_channel">Avisar antes del fin</string>
     <string name="pause_warning_title">El perfil de trabajo se pausa a las %1$s</string>
     <string name="pause_warning_postpone">Aplazar 30 min</string>
     <string name="pause_warning_skip">Hoy no</string>
@@ -113,13 +113,7 @@
     <string name="section_expanded">Desplegado</string>
     <string name="section_collapsed">Contraído</string>
     <string-array name="schedule_day_initials">
-        <item>L</item>
-        <item>M</item>
-        <item>X</item>
-        <item>J</item>
-        <item>V</item>
-        <item>S</item>
-        <item>D</item>
+        <item>Lu</item><item>Ma</item><item>Mi</item><item>Ju</item><item>Vi</item><item>Sá</item><item>Do</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Lunes</item>
@@ -141,9 +135,18 @@
     <string name="work_hours_end_next_day">Fin, día siguiente</string>
     <string name="work_hours_outside">Fuera de este horario el perfil está en pausa.</string>
     <string name="status_working_until">En horario de trabajo hasta %1$s</string>
-    <string name="status_paused_until">En pausa hasta %1$s</string>
+    <string name="status_paused_until">Hasta %1$s</string>
     <string name="status_resumed_by_hand_until">Activado a mano hasta %1$s</string>
     <string name="status_paused_by_hand_until">Pausado a mano hasta %1$s</string>
     <string name="status_postponed_until">Pausa aplazada hasta %1$s</string>
     <string name="status_skipped_until">Hoy sin pausa. Activo hasta %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>Lunes</item>
+        <item>Martes</item>
+        <item>Miércoles</item>
+        <item>Jueves</item>
+        <item>Viernes</item>
+        <item>Sábado</item>
+        <item>Domingo</item>
+    </string-array>
 </resources>

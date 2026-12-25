@@ -77,7 +77,7 @@
     <string name="schedule_summary_incomplete">開始、終了と曜日を1つ以上設定してください。</string>
     <string name="schedule_summary_off">オフ</string>
     <string name="schedule_summary_blocked">アラームの権限待ち</string>
-    <string name="pause_warning_channel">一時停止の事前通知</string>
+    <string name="pause_warning_channel">終了前に通知</string>
     <string name="pause_warning_title">仕事用プロファイルは%1$sに一時停止します</string>
     <string name="pause_warning_postpone">30分延期</string>
     <string name="pause_warning_skip">今日はしない</string>
@@ -141,9 +141,18 @@
     <string name="work_hours_end_next_day">終了（翌日）</string>
     <string name="work_hours_outside">この時間外はプロファイルが一時停止します。</string>
     <string name="status_working_until">勤務時間は%1$sまで</string>
-    <string name="status_paused_until">%1$sまで一時停止</string>
+    <string name="status_paused_until">%1$sまで</string>
     <string name="status_resumed_by_hand_until">手動で再開中（%1$sまで）</string>
     <string name="status_paused_by_hand_until">手動で一時停止中（%1$sまで）</string>
     <string name="status_postponed_until">一時停止を%1$sに延期しました</string>
     <string name="status_skipped_until">今日は一時停止しません。%1$sまで有効</string>
+    <string-array name="schedule_day_names_until">
+        <item>月曜日</item>
+        <item>火曜日</item>
+        <item>水曜日</item>
+        <item>木曜日</item>
+        <item>金曜日</item>
+        <item>土曜日</item>
+        <item>日曜日</item>
+    </string-array>
 </resources>

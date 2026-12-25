@@ -77,7 +77,7 @@
     <string name="schedule_summary_incomplete">Đặt giờ bắt đầu, kết thúc và ít nhất một ngày.</string>
     <string name="schedule_summary_off">Tắt</string>
     <string name="schedule_summary_blocked">Đang chờ quyền chuông báo</string>
-    <string name="pause_warning_channel">Cảnh báo trước khi tạm dừng</string>
+    <string name="pause_warning_channel">Cảnh báo trước khi kết thúc</string>
     <string name="pause_warning_title">Hồ sơ công việc sẽ tạm dừng lúc %1$s</string>
     <string name="pause_warning_postpone">Hoãn 30 phút</string>
     <string name="pause_warning_skip">Bỏ qua hôm nay</string>
@@ -113,13 +113,7 @@
     <string name="section_expanded">Đã mở rộng</string>
     <string name="section_collapsed">Đã thu gọn</string>
     <string-array name="schedule_day_initials">
-        <item>T2</item>
-        <item>T3</item>
-        <item>T4</item>
-        <item>T5</item>
-        <item>T6</item>
-        <item>T7</item>
-        <item>CN</item>
+        <item>T2</item><item>T3</item><item>T4</item><item>T5</item><item>T6</item><item>T7</item><item>CN</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Thứ Hai</item>
@@ -141,9 +135,18 @@
     <string name="work_hours_end_next_day">Kết thúc, hôm sau</string>
     <string name="work_hours_outside">Ngoài giờ này hồ sơ được tạm dừng.</string>
     <string name="status_working_until">Giờ làm việc đến %1$s</string>
-    <string name="status_paused_until">Tạm dừng đến %1$s</string>
+    <string name="status_paused_until">Đến %1$s</string>
     <string name="status_resumed_by_hand_until">Đã bật lại thủ công đến %1$s</string>
     <string name="status_paused_by_hand_until">Đã tạm dừng thủ công đến %1$s</string>
     <string name="status_postponed_until">Đã hoãn tạm dừng đến %1$s</string>
     <string name="status_skipped_until">Hôm nay không tạm dừng. Bật đến %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>Thứ Hai</item>
+        <item>Thứ Ba</item>
+        <item>Thứ Tư</item>
+        <item>Thứ Năm</item>
+        <item>Thứ Sáu</item>
+        <item>Thứ Bảy</item>
+        <item>Chủ Nhật</item>
+    </string-array>
 </resources>

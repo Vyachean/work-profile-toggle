@@ -195,12 +195,13 @@ class PauseWarningTest {
     }
 
     @Test
-    fun movingThePauseLaterAppliesTheNewHoursAtOnce() {
+    fun movingThePauseLaterDoesNotTouchTheProfile() {
         handler(at(2, 17, 50)).postpone(at(2, 18, 0).toInstant())
 
         val handled = change(at(2, 18, 10), workDays.copy(pauseAt = ScheduleTime(hour = 20, minute = 0)))
 
-        assertEquals(1, handled)
+        // The new hours want the profile on, as the old ones did: a manual pause stays.
+        assertEquals(0, handled)
         assertNull(postponements.load())
     }
 
@@ -211,7 +212,7 @@ class PauseWarningTest {
         val before = change(at(2, 17, 55), workDays.copy(resumeAt = ScheduleTime(hour = 8, minute = 0)))
         val after = change(at(2, 20, 0), workDays.copy(resumeAt = ScheduleTime(hour = 7, minute = 0)))
 
-        assertEquals(2, before + after)
+        assertEquals(0, before + after)
         assertEquals(at(2, 18, 0).toInstant(), postponements.load()?.pauseAt)
         assertEquals(WorkProfileScheduleExpectedState.ACTIVE, ready(at(2, 20, 0)).expectedState)
     }
@@ -261,7 +262,8 @@ class PauseWarningTest {
     /** @return how often the boundary was applied at once. */
     private fun change(now: ZonedDateTime, schedule: WorkProfileSchedule): Int {
         var handled = 0
-        ScheduleChange(
+        val change = ScheduleChange(
+            keyValueStore = store,
             scheduleStore = schedules,
             postponementStore = postponements,
             replan = {
@@ -274,7 +276,9 @@ class PauseWarningTest {
                 }
             },
             clock = Clock.fixed(now.toInstant(), zone),
-        ).save(schedule)
+        )
+        change.edit { schedule }
+        change.applyPending()
         return handled
     }
 

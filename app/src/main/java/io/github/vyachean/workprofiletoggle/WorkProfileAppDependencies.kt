@@ -89,8 +89,12 @@ internal class WorkProfileAppDependencies(
         workProfileRepository = workProfileRepository,
         quietModeController = quietModeController,
         shortcutToken = shortcutToken,
-        // A profile resumed by hand may be due a warning that was not shown while it was paused.
-        onResumedByHand = { pauseWarningHandler.profileResumed() },
+        onChangedByHand = { paused ->
+            // What the last scheduled change failed to do no longer matters.
+            scheduleRuntimeResultStore.clearActionFailure()
+            // A profile resumed by hand may be due a warning that was not shown while it was paused.
+            if (!paused) pauseWarningHandler.profileResumed()
+        },
     )
 
     private val scheduleWorkProfileController: ScheduleWorkProfileController by lazy {
@@ -148,6 +152,7 @@ internal class WorkProfileAppDependencies(
 
     val scheduleChange: ScheduleChange by lazy {
         ScheduleChange(
+            keyValueStore = keyValueStore,
             scheduleStore = scheduleStore,
             postponementStore = pausePostponementStore,
             replan = { scheduleBoundaryPlanner.refresh() },

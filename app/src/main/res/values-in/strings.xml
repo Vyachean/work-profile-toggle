@@ -77,7 +77,7 @@
     <string name="schedule_summary_incomplete">Atur mulai, selesai, dan setidaknya satu hari.</string>
     <string name="schedule_summary_off">Nonaktif</string>
     <string name="schedule_summary_blocked">Menunggu akses alarm</string>
-    <string name="pause_warning_channel">Peringatan sebelum jeda</string>
+    <string name="pause_warning_channel">Peringatkan sebelum selesai</string>
     <string name="pause_warning_title">Profil kerja dijeda pukul %1$s</string>
     <string name="pause_warning_postpone">Tunda 30 menit</string>
     <string name="pause_warning_skip">Jangan hari ini</string>
@@ -113,13 +113,7 @@
     <string name="section_expanded">Diluaskan</string>
     <string name="section_collapsed">Diciutkan</string>
     <string-array name="schedule_day_initials">
-        <item>S</item>
-        <item>S</item>
-        <item>R</item>
-        <item>K</item>
-        <item>J</item>
-        <item>S</item>
-        <item>M</item>
+        <item>Sn</item><item>Sl</item><item>Rb</item><item>Km</item><item>Jm</item><item>Sb</item><item>Mg</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Senin</item>
@@ -141,9 +135,18 @@
     <string name="work_hours_end_next_day">Selesai, hari berikutnya</string>
     <string name="work_hours_outside">Di luar jam ini profil dijeda.</string>
     <string name="status_working_until">Jam kerja sampai %1$s</string>
-    <string name="status_paused_until">Dijeda sampai %1$s</string>
+    <string name="status_paused_until">Sampai %1$s</string>
     <string name="status_resumed_by_hand_until">Dilanjutkan manual sampai %1$s</string>
     <string name="status_paused_by_hand_until">Dijeda manual sampai %1$s</string>
     <string name="status_postponed_until">Jeda ditunda sampai %1$s</string>
     <string name="status_skipped_until">Hari ini tanpa jeda. Aktif sampai %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>Senin</item>
+        <item>Selasa</item>
+        <item>Rabu</item>
+        <item>Kamis</item>
+        <item>Jumat</item>
+        <item>Sabtu</item>
+        <item>Minggu</item>
+    </string-array>
 </resources>

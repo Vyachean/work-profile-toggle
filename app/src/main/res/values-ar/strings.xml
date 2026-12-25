@@ -77,7 +77,7 @@
     <string name="schedule_summary_incomplete">حدّد البداية والنهاية ويومًا واحدًا على الأقل.</string>
     <string name="schedule_summary_off">متوقف</string>
     <string name="schedule_summary_blocked">في انتظار إذن المنبّهات</string>
-    <string name="pause_warning_channel">تنبيه قبل الإيقاف المؤقت</string>
+    <string name="pause_warning_channel">التنبيه قبل النهاية</string>
     <string name="pause_warning_title">سيتوقف ملف العمل مؤقتًا في %1$s</string>
     <string name="pause_warning_postpone">تأجيل 30 دقيقة</string>
     <string name="pause_warning_skip">ليس اليوم</string>
@@ -141,9 +141,18 @@
     <string name="work_hours_end_next_day">النهاية، اليوم التالي</string>
     <string name="work_hours_outside">خارج هذه الساعات يكون ملف العمل متوقفًا مؤقتًا.</string>
     <string name="status_working_until">ساعات العمل حتى %1$s</string>
-    <string name="status_paused_until">متوقف مؤقتًا حتى %1$s</string>
+    <string name="status_paused_until">متوقف حتى %1$s</string>
     <string name="status_resumed_by_hand_until">شُغّل يدويًا حتى %1$s</string>
     <string name="status_paused_by_hand_until">أُوقف يدويًا حتى %1$s</string>
     <string name="status_postponed_until">أُجّل الإيقاف حتى %1$s</string>
     <string name="status_skipped_until">لا إيقاف اليوم. يعمل حتى %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>الاثنين</item>
+        <item>الثلاثاء</item>
+        <item>الأربعاء</item>
+        <item>الخميس</item>
+        <item>الجمعة</item>
+        <item>السبت</item>
+        <item>الأحد</item>
+    </string-array>
 </resources>

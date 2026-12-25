@@ -77,7 +77,7 @@
     <string name="schedule_summary_incomplete">Indiquez le début, la fin et au moins un jour.</string>
     <string name="schedule_summary_off">Désactivé</string>
     <string name="schedule_summary_blocked">Accès aux alarmes requis</string>
-    <string name="pause_warning_channel">Alerte avant une pause</string>
+    <string name="pause_warning_channel">Prévenir avant la fin</string>
     <string name="pause_warning_title">Le profil professionnel sera mis en pause à %1$s</string>
     <string name="pause_warning_postpone">Reporter de 30 min</string>
     <string name="pause_warning_skip">Pas aujourd\'hui</string>
@@ -113,13 +113,7 @@
     <string name="section_expanded">Développé</string>
     <string name="section_collapsed">Réduit</string>
     <string-array name="schedule_day_initials">
-        <item>L</item>
-        <item>M</item>
-        <item>M</item>
-        <item>J</item>
-        <item>V</item>
-        <item>S</item>
-        <item>D</item>
+        <item>Lu</item><item>Ma</item><item>Me</item><item>Je</item><item>Ve</item><item>Sa</item><item>Di</item>
     </string-array>
     <string-array name="schedule_day_names">
         <item>Lundi</item>
@@ -141,9 +135,18 @@
     <string name="work_hours_end_next_day">Fin, le lendemain</string>
     <string name="work_hours_outside">En dehors de ces heures, le profil est en pause.</string>
     <string name="status_working_until">Heures de travail jusqu\'à %1$s</string>
-    <string name="status_paused_until">En pause jusqu\'à %1$s</string>
+    <string name="status_paused_until">Jusqu\'à %1$s</string>
     <string name="status_resumed_by_hand_until">Réactivé à la main jusqu\'à %1$s</string>
     <string name="status_paused_by_hand_until">Mis en pause à la main jusqu\'à %1$s</string>
     <string name="status_postponed_until">Pause reportée à %1$s</string>
     <string name="status_skipped_until">Pas de pause aujourd\'hui. Actif jusqu\'à %1$s</string>
+    <string-array name="schedule_day_names_until">
+        <item>Lundi</item>
+        <item>Mardi</item>
+        <item>Mercredi</item>
+        <item>Jeudi</item>
+        <item>Vendredi</item>
+        <item>Samedi</item>
+        <item>Dimanche</item>
+    </string-array>
 </resources>

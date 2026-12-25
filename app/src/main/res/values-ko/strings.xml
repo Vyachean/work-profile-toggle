@@ -77,7 +77,7 @@
     <string name="schedule_summary_incomplete">시작, 종료, 요일 하나 이상을 설정하세요.</string>
     <string name="schedule_summary_off">꺼짐</string>
     <string name="schedule_summary_blocked">알람 권한 대기 중</string>
-    <string name="pause_warning_channel">일시중지 전 알림</string>
+    <string name="pause_warning_channel">종료 전에 알림</string>
     <string name="pause_warning_title">직장 프로필이 %1$s에 일시중지됩니다</string>
     <string name="pause_warning_postpone">30분 미루기</string>
     <string name="pause_warning_skip">오늘은 안 함</string>
@@ -141,9 +141,18 @@
     <string name="work_hours_end_next_day">종료(다음 날)</string>
     <string name="work_hours_outside">이 시간 외에는 프로필이 일시중지됩니다.</string>
     <string name="status_working_until">%1$s까지 근무 시간</string>
-    <string name="status_paused_until">%1$s까지 일시중지</string>
+    <string name="status_paused_until">%1$s까지</string>
     <string name="status_resumed_by_hand_until">%1$s까지 직접 다시 시작함</string>
     <string name="status_paused_by_hand_until">%1$s까지 직접 일시중지함</string>
     <string name="status_postponed_until">일시중지를 %1$s(으)로 미룸</string>
     <string name="status_skipped_until">오늘은 일시중지 안 함. %1$s까지 사용</string>
+    <string-array name="schedule_day_names_until">
+        <item>월요일</item>
+        <item>화요일</item>
+        <item>수요일</item>
+        <item>목요일</item>
+        <item>금요일</item>
+        <item>토요일</item>
+        <item>일요일</item>
+    </string-array>
 </resources>

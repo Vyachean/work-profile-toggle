@@ -11,7 +11,9 @@ internal class ScheduleBoundaryRuntimeHandler(
     private val clock: Clock,
     private val postponementStore: PausePostponementStore,
 ) : ScheduleBoundaryHandler {
-    override fun handleBoundary() {
+    override fun handleBoundary() = synchronized(SCHEDULE_LOCK) { applySchedule() }
+
+    private fun applySchedule() {
         val triggerTime = ZonedDateTime.now(clock)
         when (val calculation = WorkProfileScheduleCalculator.evaluate(scheduleStore.load(), triggerTime, postponementStore.load())) {
             is WorkProfileScheduleCalculation.Ready -> handleReadyBoundary(

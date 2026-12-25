@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -55,6 +56,8 @@ import io.github.vyachean.workprofiletoggle.ScheduleExactAlarmAccessState
 import io.github.vyachean.workprofiletoggle.ScheduleRuntimeIssue
 import io.github.vyachean.workprofiletoggle.ScheduleTime
 import java.util.Calendar
+
+private const val STACKED_FONT_SCALE = 1.3f
 
 private enum class ScheduleDialog { NONE, RESUME_TIME, PAUSE_TIME, WARNING, CLEAR }
 
@@ -168,28 +171,41 @@ internal fun ScheduleCard(
 private fun WorkHours(start: ScheduleTime?, end: ScheduleTime?, onStartClick: () -> Unit, onEndClick: () -> Unit) {
     val nextDay = start != null && end != null &&
         end.hour * 60 + end.minute < start.hour * 60 + start.minute
+    // Large text does not fit two times side by side, so they go one under the other.
+    val stacked = LocalDensity.current.fontScale >= STACKED_FONT_SCALE
+    val startSide: @Composable (Modifier) -> Unit = { modifier ->
+        TimeSide(stringResource(R.string.work_hours_start), start, onStartClick, Alignment.Start, modifier)
+    }
+    val endSide: @Composable (Modifier) -> Unit = { modifier ->
+        TimeSide(
+            label = stringResource(if (nextDay) R.string.work_hours_end_next_day else R.string.work_hours_end),
+            time = end,
+            onClick = onEndClick,
+            alignment = if (stacked) Alignment.Start else Alignment.End,
+            modifier = modifier,
+        )
+    }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerHighest,
         shape = MaterialTheme.shapes.large,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        // A label may wrap in some languages; both sides then take the taller height.
-        Row(modifier = Modifier.height(IntrinsicSize.Max), verticalAlignment = Alignment.CenterVertically) {
-            TimeSide(
-                label = stringResource(R.string.work_hours_start),
-                time = start,
-                onClick = onStartClick,
-                alignment = Alignment.Start,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-            )
-            Text("–", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            TimeSide(
-                label = stringResource(if (nextDay) R.string.work_hours_end_next_day else R.string.work_hours_end),
-                time = end,
-                onClick = onEndClick,
-                alignment = Alignment.End,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-            )
+        if (stacked) {
+            Column {
+                startSide(Modifier.fillMaxWidth())
+                endSide(Modifier.fillMaxWidth())
+            }
+        } else {
+            // A label may wrap in some languages; both sides then take the taller height.
+            Row(modifier = Modifier.height(IntrinsicSize.Max), verticalAlignment = Alignment.CenterVertically) {
+                startSide(Modifier.weight(1f).fillMaxHeight())
+                Text(
+                    "–",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                endSide(Modifier.weight(1f).fillMaxHeight())
+            }
         }
     }
 }
@@ -273,10 +289,14 @@ private fun DayChips(selected: Set<ScheduleDay>, onChange: (Set<ScheduleDay>) ->
                         .semantics { contentDescription = names[index] },
                 ) {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text(
+                        // Two letters shrink to fit the circle when the text is set large.
+                        BasicText(
                             text = initials[index],
-                            style = MaterialTheme.typography.labelLarge,
-                            modifier = Modifier.clearAndSetSemantics {},
+                            modifier = Modifier.padding(horizontal = 2.dp).clearAndSetSemantics {},
+                            style = MaterialTheme.typography.labelLarge.copy(color = LocalContentColor.current),
+                            maxLines = 1,
+                            softWrap = false,
+                            autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
                         )
                     }
                 }

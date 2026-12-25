@@ -77,7 +77,7 @@
     <string name="schedule_summary_incomplete">শুরু, শেষ ও অন্তত একটি দিন দিন।</string>
     <string name="schedule_summary_off">বন্ধ</string>
     <string name="schedule_summary_blocked">অ্যালার্মের অনুমতির অপেক্ষায়</string>
-    <string name="pause_warning_channel">বিরতির আগে সতর্কবার্তা</string>
+    <string name="pause_warning_channel">শেষের আগে সতর্ক করুন</string>
     <string name="pause_warning_title">অফিস প্রোফাইল %1$s-এ থামবে</string>
     <string name="pause_warning_postpone">30 মিনিট পিছান</string>
     <string name="pause_warning_skip">আজ নয়</string>
@@ -141,9 +141,18 @@
     <string name="work_hours_end_next_day">শেষ, পরের দিন</string>
     <string name="work_hours_outside">এই সময়ের বাইরে প্রোফাইল থামানো থাকে।</string>
     <string name="status_working_until">কাজের সময় %1$s পর্যন্ত</string>
-    <string name="status_paused_until">%1$s পর্যন্ত থামানো</string>
+    <string name="status_paused_until">%1$s পর্যন্ত</string>
     <string name="status_resumed_by_hand_until">হাতে চালু, %1$s পর্যন্ত</string>
     <string name="status_paused_by_hand_until">হাতে থামানো, %1$s পর্যন্ত</string>
     <string name="status_postponed_until">বিরতি পিছানো হয়েছে: %1$s</string>
     <string name="status_skipped_until">আজ বিরতি নেই। %1$s পর্যন্ত চালু</string>
+    <string-array name="schedule_day_names_until">
+        <item>সোমবার</item>
+        <item>মঙ্গলবার</item>
+        <item>বুধবার</item>
+        <item>বৃহস্পতিবার</item>
+        <item>শুক্রবার</item>
+        <item>শনিবার</item>
+        <item>রবিবার</item>
+    </string-array>
 </resources>
