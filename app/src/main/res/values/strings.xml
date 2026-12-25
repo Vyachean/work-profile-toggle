@@ -115,7 +115,7 @@
     <string name="create_profile_title">How to create a work profile</string>
     <string name="create_profile_for_work">For work: your IT department sets it up, usually when you add your work account.</string>
     <string name="create_profile_for_personal">For personal use: one of these free apps can create it.</string>
-    <string name="create_profile_haven_action">Haven (F-Droid)</string>
+    <string name="create_profile_haven_action">Haven (GitHub)</string>
     <string name="create_profile_shelter_action">Shelter (F-Droid)</string>
     <string name="create_profile_island_action">Island (Google Play)</string>
     <string name="create_profile_limit">A phone can have only one work profile.</string>

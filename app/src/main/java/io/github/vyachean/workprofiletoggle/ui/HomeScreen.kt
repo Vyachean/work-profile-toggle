@@ -292,7 +292,7 @@ private fun CreateProfileCard(actions: HomeScreenActions, modifier: Modifier = M
     }
 }
 
-private const val HAVEN_URL = "https://f-droid.org/packages/io.github.kennethchoinfosec.haven/"
+private const val HAVEN_URL = "https://github.com/Kenneth-Cho-InfoSec/Haven/releases/latest"
 private const val SHELTER_URL = "https://f-droid.org/packages/net.typeblog.shelter/"
 private const val ISLAND_URL = "https://play.google.com/store/apps/details?id=com.oasisfeng.island"
 
