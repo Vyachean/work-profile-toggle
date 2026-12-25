@@ -72,14 +72,15 @@ internal class PauseWarningHandler(
     fun postpone(pauseAt: Instant) = move(pauseAt, skipped = false) { pauseAt.plus(PAUSE_POSTPONE_STEP) }
 
     /**
-     * Keeps the profile on until [SKIP_DAY_END] after the day of the planned pause, and for at
+     * Keeps the profile on until [SKIP_DAY_END] after the day of the planned pause (a pause planned up to
+     * that time belongs to the previous day), and for at
      * least one postpone step. The calculator drops the pause if a resume comes first.
      */
     fun skipToday(pauseAt: Instant) = move(pauseAt, skipped = true) { plannedPauseAt ->
         val zone = clock.zone
         val planned = plannedPauseAt.atZone(zone)
         val day = planned.toLocalDate().let {
-            if (planned.toLocalTime() < SKIP_DAY_END) it.minusDays(1) else it
+            if (planned.toLocalTime() <= SKIP_DAY_END) it.minusDays(1) else it
         }
         maxOf(day.plusDays(1).atTime(SKIP_DAY_END).atZone(zone).toInstant(), pauseAt.plus(PAUSE_POSTPONE_STEP))
     }

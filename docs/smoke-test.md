@@ -68,7 +68,7 @@ For a fresh install, install without `-r` and complete profile selection and per
    ```
 
 5. Confirm that Setup reports the permission as missing.
-6. Use **Copy command** and confirm that the clipboard contains:
+6. Use **Copy command** (open **Or from a computer** first on Android 11 and newer) and confirm that the clipboard contains:
 
    ```sh
    adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE

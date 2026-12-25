@@ -136,11 +136,11 @@ When the app regains control after reboot, app update, a time or timezone change
 - if the planned boundary time has passed, or the expected state differs from the one planned, the selected profile is reconciled immediately and the next boundary is planned;
 - otherwise the alarm for the same boundary is registered again and the last boundary result is kept.
 
-A force stop cancels alarms until the app is opened or the device restarts. Saving or enabling a schedule does not change the profile until the next boundary.
+A force stop cancels alarms until the app is opened or the device restarts. Saving or enabling a schedule does not change the profile until the next boundary, except for a pause that was postponed and then edited away (see [Warning and postponing](#warning-and-postponing)).
 
 An unexpected error while reconciling is recorded as a runtime exception and does not stop planning of the next boundary.
 
-Scheduled resume never shows the unlock screen. Pause and Resume started by the user, including shortcuts, let Android ask to unlock the work profile.
+On Android 11 and newer, scheduled resume never shows the unlock screen. Pause and Resume started by the user, including shortcuts, let Android ask to unlock the work profile.
 
 ## Manual override behavior
 
@@ -161,9 +161,9 @@ Postponing from the warning is the only way to override a future boundary. See [
 Ten minutes before a scheduled pause the app shows a notification with two actions:
 
 - **Postpone 30 min** moves this pause 30 minutes later. It can be used again on the next warning.
-- **Not today** keeps the profile on until 04:00 after the day of the pause, a pause planned before 04:00 counting for the previous day, and for at least 30 minutes. It is then paused without a warning, or stays on if a scheduled resume comes first.
+- **Not today** keeps the profile on until 04:00 after the day of the pause, a pause planned at or before 04:00 counting for the previous day, and for at least 30 minutes. It is then paused without a warning, or stays on if a scheduled resume comes first.
 
-The saved schedule does not change. The moved pause is stored next to it, so it survives a reboot, an app update and resynchronization, and it is shown in the Schedule card. A pause moved to or past the next resume is dropped. Changing, turning off or clearing the schedule discards it. If the schedule is changed and stays on after the planned time of the postponed pause, the new schedule is applied at once. A time zone change that moves the planned pause off the schedule discards it too.
+The saved schedule does not change. The moved pause is stored next to it, so it survives a reboot, an app update and resynchronization, and it is shown in the Schedule card. A pause moved to or past the next resume is dropped. Turning off or clearing the schedule discards it. An edit that keeps the planned pause keeps it too; any other edit discards it, and if the planned time has passed and the new schedule wants the profile paused, it is paused at once. A time zone change that moves the planned pause off the schedule discards it too.
 
 A swiped warning is not shown again for the same pause.
 

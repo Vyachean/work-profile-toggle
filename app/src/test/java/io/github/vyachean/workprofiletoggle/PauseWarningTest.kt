@@ -131,23 +131,64 @@ class PauseWarningTest {
     }
 
     @Test
-    fun editingTheScheduleDuringAPostponementAppliesTheHeldBackPause() {
+    fun changingThePauseDuringAPostponementAppliesAPauseThatIsNowDue() {
         handler(at(2, 17, 50)).postpone(at(2, 18, 0).toInstant())
 
-        val handled = change(at(2, 18, 10), workDays.copy(resumeAt = ScheduleTime(hour = 8, minute = 0)))
+        val handled = change(at(2, 18, 10), workDays.copy(pauseAt = ScheduleTime(hour = 17, minute = 0)))
 
         assertEquals(1, handled)
         assertNull(postponements.load())
     }
 
     @Test
-    fun editingTheScheduleBeforeThePlannedPauseOnlyReplans() {
+    fun movingThePauseLaterDoesNotTouchTheProfile() {
         handler(at(2, 17, 50)).postpone(at(2, 18, 0).toInstant())
 
-        val handled = change(at(2, 17, 55), workDays.copy(resumeAt = ScheduleTime(hour = 8, minute = 0)))
+        // The new schedule wants the profile on, which must not undo a manual pause.
+        val handled = change(at(2, 18, 10), workDays.copy(pauseAt = ScheduleTime(hour = 20, minute = 0)))
 
         assertEquals(0, handled)
         assertNull(postponements.load())
+    }
+
+    @Test
+    fun anEditThatKeepsThePauseKeepsThePostponement() {
+        handler(at(2, 17, 50)).skipToday(at(2, 18, 0).toInstant())
+
+        val before = change(at(2, 17, 55), workDays.copy(resumeAt = ScheduleTime(hour = 8, minute = 0)))
+        val after = change(at(2, 20, 0), workDays.copy(resumeAt = ScheduleTime(hour = 7, minute = 0)))
+
+        assertEquals(0, before + after)
+        assertEquals(at(2, 18, 0).toInstant(), postponements.load()?.pauseAt)
+        assertEquals(WorkProfileScheduleExpectedState.ACTIVE, ready(at(2, 20, 0)).expectedState)
+    }
+
+    @Test
+    fun aPostponedPauseInTheSkippedSpringHourStaysValid() {
+        val berlin = ZoneId.of("Europe/Berlin")
+        schedules.save(
+            workDays.copy(
+                pauseAt = ScheduleTime(hour = 2, minute = 30),
+                resumeAt = ScheduleTime(hour = 22, minute = 0),
+                activeDays = setOf(ScheduleDay.SATURDAY),
+            ),
+        )
+        // 2026-03-29 has no 02:30 in Berlin, so the pause is planned for 03:30.
+        val pauseAt = ZonedDateTime.of(2026, 3, 29, 2, 30, 0, 0, berlin)
+        postponements.save(
+            PausePostponement(pauseAt.toInstant(), pauseAt.plusMinutes(30).toInstant(), skipped = false),
+        )
+
+        assertEquals(WorkProfileScheduleExpectedState.ACTIVE, ready(pauseAt.plusMinutes(10)).expectedState)
+    }
+
+    @Test
+    fun skippingAFourOClockPauseCountsForThePreviousDay() {
+        schedules.save(workDays.copy(pauseAt = ScheduleTime(hour = 4, minute = 0)))
+
+        handler(at(3, 3, 55)).skipToday(at(3, 4, 0).toInstant())
+
+        assertEquals(at(3, 4, 30).toInstant(), postponements.load()?.until)
     }
 
     @Test

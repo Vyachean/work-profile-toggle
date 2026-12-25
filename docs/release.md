@@ -4,6 +4,10 @@ Signed APKs are published by the `Release` GitHub Actions workflow.
 
 Publishing a GitHub Release and validating that release on a real device are separate states. A successfully published APK remains a release candidate until the smoke test is completed and recorded.
 
+## Test APK before a release
+
+Run the `Test APK` workflow from `main` to get an APK signed with the release key without tagging or publishing anything. It installs over a published release, so it also checks the upgrade. The APK is a run artifact kept for 7 days; in a public repository any signed-in GitHub user can download it.
+
 ## Preferred release path
 
 1. Configure release signing repository secrets (see [Release APK signing](#release-apk-signing)).

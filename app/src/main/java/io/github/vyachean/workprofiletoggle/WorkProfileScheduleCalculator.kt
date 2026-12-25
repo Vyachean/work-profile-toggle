@@ -62,7 +62,8 @@ internal object WorkProfileScheduleCalculator {
             }
             // A changed time zone can leave the postponed instant off the schedule. The pause
             // then applies as scheduled, so a paused profile is never resumed by it.
-            pauseAt.toLocalTime() != workEnd -> return scheduled
+            pauseAt.toLocalDate().atTime(workEnd).atZone(now.zone).toInstant() != postponement.pauseAt ->
+                return scheduled
             now.isBefore(nextResume.at) -> WorkProfileScheduleExpectedState.ACTIVE
             else -> return scheduled
         }

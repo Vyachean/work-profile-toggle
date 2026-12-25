@@ -71,6 +71,10 @@ class MainActivity : ComponentActivity() {
             override fun openShizuku() {
                 if (!openShizukuApp()) viewModel.onShizukuUnavailable()
             }
+
+            override fun openLink(url: String) {
+                if (!open(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) viewModel.onLinkUnavailable()
+            }
         }
         setContent {
             WorkProfileToggleTheme {
@@ -112,12 +116,14 @@ class MainActivity : ComponentActivity() {
     private fun openShizukuApp(): Boolean {
         val intent = packageManager.getLaunchIntentForPackage(SHIZUKU_PACKAGE)
             ?: Intent(Intent.ACTION_VIEW, Uri.parse(SHIZUKU_DOWNLOAD_URL))
-        return try {
-            startActivity(intent)
-            true
-        } catch (_: ActivityNotFoundException) {
-            false
-        }
+        return open(intent)
+    }
+
+    private fun open(intent: Intent): Boolean = try {
+        startActivity(intent)
+        true
+    } catch (_: ActivityNotFoundException) {
+        false
     }
 
     override fun onStart() {

@@ -12,6 +12,7 @@ internal object NoOpHomeScreenActions : HomeScreenActions {
     override fun copySetupText() = Unit
     override fun grantWithShizuku() = Unit
     override fun openShizuku() = Unit
+    override fun openLink(url: String) = Unit
     override fun setPauseTime(time: ScheduleTime) = Unit
     override fun setResumeTime(time: ScheduleTime) = Unit
     override fun setActiveDays(days: Set<ScheduleDay>) = Unit

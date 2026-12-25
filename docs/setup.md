@@ -1,162 +1,92 @@
 # Setup guide
 
-This guide covers installation, required Android access, profile selection, scheduling, shortcuts, and common setup failures.
+How to install Work Profile Toggle, give it the permission it needs, set up a schedule and fix common problems.
 
-Work Profile Toggle requires Android 9 (API 28) or newer.
+You need Android 9 or newer and a work profile that already exists on the phone.
 
-## Install a signed release APK
+> These instructions describe the next release. Version 0.1.5 looks different and cannot use Shizuku: give it the permission from a computer.
 
-Download `work-profile-toggle-vX.Y.Z.apk` from the matching GitHub Release, replacing `X.Y.Z` with the required version.
+## 1. Install
 
-Install for the first time:
+**With Obtainium (recommended).** [Obtainium](https://github.com/ImranR98/Obtainium) installs the app from GitHub and tells you when a new version is out. Add `https://github.com/Vyachean/work-profile-toggle` in Obtainium.
 
-```sh
-adb install work-profile-toggle-vX.Y.Z.apk
-```
+**By hand.** Download `work-profile-toggle-vX.Y.Z.apk` from [Releases](https://github.com/Vyachean/work-profile-toggle/releases) and open it on the phone. Android may ask you to allow installs from your browser or file manager. From a computer you can use `adb install -r work-profile-toggle-vX.Y.Z.apk`.
 
-Update an existing release install:
+## 2. Give the permission
 
-```sh
-adb install -r work-profile-toggle-vX.Y.Z.apk
-```
+Android only lets an app pause and resume a work profile after you give it a protected permission, `MODIFY_QUIET_MODE`. You do this once. Choose one way.
 
-A published APK is not considered validated until the real-device [release smoke test](smoke-test.md) is completed.
+### On the phone, with Shizuku
 
-## Install a development APK
+[Shizuku](https://shizuku.rikka.app/) 11 or newer lets an app do this without root.
 
-Download the `work-profile-toggle-debug-apk` artifact from a successful GitHub Actions run on `main`, then extract `app-debug.apk`.
+1. Install and start Shizuku. On Android 11 or newer it can start through wireless debugging, without a computer.
+2. Open Work Profile Toggle and find **On this phone, with Shizuku** on the **Grant permission** card.
+3. Tap **Grant with Shizuku**. If Shizuku is not installed or not running, the app first shows **Get Shizuku** or **Open Shizuku**.
+4. Allow access in the Shizuku prompt.
 
-Install for the first time:
+Shizuku has to be started again after a phone restart. The permission you granted stays.
 
-```sh
-adb install app-debug.apk
-```
+### From a computer
 
-Update an existing development install:
+1. Install [ADB](https://developer.android.com/tools/adb) on the computer.
+2. Turn on [USB debugging](https://developer.android.com/studio/debug/dev-options) on the phone and connect it.
+3. Run the command. The app shows it too, with a **Copy command** button, under **Or from a computer**. That section is already open on Android 10 and older.
 
-```sh
-adb install -r app-debug.apk
-```
+   ```sh
+   adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE
+   ```
 
-Release and development APKs use different signing certificates. If Android reports `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, uninstall the existing package once, then install the required build:
+4. Return to the app and tap **Check again**.
 
-```sh
-adb uninstall io.github.vyachean.workprofiletoggle
-adb install app-debug.apk
-```
+## 3. Choose the work profile
 
-Uninstalling clears the selected profile, saved schedule, permission grant, and app diagnostics.
+If the phone has one work profile, the app may select it for you. If it has several, tap **Choose profile**, or **Change profile** to switch later. You can now pause and resume it with the button on the main screen.
 
-## Select a work profile
+## 4. Set up the schedule
 
-Open the app and select the existing work profile that it should control.
+1. Tap **Resume at** and set when work starts.
+2. Tap **Pause at** and set when work ends.
+3. Tap the day letters to switch days on or off.
+4. Turn on the switch on the **Schedule** card.
+5. If the card shows **Allow alarms**, tap it and allow access. Without it the schedule does not run.
 
-- If one switchable profile is available, the app may select it automatically.
-- If several switchable profiles are available, use **Choose profile**, or **Change profile** once one is selected.
-- The Android owner profile is intentionally excluded because quiet mode cannot be applied to it.
+The work profile is active inside these hours and paused outside them. If work ends after midnight, pick the day on which it starts: resume at 22:00 and pause at 06:00 on Monday means Monday evening to Tuesday morning.
 
-The selected profile is persisted across app restarts and updates that keep app data.
+Turning the schedule on changes nothing until the next **Resume at** or **Pause at** time. You can still pause or resume by hand. The next scheduled change brings the profile back in line with the schedule.
 
-## Grant work-profile control permission
+## Shortcuts
 
-Work-profile pause and resume require the protected Android permission `android.permission.MODIFY_QUIET_MODE`.
+**Launcher.** Long-press the app icon to get **Pause**, **Resume** and **Toggle**, if your launcher supports shortcuts.
 
-When the permission is missing, the app shows the required command with a **Copy command** button. Run it from a trusted computer with ADB:
+**MacroDroid and other automation apps.** Add an action that launches an Android shortcut, choose Work Profile Toggle, then pick the profile and action.
 
-```sh
-adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE
-```
+Shortcuts made with version 0.1.5 or older no longer work. Create them again. Launcher shortcuts update by themselves.
 
-Verify that the permission is granted:
+## Troubleshooting
+
+**The permission command or Shizuku fails.** Some manufacturers need an extra developer option. On Xiaomi (MIUI) turn on **USB debugging (Security settings)**. Some phones do not allow this permission at all.
+
+**The app still says setup is required.** Tap **Check again**. To check from a computer, run the line below and look for `granted=true`:
 
 ```sh
 adb shell "dumpsys package io.github.vyachean.workprofiletoggle | grep MODIFY_QUIET_MODE"
 ```
 
-The output should show `granted=true` for `android.permission.MODIFY_QUIET_MODE`.
+**The work profile does not resume on schedule.** Android may require you to unlock it. On Android 11 and newer a scheduled resume does not prompt you, so resume it from the app and unlock.
 
-Return to the app and tap **Check again**.
+**The schedule runs late or not at all.** Check that the **Schedule** card does not ask you to **Allow alarms**.
 
-To revoke the permission:
+**Android refuses to install an update.** The installed copy was signed with a different key, usually because it is a development build. Uninstall it, then install the release. This clears the selected profile, schedule and permission.
+
+**Something else.** Tap the information button at the top to open **Diagnostics**. For a schedule problem, tap **Copy schedule diagnostics** and attach the text to a [bug report](https://github.com/Vyachean/work-profile-toggle/issues/new/choose). It leaves out profile names and identifiers.
+
+## Remove the permission
 
 ```sh
 adb shell pm revoke io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE
 ```
 
-## Expected behavior after permission setup
+## Development builds
 
-After setup succeeds:
-
-- the app can discover associated work-profile handles;
-- the app can read the selected work-profile state;
-- manual pause and resume actions should work when Android accepts the requested change;
-- the schedule runtime can apply the expected work-profile state at schedule boundaries.
-
-## Known permission failure modes
-
-- `SecurityException: Can't modify quiet mode, caller is neither foreground default launcher nor has MANAGE_USERS/MODIFY_QUIET_MODE permission` means the permission is missing or was not accepted by the device.
-- `pm grant` can fail on some devices or ROMs because `MODIFY_QUIET_MODE` is a protected permission.
-- Some OEM Android distributions require additional developer options for privileged ADB operations. Xiaomi and MIUI devices may require enabling `USB Debugging (Security Settings)`.
-- Resuming a profile can return `false` when Android requires profile credentials or refuses the request.
-
-## Configure the schedule
-
-The Schedule card uses these user-facing settings:
-
-- **Resume time** — when the work profile should become active;
-- **Pause time** — when the work profile should become paused;
-- **Active days** — days on which the active work interval begins.
-
-Tap a time to change it and tap a day letter to switch it on or off. When both times and at least one day are set, the switch on the Schedule card turns the schedule on.
-
-The intended state is:
-
-```text
-inside configured work hours  -> work profile active
-outside configured work hours -> work profile paused
-```
-
-For an overnight interval, the selected active day is the day on which the active interval begins. For example, Monday resume at 22:00 and pause at 06:00 means active from Monday 22:00 until Tuesday 06:00.
-
-Manual pause and resume actions remain available. The next schedule boundary reconciles the selected profile back to the state expected by the enabled schedule.
-
-## Exact alarm access
-
-Automatic scheduling uses Android exact alarms so boundaries are applied close to the configured time. On Android 12 and newer, Android may require explicit Alarms & reminders access.
-
-When access is missing, the Schedule card says so and shows an **Allow alarms** button. Grant access, then return to Work Profile Toggle. The app refreshes schedule planning after returning from settings and when Android broadcasts exact-alarm access changes.
-
-An enabled schedule with missing exact-alarm access is shown as blocked and no exact boundary alarm is scheduled.
-
-## Diagnostics
-
-The Home screen keeps technical information on the Diagnostics screen, opened with the information button in the top bar.
-
-Diagnostics includes:
-
-- the last manual action result;
-- profile discovery and raw profile details;
-- launcher shortcut status;
-- advanced per-profile Pause, Resume, and Toggle actions.
-
-Configured schedules also provide **Copy schedule diagnostics**. The copied payload is intended for troubleshooting and excludes profile names, serial numbers, and user handles.
-
-## Launcher shortcuts
-
-Supported launchers can show dynamic shortcuts through the app icon context menu. The app creates actions for switchable profiles only:
-
-- Pause work profile.
-- Resume work profile.
-- Toggle work profile.
-
-Dynamic launcher shortcuts run through a no-display action activity and are intended to switch the profile without bringing Work Profile Toggle to the foreground.
-
-## MacroDroid and automation apps
-
-Some automation apps do not show Android dynamic launcher shortcuts. For compatibility, the app also exposes a legacy `ACTION_CREATE_SHORTCUT` picker.
-
-In MacroDroid, add an action that launches an Android shortcut, choose Work Profile Toggle, then select the required profile/action pair.
-
-Picker-created shortcuts run through a no-display action activity.
-
-Shortcuts created by version 0.1.5 or older carry no secret and are rejected with a message. Create them again in the automation app. Launcher shortcuts are updated automatically. If a shortcut created by an older app version opens the main UI, recreate it.
+Testers can use the `work-profile-toggle-debug-apk` artifact from a successful GitHub Actions run on `main`. It is signed with a different key from releases, so uninstall one before installing the other. A published release is not considered validated until the [release smoke test](smoke-test.md) is completed on a real device.

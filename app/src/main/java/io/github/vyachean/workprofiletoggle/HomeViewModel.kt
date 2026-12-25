@@ -144,6 +144,14 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
         error("openShizuku must be handled by the activity")
     }
 
+    override fun openLink(url: String) {
+        error("openLink must be handled by the activity")
+    }
+
+    fun onLinkUnavailable() {
+        message = HomeMessage(R.string.link_open_failed_message)
+    }
+
     fun onShizukuUnavailable() {
         message = HomeMessage(R.string.shizuku_open_failed_message)
     }
