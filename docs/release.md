@@ -14,7 +14,7 @@ Run the `Test APK` workflow from `main` to get an APK signed with the release ke
 2. Merge implementation work only after exact-head CI passes and relevant review feedback is resolved.
 3. Increase both `versionName` and `versionCode` in `app/build.gradle.kts` for every new release APK.
 4. Update README, roadmap, setup, runtime, and smoke-test documentation when the release changes user-visible behavior or validation scope.
-5. Merge the version change to `main`.
+5. Write the notes users will read in `docs/release-notes/v<versionName>.md`, and merge them with the version change to `main`. Without that file the release lists the merged pull requests.
 6. Let the `Create release tag` workflow create `v<versionName>` and dispatch the `Release` workflow.
 7. Confirm that the release workflow builds the tagged commit, verifies the signing certificate, and publishes `work-profile-toggle-v<version>.apk`.
 8. Install or update the signed APK on a real device.

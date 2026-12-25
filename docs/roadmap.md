@@ -186,28 +186,14 @@ Remaining work:
 
 Goal: produce a version that is safe to install and straightforward to validate.
 
-Current candidate: **0.1.5**.
+Current candidate: **0.2.0**.
 
-Prepared:
+Checked before release:
 
-- Compose runtime migration merged after green exact-head CI;
-- no unresolved review threads in the implementation and release PRs;
-- final migration diff reviewed for lost runtime behavior;
-- documentation audited against current code and workflows;
-- `versionName` increased to 0.1.5 and `versionCode` increased to 6;
-- tag `v0.1.5` exists.
+- CI on `main`;
+- manual Pause and Resume, scheduled Pause and Resume, and schedule recovery after a restart on Android 11 and 14 emulators with a work profile.
 
-Still required before recording 0.1.5 as validated:
-
-- confirm the signed GitHub Release APK asset was published from tag `v0.1.5`;
-- install or update from 0.1.4;
-- confirm selected profile and schedule persistence;
-- validate the Compose Home screen in light, dark, compact, and increased-font configurations;
-- run manual Pause, Resume, and advanced Toggle;
-- validate same-day and overnight schedule behavior;
-- confirm the next scheduled Pause and Resume;
-- verify exact-alarm recovery, time/timezone rescheduling, reboot recovery, shortcuts, and Diagnostics privacy;
-- record the device, Android/OEM version, install path, and result.
+Not checked on a physical device: the owner decided to release without that step. Use [Release smoke test](smoke-test.md) to record a device check.
 
 ## Known follow-ups
 
