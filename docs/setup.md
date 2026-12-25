@@ -19,7 +19,13 @@ The app controls a work profile but does not create one. Android normally allows
 
 ## 2. Give the permission
 
-Android only lets an app pause and resume a work profile after you give it a protected permission, `MODIFY_QUIET_MODE`. You do this once. Choose one way.
+To pause and resume a work profile the app needs one permission, `MODIFY_QUIET_MODE`. You give it once.
+
+- **Why there is no Allow button.** Android gives this permission to system apps, not to apps you install. The exception is a grant through ADB, the developer connection to a computer.
+- **What it allows.** Pausing and resuming your work profile. It gives no access to your apps, files or messages.
+- **What Shizuku is for.** [Shizuku](https://shizuku.rikka.app/) is a free separate app that can run commands as a computer connected over ADB can, so you need no computer. Work Profile Toggle uses it for one command, which grants this permission. After that you can stop or uninstall Shizuku: the permission stays.
+
+Choose one way.
 
 ### On the phone, with Shizuku
 
@@ -62,10 +68,12 @@ Turning the schedule on changes nothing until the next **Resume at** or **Pause 
 
 ## Warning before a pause
 
-Ten minutes before a scheduled pause, a notification offers:
+Before a scheduled pause, a notification offers:
 
 - **Postpone 30 min:** pause later. You can postpone again at the next warning.
 - **Not today:** keep the profile on until 04:00 the next day, unless a scheduled resume comes first. For a pause planned between midnight and 04:00, it holds until 04:00 the same morning, and always for at least 30 minutes.
+
+The warning comes 10 minutes ahead. To change that or turn it off, tap **Warning before a pause** on the **Schedule** card and choose 5, 10, 15 or 30 minutes, or **Don’t warn**.
 
 Your saved schedule does not change. On Android 13 and newer, allow notifications when the app asks, or tap **Allow notifications** on the **Schedule** card. Without them the profile pauses on schedule. Power saving can delay the warning.
 

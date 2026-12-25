@@ -53,6 +53,13 @@ class MainActivity : ComponentActivity() {
                 viewModel.setScheduleEnabled(enabled)
             }
 
+            override fun setPauseWarningLead(minutes: Int) {
+                viewModel.setPauseWarningLead(minutes)
+                if (viewModel.pauseWarningOn && needsNotificationPermission()) {
+                    notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            }
+
             override fun allowPauseWarnings() {
                 if (needsNotificationPermission()) {
                     openSettingsIfRefused = true
@@ -93,7 +100,8 @@ class MainActivity : ComponentActivity() {
     private fun askWhenScheduleStarts(change: () -> Unit) {
         val wasEnabled = viewModel.scheduleEnabled
         change()
-        if (!wasEnabled && viewModel.scheduleEnabled && needsNotificationPermission()) {
+        val started = !wasEnabled && viewModel.scheduleEnabled
+        if (started && viewModel.pauseWarningOn && needsNotificationPermission()) {
             notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }

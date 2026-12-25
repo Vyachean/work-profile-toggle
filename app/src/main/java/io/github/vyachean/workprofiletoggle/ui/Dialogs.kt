@@ -1,6 +1,8 @@
 package io.github.vyachean.workprofiletoggle.ui
 
+import android.app.TimePickerDialog
 import android.text.format.DateFormat
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,13 +12,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimeInput
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -24,36 +26,66 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.vyachean.workprofiletoggle.HomeProfileOption
+import io.github.vyachean.workprofiletoggle.PAUSE_WARNING_LEAD_OPTIONS
+import io.github.vyachean.workprofiletoggle.PAUSE_WARNING_OFF
 import io.github.vyachean.workprofiletoggle.R
 import io.github.vyachean.workprofiletoggle.ScheduleTime
 
-/** Keyboard time input fits small screens and large fonts, where the clock dial does not. */
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * Android's own time picker: the clock dial with a switch to typing, in the system's colors and
+ * the phone's 12 or 24 hour format. It costs the APK nothing.
+ */
 @Composable
-internal fun TimePickerDialog(
+internal fun SystemTimePicker(
     title: String,
     initialTime: ScheduleTime,
     onConfirm: (ScheduleTime) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val state = rememberTimePickerState(
-        initialHour = initialTime.hour,
-        initialMinute = initialTime.minute,
-        is24Hour = DateFormat.is24HourFormat(LocalContext.current),
+    val context = LocalContext.current
+    val theme = if (isSystemInDarkTheme()) {
+        android.R.style.Theme_DeviceDefault_Dialog_Alert
+    } else {
+        android.R.style.Theme_DeviceDefault_Light_Dialog_Alert
+    }
+    val currentOnConfirm by rememberUpdatedState(onConfirm)
+    val currentOnDismiss by rememberUpdatedState(onDismiss)
+    DisposableEffect(context, theme) {
+        val dialog = TimePickerDialog(
+            context,
+            theme,
+            { _, hour, minute -> currentOnConfirm(ScheduleTime(hour, minute)) },
+            initialTime.hour,
+            initialTime.minute,
+            DateFormat.is24HourFormat(context),
+        )
+        dialog.setTitle(title)
+        dialog.setOnDismissListener { currentOnDismiss() }
+        dialog.show()
+        onDispose {
+            // Closed by the screen going away, not by the user: keep it open for the next one.
+            dialog.setOnDismissListener(null)
+            dialog.dismiss()
+        }
+    }
+}
+
+@Composable
+internal fun PauseWarningDialog(selected: Int, onSelect: (Int) -> Unit, onDismiss: () -> Unit) {
+    ChoiceDialog(
+        title = stringResource(R.string.pause_warning_channel),
+        options = (listOf(PAUSE_WARNING_OFF) + PAUSE_WARNING_LEAD_OPTIONS).map { it to pauseWarningLeadText(it) },
+        selected = selected,
+        onSelect = onSelect,
+        onDismiss = onDismiss,
     )
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = { TimeInput(state = state) },
-        confirmButton = {
-            TextButton(onClick = { onConfirm(ScheduleTime(state.hour, state.minute)) }) {
-                Text(stringResource(R.string.schedule_save))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
-        },
-    )
+}
+
+@Composable
+internal fun pauseWarningLeadText(minutes: Int): String = if (minutes == PAUSE_WARNING_OFF) {
+    stringResource(R.string.pause_warning_off)
+} else {
+    stringResource(R.string.pause_warning_lead, minutes)
 }
 
 @Composable
@@ -63,23 +95,41 @@ internal fun ProfilePickerDialog(
     onSelect: (Long) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    ChoiceDialog(
+        title = stringResource(R.string.home_screen_choose_work_profile_title),
+        options = options.map { it.serialNumber to it.label },
+        selected = options.firstOrNull { it.label == selectedLabel }?.serialNumber,
+        onSelect = onSelect,
+        onDismiss = onDismiss,
+    )
+}
+
+/** A dialog that closes as soon as one of the options is picked. */
+@Composable
+private fun <T> ChoiceDialog(
+    title: String,
+    options: List<Pair<T, String>>,
+    selected: T?,
+    onSelect: (T) -> Unit,
+    onDismiss: () -> Unit,
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.home_screen_choose_work_profile_title)) },
+        title = { Text(title) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                options.forEach { option ->
-                    val selected = option.label == selectedLabel
+                options.forEach { (value, label) ->
+                    val checked = value == selected
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .selectable(selected = selected, role = Role.RadioButton) { onSelect(option.serialNumber) }
+                            .selectable(selected = checked, role = Role.RadioButton) { onSelect(value) }
                             .padding(vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        RadioButton(selected = selected, onClick = null)
-                        Text(option.label)
+                        RadioButton(selected = checked, onClick = null)
+                        Text(label)
                     }
                 }
             }

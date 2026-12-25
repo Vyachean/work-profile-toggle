@@ -11,14 +11,13 @@
     <string name="schedule_time_not_set">Non impostata</string>
     <string name="schedule_set_pause_time">Ora di pausa</string>
     <string name="schedule_set_resume_time">Ora di ripresa</string>
-    <string name="schedule_save">Salva</string>
     <string name="diagnostics_title">Diagnostica</string>
     <string name="adb_setup_description">Esegui questo comando da un computer con ADB:</string>
     <string name="shortcut_enable_short_label">Pausa: %1$s</string>
-    <string name="shortcut_disable_short_label">Attiva: %1$s</string>
+    <string name="shortcut_disable_short_label">Riprendi: %1$s</string>
     <string name="shortcut_toggle_short_label">Attiva/pausa: %1$s</string>
     <string name="shortcut_enable_long_label">Metti in pausa il profilo di lavoro: %1$s</string>
-    <string name="shortcut_disable_long_label">Riattiva il profilo di lavoro: %1$s</string>
+    <string name="shortcut_disable_long_label">Riprendi il profilo di lavoro: %1$s</string>
     <string name="shortcut_toggle_long_label">Cambia stato al profilo di lavoro: %1$s</string>
     <string name="legacy_shortcut_picker_title">Scegli l\'azione della scorciatoia</string>
     <string name="legacy_shortcut_picker_description">Seleziona profilo e azione per creare una scorciatoia Android classica per app di automazione.</string>
@@ -32,12 +31,12 @@
     <string name="profile_serial_diagnostic_label">Profilo con errore del numero seriale</string>
     <string name="profile_serial_invalid">numero seriale non valido -1</string>
     <string name="operation_enable_quiet_mode">pausa del profilo di lavoro</string>
-    <string name="operation_disable_quiet_mode">riattivazione del profilo di lavoro</string>
+    <string name="operation_disable_quiet_mode">ripresa del profilo di lavoro</string>
     <string name="operation_toggle_quiet_mode">cambio del profilo di lavoro</string>
     <string name="operation_returned">L\'operazione \"%1$s\" per %2$s ha restituito %3$s alle %4$s.</string>
     <string name="operation_failed">Operazione \"%1$s\" non riuscita con %2$s: %3$s</string>
     <string name="home_screen_pause_action">Metti in pausa</string>
-    <string name="home_screen_resume_action">Riattiva</string>
+    <string name="home_screen_resume_action">Riprendi</string>
     <string name="home_screen_choose_profile_action">Scegli profilo</string>
     <string name="home_screen_clear_schedule_action">Cancella programmazione</string>
     <string name="home_screen_no_work_profile_title">Nessun profilo di lavoro</string>
@@ -64,7 +63,7 @@
     <string name="home_screen_issue_runtime_exception">L\'ultimo cambio programmato non è riuscito. Vedi Diagnostica.</string>
     <string name="shortcut_outdated">Questa scorciatoia è obsoleta. Creala di nuovo da Work Profile Toggle.</string>
     <string name="action_failed_message">Impossibile cambiare il profilo di lavoro. Vedi Diagnostica.</string>
-    <string name="action_resume_pending_message">Se Android lo chiede, sblocca il profilo di lavoro per completare la riattivazione.</string>
+    <string name="action_resume_pending_message">Se Android lo chiede, sblocca il profilo di lavoro per completare la ripresa.</string>
     <string name="action_pause_rejected_message">Android non ha messo in pausa il profilo di lavoro.</string>
     <string name="permission_card_title">Concedi l\'autorizzazione</string>
     <string name="copy_command">Copia comando</string>
@@ -74,7 +73,7 @@
     <string name="change_profile">Cambia profilo</string>
     <string name="toggle_action">Attiva/pausa</string>
     <string name="profile_details">Identificativo: %1$s\nSeriale: %2$s\nModalità silenziosa: %3$s</string>
-    <string name="schedule_resume_label">Riprendi alle</string>
+    <string name="schedule_resume_label">Ripresa alle</string>
     <string name="schedule_pause_label">Pausa alle</string>
     <string name="schedule_switch_description">Usa la programmazione</string>
     <string name="schedule_allow_alarms">Consenti sveglie</string>
@@ -95,7 +94,7 @@
     <string name="pause_warning_allow">Consenti notifiche</string>
     <string name="clear_schedule_title">Cancellare la programmazione?</string>
     <string name="clear_schedule_description">Orari e giorni verranno rimossi. Il profilo di lavoro resta com\'è.</string>
-    <string name="permission_description">Android consente a questa app di mettere in pausa il profilo di lavoro solo dopo un\'autorizzazione concessa una volta.</string>
+    <string name="permission_description">Per mettere in pausa il profilo di lavoro, l\'app ha bisogno di un\'autorizzazione. Android non ha un pulsante Consenti per questa, quindi la concedi tu, una volta sola.</string>
     <string name="shizuku_setup_title">Su questo telefono, con Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku è un\'app separata che può concedere l\'autorizzazione senza computer da Android 11 in poi.</string>
     <string name="shizuku_not_running_description">Avvia Shizuku, poi torna qui.</string>
@@ -140,4 +139,10 @@
         <item>Sabato</item>
         <item>Domenica</item>
     </string-array>
+    <string name="pause_warning_lead">%1$d min prima</string>
+    <string name="pause_warning_off">Non avvisare</string>
+    <string name="permission_details_title">Che autorizzazione è?</string>
+    <string name="permission_details_what">Si chiama MODIFY_QUIET_MODE e permette all\'app di mettere in pausa e riprendere il profilo di lavoro. Android la dà alle app di sistema, non a quelle che installi.</string>
+    <string name="permission_details_limits">Non dà accesso alle tue app, ai file o ai messaggi.</string>
+    <string name="permission_details_shizuku">Shizuku è un\'app gratuita separata che può eseguire comandi come un computer collegato con ADB. Questa app la usa per un solo comando, che concede l\'autorizzazione. Dopo puoi arrestare o disinstallare Shizuku: l\'autorizzazione rimane.</string>
 </resources>

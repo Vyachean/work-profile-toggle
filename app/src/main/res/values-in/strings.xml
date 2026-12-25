@@ -11,7 +11,6 @@
     <string name="schedule_time_not_set">Belum diatur</string>
     <string name="schedule_set_pause_time">Atur waktu jeda</string>
     <string name="schedule_set_resume_time">Atur waktu lanjut</string>
-    <string name="schedule_save">Simpan</string>
     <string name="diagnostics_title">Diagnostik</string>
     <string name="adb_setup_description">Jalankan perintah ini dari komputer dengan ADB:</string>
     <string name="shortcut_enable_short_label">Jeda: %1$s</string>
@@ -95,7 +94,7 @@
     <string name="pause_warning_allow">Izinkan notifikasi</string>
     <string name="clear_schedule_title">Hapus jadwal?</string>
     <string name="clear_schedule_description">Waktu dan hari akan dihapus. Profil kerja tetap seperti sekarang.</string>
-    <string name="permission_description">Android hanya mengizinkan aplikasi ini menjeda profil kerja setelah izin diberikan satu kali.</string>
+    <string name="permission_description">Untuk menjeda profil kerja, aplikasi memerlukan satu izin. Android tidak punya tombol Izinkan untuk izin ini, jadi Anda memberikannya sendiri, sekali saja.</string>
     <string name="shizuku_setup_title">Di ponsel ini, dengan Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku adalah aplikasi terpisah yang bisa memberikan izin tanpa komputer di Android 11 dan yang lebih baru.</string>
     <string name="shizuku_not_running_description">Jalankan Shizuku, lalu kembali ke sini.</string>
@@ -140,4 +139,10 @@
         <item>Sabtu</item>
         <item>Minggu</item>
     </string-array>
+    <string name="pause_warning_lead">%1$d menit sebelumnya</string>
+    <string name="pause_warning_off">Jangan peringatkan</string>
+    <string name="permission_details_title">Izin apa ini?</string>
+    <string name="permission_details_what">Namanya MODIFY_QUIET_MODE dan memungkinkan aplikasi menjeda serta melanjutkan profil kerja. Android memberikannya ke aplikasi sistem, bukan ke aplikasi yang Anda pasang.</string>
+    <string name="permission_details_limits">Izin ini tidak memberi akses ke aplikasi, file, atau pesan Anda.</string>
+    <string name="permission_details_shizuku">Shizuku adalah aplikasi gratis terpisah yang dapat menjalankan perintah seperti komputer yang terhubung lewat ADB. Aplikasi ini memakainya untuk satu perintah yang memberikan izin. Setelah itu Anda dapat menghentikan atau menghapus Shizuku: izinnya tetap ada.</string>
 </resources>

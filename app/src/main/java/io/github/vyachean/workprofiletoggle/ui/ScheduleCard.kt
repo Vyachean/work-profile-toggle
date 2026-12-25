@@ -56,7 +56,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Calendar
 
-private enum class ScheduleDialog { NONE, RESUME_TIME, PAUSE_TIME, CLEAR }
+private enum class ScheduleDialog { NONE, RESUME_TIME, PAUSE_TIME, WARNING, CLEAR }
 
 @Composable
 internal fun ScheduleCard(
@@ -104,6 +104,8 @@ internal fun ScheduleCard(
 
         DayChips(selected = schedule.activeDays, onChange = actions::setActiveDays)
 
+        WarningRow(schedule.pauseWarningLeadMinutes, onClick = { dialog = ScheduleDialog.WARNING })
+
         ScheduleProblem(schedule, actions)
 
         if (schedule.pauseWarningsBlocked) {
@@ -126,7 +128,7 @@ internal fun ScheduleCard(
 
     when (dialog) {
         ScheduleDialog.NONE -> Unit
-        ScheduleDialog.RESUME_TIME -> TimePickerDialog(
+        ScheduleDialog.RESUME_TIME -> SystemTimePicker(
             title = stringResource(R.string.schedule_set_resume_time),
             initialTime = schedule.editor.resumeInitialTime,
             onConfirm = {
@@ -135,12 +137,20 @@ internal fun ScheduleCard(
             },
             onDismiss = { dialog = ScheduleDialog.NONE },
         )
-        ScheduleDialog.PAUSE_TIME -> TimePickerDialog(
+        ScheduleDialog.PAUSE_TIME -> SystemTimePicker(
             title = stringResource(R.string.schedule_set_pause_time),
             initialTime = schedule.editor.pauseInitialTime,
             onConfirm = {
                 dialog = ScheduleDialog.NONE
                 actions.setPauseTime(it)
+            },
+            onDismiss = { dialog = ScheduleDialog.NONE },
+        )
+        ScheduleDialog.WARNING -> PauseWarningDialog(
+            selected = schedule.pauseWarningLeadMinutes,
+            onSelect = {
+                dialog = ScheduleDialog.NONE
+                actions.setPauseWarningLead(it)
             },
             onDismiss = { dialog = ScheduleDialog.NONE },
         )
@@ -173,6 +183,25 @@ private fun TimeTile(label: String, time: ScheduleTime?, onClick: () -> Unit, mo
                 maxLines = 1,
                 autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 24.sp),
             )
+        }
+    }
+}
+
+@Composable
+private fun WarningRow(leadMinutes: Int, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        shape = MaterialTheme.shapes.large,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp)) {
+            Text(
+                stringResource(R.string.pause_warning_channel),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(pauseWarningLeadText(leadMinutes), style = MaterialTheme.typography.titleMedium)
         }
     }
 }

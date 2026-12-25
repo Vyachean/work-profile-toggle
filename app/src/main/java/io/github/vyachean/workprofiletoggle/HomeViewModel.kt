@@ -83,6 +83,7 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
                 scheduleRuntimeResult = dependencies.scheduleRuntimeResultStore.load(),
                 pausePostponement = dependencies.pausePostponementStore.load(),
                 pauseWarningsAllowed = pauseWarningsAllowed(app),
+                pauseWarningLeadMinutes = dependencies.pauseWarningSettings.leadMinutes(),
                 profileOptions = selection.availableProfiles.map {
                     HomeProfileOption(it.profile.identifier.serialNumber, it.profile.label)
                 },
@@ -164,8 +165,18 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
 
     override fun setScheduleEnabled(enabled: Boolean) = updateSchedule { it.copy(enabled = enabled) }
 
+    override fun setPauseWarningLead(minutes: Int) {
+        dependencies.pauseWarningSettings.save(minutes)
+        // Plans the warning for the next pause again with the new lead.
+        dependencies.scheduleResync.resync()
+        refresh()
+    }
+
     val scheduleEnabled: Boolean
         get() = dependencies.scheduleStore.load().enabled
+
+    val pauseWarningOn: Boolean
+        get() = dependencies.pauseWarningSettings.leadMinutes() != PAUSE_WARNING_OFF
 
     override fun allowPauseWarnings() {
         // Asking for a permission needs an activity; MainActivity overrides this.

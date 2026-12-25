@@ -11,7 +11,6 @@
     <string name="schedule_time_not_set">未設定</string>
     <string name="schedule_set_pause_time">一時停止する時刻</string>
     <string name="schedule_set_resume_time">再開する時刻</string>
-    <string name="schedule_save">保存</string>
     <string name="diagnostics_title">診断</string>
     <string name="adb_setup_description">ADBが使えるパソコンで次のコマンドを実行してください:</string>
     <string name="shortcut_enable_short_label">一時停止: %1$s</string>
@@ -95,7 +94,7 @@
     <string name="pause_warning_allow">通知を許可</string>
     <string name="clear_schedule_title">スケジュールを消去しますか?</string>
     <string name="clear_schedule_description">時刻と曜日が削除されます。仕事用プロファイルは現在の状態のままです。</string>
-    <string name="permission_description">このアプリが仕事用プロファイルを一時停止するには、Androidで一度だけ権限を付与する必要があります。</string>
+    <string name="permission_description">仕事用プロファイルを一時停止するには、権限が1つ必要です。Androidにはこの権限の「許可」ボタンがないため、ご自身で一度だけ付与します。</string>
     <string name="shizuku_setup_title">この端末でShizukuを使う</string>
     <string name="shizuku_not_installed_description">Shizukuは別のアプリで、Android 11以降ならパソコンなしで権限を付与できます。</string>
     <string name="shizuku_not_running_description">Shizukuを起動してから戻ってください。</string>
@@ -140,4 +139,10 @@
         <item>土曜日</item>
         <item>日曜日</item>
     </string-array>
+    <string name="pause_warning_lead">%1$d分前</string>
+    <string name="pause_warning_off">通知しない</string>
+    <string name="permission_details_title">この権限とは？</string>
+    <string name="permission_details_what">MODIFY_QUIET_MODEという権限で、アプリが仕事用プロファイルの一時停止と再開をできるようになります。Androidはこれをシステムアプリに与え、インストールしたアプリには与えません。</string>
+    <string name="permission_details_limits">アプリ、ファイル、メッセージにはアクセスできません。</string>
+    <string name="permission_details_shizuku">Shizukuは別の無料アプリで、ADBで接続したパソコンと同じようにコマンドを実行できます。このアプリは権限を付与するコマンド1つにだけ使います。その後はShizukuを停止・削除しても権限は残ります。</string>
 </resources>

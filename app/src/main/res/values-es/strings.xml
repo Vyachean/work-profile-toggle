@@ -11,7 +11,6 @@
     <string name="schedule_time_not_set">Sin definir</string>
     <string name="schedule_set_pause_time">Hora de pausa</string>
     <string name="schedule_set_resume_time">Hora de activación</string>
-    <string name="schedule_save">Guardar</string>
     <string name="diagnostics_title">Diagnóstico</string>
     <string name="adb_setup_description">Ejecuta este comando desde un ordenador con ADB:</string>
     <string name="shortcut_enable_short_label">Pausar: %1$s</string>
@@ -95,7 +94,7 @@
     <string name="pause_warning_allow">Permitir notificaciones</string>
     <string name="clear_schedule_title">¿Borrar el horario?</string>
     <string name="clear_schedule_description">Se borrarán las horas y los días. El perfil de trabajo se queda como está.</string>
-    <string name="permission_description">Android solo permite que esta aplicación pause el perfil de trabajo tras conceder un permiso una vez.</string>
+    <string name="permission_description">Para pausar tu perfil de trabajo, la app necesita un permiso. Android no tiene un botón Permitir para él, así que lo concedes tú, una sola vez.</string>
     <string name="shizuku_setup_title">En este teléfono, con Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku es otra aplicación que puede conceder el permiso sin ordenador en Android 11 y posteriores.</string>
     <string name="shizuku_not_running_description">Inicia Shizuku y vuelve aquí.</string>
@@ -140,4 +139,10 @@
         <item>Sábado</item>
         <item>Domingo</item>
     </string-array>
+    <string name="pause_warning_lead">%1$d min antes</string>
+    <string name="pause_warning_off">No avisar</string>
+    <string name="permission_details_title">¿Qué permiso es?</string>
+    <string name="permission_details_what">Se llama MODIFY_QUIET_MODE y permite a la app pausar y activar tu perfil de trabajo. Android se lo da a las apps del sistema, no a las que instalas.</string>
+    <string name="permission_details_limits">No da acceso a tus apps, archivos ni mensajes.</string>
+    <string name="permission_details_shizuku">Shizuku es una app gratuita aparte que puede ejecutar comandos como un ordenador conectado por ADB. Esta app la usa para un solo comando, que concede el permiso. Después puedes detener o desinstalar Shizuku: el permiso se mantiene.</string>
 </resources>

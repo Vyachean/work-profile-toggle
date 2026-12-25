@@ -2,6 +2,7 @@ package io.github.vyachean.workprofiletoggle.ui
 
 import android.os.Build
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -227,6 +228,7 @@ private fun PermissionCard(
     SectionCard(modifier) {
         Text(stringResource(R.string.permission_card_title), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.permission_description), style = MaterialTheme.typography.bodyMedium)
+        PermissionDetails()
         Text(stringResource(R.string.shizuku_setup_title), style = MaterialTheme.typography.titleMedium)
         Text(
             stringResource(
@@ -284,23 +286,39 @@ private const val HAVEN_URL = "https://github.com/Kenneth-Cho-InfoSec/Haven/rele
 private const val SHELTER_URL = "https://f-droid.org/packages/net.typeblog.shelter/"
 private const val ISLAND_URL = "https://play.google.com/store/apps/details?id=com.oasisfeng.island"
 
-/** The ADB path. It stays folded away unless Shizuku cannot work without a computer anyway. */
+/** What is being granted and why, for those who want to know before granting it. */
 @Composable
-private fun ComputerSetup(actions: HomeScreenActions) {
-    // Before Android 11 Shizuku itself has to be started from a computer.
-    var expanded by rememberSaveable { mutableStateOf(Build.VERSION.SDK_INT < Build.VERSION_CODES.R) }
-    val stateText = stringResource(if (expanded) R.string.section_expanded else R.string.section_collapsed)
+private fun PermissionDetails() {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    SectionToggle(R.string.permission_details_title, expanded) { expanded = !expanded }
+    if (!expanded) return
 
+    Text(stringResource(R.string.permission_details_what), style = MaterialTheme.typography.bodyMedium)
+    Text(stringResource(R.string.permission_details_limits), style = MaterialTheme.typography.bodyMedium)
+    Text(stringResource(R.string.permission_details_shizuku), style = MaterialTheme.typography.bodyMedium)
+}
+
+@Composable
+private fun SectionToggle(@StringRes title: Int, expanded: Boolean, onClick: () -> Unit) {
+    val stateText = stringResource(if (expanded) R.string.section_expanded else R.string.section_collapsed)
     TextButton(
-        onClick = { expanded = !expanded },
+        onClick = onClick,
         modifier = Modifier.fillMaxWidth().semantics { stateDescription = stateText },
     ) {
-        Text(stringResource(R.string.adb_setup_title), modifier = Modifier.weight(1f))
+        Text(stringResource(title), modifier = Modifier.weight(1f))
         Icon(
             painter = painterResource(if (expanded) R.drawable.ic_expand_less else R.drawable.ic_expand_more),
             contentDescription = null,
         )
     }
+}
+
+/** The ADB path. It stays folded away unless Shizuku cannot work without a computer anyway. */
+@Composable
+private fun ComputerSetup(actions: HomeScreenActions) {
+    // Before Android 11 Shizuku itself has to be started from a computer.
+    var expanded by rememberSaveable { mutableStateOf(Build.VERSION.SDK_INT < Build.VERSION_CODES.R) }
+    SectionToggle(R.string.adb_setup_title, expanded) { expanded = !expanded }
     if (!expanded) return
 
     Text(stringResource(R.string.adb_setup_description), style = MaterialTheme.typography.bodyMedium)
