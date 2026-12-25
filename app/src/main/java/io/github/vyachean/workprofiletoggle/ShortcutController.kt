@@ -10,6 +10,7 @@ import java.util.Locale
 internal class ShortcutController(
     private val context: Context,
     private val shortcutManager: ShortcutManager?,
+    private val shortcutToken: ShortcutToken,
 ) {
     private var lastShortcutSignature: List<ShortcutDescriptor>? = null
 
@@ -70,6 +71,7 @@ internal class ShortcutController(
         return Intent(context, QuietModeActionActivity::class.java).apply {
             this.action = action.intentAction
             putExtra(EXTRA_PROFILE_SERIAL, serialNumber)
+            putExtra(EXTRA_SHORTCUT_TOKEN, shortcutToken.value())
             flags = Intent.FLAG_ACTIVITY_NO_ANIMATION
         }
     }

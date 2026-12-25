@@ -42,7 +42,19 @@ internal class ScheduleBoundaryRuntimeHandler(
         triggerTime: ZonedDateTime,
         calculation: WorkProfileScheduleCalculation.Ready,
     ) {
-        val reconciliation = workProfileReconciler.reconcile(calculation.expectedState)
+        // The next alarm must be planned even when reconciliation fails unexpectedly,
+        // otherwise the schedule silently stops.
+        val reconciliation = try {
+            workProfileReconciler.reconcile(calculation.expectedState)
+        } catch (exception: Exception) {
+            ScheduleWorkProfileReconciliation(
+                selectedProfileStatus = ScheduleRuntimeProfileStatus.NOT_CHECKED,
+                requestedAction = ScheduleRuntimeRequestedAction.NONE,
+                actionResult = ScheduleRuntimeActionResult.FAILED,
+                finalStateConfirmed = false,
+                failureCategory = ScheduleRuntimeFailureCategory.RUNTIME_EXCEPTION,
+            )
+        }
         val planResult = refreshBoundaryPlan()
         runtimeResultStore.save(
             ScheduleRuntimeResult(

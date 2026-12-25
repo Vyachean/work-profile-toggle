@@ -6,11 +6,16 @@ import android.os.UserHandle
 internal class WorkProfileActionDispatcher(
     private val workProfileRepository: WorkProfileRepository,
     private val quietModeController: QuietModeController,
+    private val shortcutToken: ShortcutToken,
 ) {
     fun dispatchShortcut(intent: Intent): WorkProfileActionResult {
         val requestedAction = QuietModeAction.fromIntentAction(intent.action)
             ?: return WorkProfileActionResult.Ignored
         intent.action = null
+
+        if (!shortcutToken.matches(intent.getStringExtra(EXTRA_SHORTCUT_TOKEN))) {
+            return WorkProfileActionResult.UntrustedShortcut
+        }
 
         val serialNumber = if (intent.hasExtra(EXTRA_PROFILE_SERIAL)) {
             intent.getLongExtra(EXTRA_PROFILE_SERIAL, INVALID_SERIAL_NUMBER)
@@ -21,10 +26,14 @@ internal class WorkProfileActionDispatcher(
         val userHandle = workProfileRepository.findUserHandle(serialNumber)
             ?: return WorkProfileActionResult.UnknownProfile(serialNumber)
 
-        return dispatch(userHandle, requestedAction)
+        return dispatch(userHandle, requestedAction, userInitiated = true)
     }
 
-    fun dispatch(userHandle: UserHandle, requestedAction: QuietModeAction): WorkProfileActionResult {
+    fun dispatch(
+        userHandle: UserHandle,
+        requestedAction: QuietModeAction,
+        userInitiated: Boolean,
+    ): WorkProfileActionResult {
         val executionAction = if (requestedAction == QuietModeAction.Toggle) {
             val quietModeEnabled = quietModeController.isQuietModeEnabled(userHandle)
                 .getOrElse { error ->
@@ -38,7 +47,7 @@ internal class WorkProfileActionDispatcher(
             requestedAction
         }
 
-        return quietModeController.requestQuietMode(userHandle, executionAction)
+        return quietModeController.requestQuietMode(userHandle, executionAction, userInitiated)
             .fold(
                 onSuccess = { result ->
                     WorkProfileActionResult.Completed(
@@ -60,6 +69,7 @@ internal class WorkProfileActionDispatcher(
 internal sealed class WorkProfileActionResult {
     object Ignored : WorkProfileActionResult()
     object MissingProfileSerial : WorkProfileActionResult()
+    object UntrustedShortcut : WorkProfileActionResult()
 
     data class UnknownProfile(
         val serialNumber: Long,

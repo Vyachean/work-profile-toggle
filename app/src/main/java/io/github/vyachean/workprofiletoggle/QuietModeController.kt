@@ -11,7 +11,15 @@ class QuietModeController(
         return runCatching { userManager.isQuietModeEnabled(userHandle) }
     }
 
-    fun requestQuietMode(userHandle: UserHandle, action: QuietModeAction): Result<QuietModeOperationResult> {
+    /**
+     * @param userInitiated a person is waiting for the result, so Android may show the work
+     * profile unlock screen. Background requests only resume when no unlock is needed.
+     */
+    fun requestQuietMode(
+        userHandle: UserHandle,
+        action: QuietModeAction,
+        userInitiated: Boolean,
+    ): Result<QuietModeOperationResult> {
         return runCatching {
             val targetQuietMode = when (action) {
                 QuietModeAction.Enable -> true
@@ -22,7 +30,7 @@ class QuietModeController(
                 }
             }
 
-            val changed = if (!targetQuietMode && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val changed = if (!targetQuietMode && !userInitiated && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 userManager.requestQuietModeEnabled(
                     false,
                     userHandle,
