@@ -143,7 +143,9 @@ def dump_state():
         f"ls -la /data/data/{PACKAGE}/shared_prefs",
         f"dumpsys package {PACKAGE} | grep -E 'stopped=' ",
         "date",
-        "logcat -d -t 2000 | grep -iE 'workprofiletoggle|AndroidRuntime' | tail -30",
+        f"dumpsys alarm | grep -iE -A8 'removal history' | head -60",
+        "logcat -d | grep -E 'workprofiletoggle|AndroidRuntime|AlarmManager|FATAL|system_server' "
+        "| grep -vE 'nativeloader|WindowManager|InputManager|Graphics|WindowOnBack' | tail -80",
     ):
         print(f"$ {command}\n{shell(command, check=False)}", flush=True)
 
@@ -228,6 +230,11 @@ def reboot():
 
 
 def missed_boundary():
+    # The previous scenario left the profile paused. A person resumes it by hand: writing a
+    # schedule into storage does not change the state until its next boundary.
+    open_app()
+    tap("Resume")
+    wait_paused(False)
     set_schedule(resume_at=device_time(-60), pause_at=device_time(1))
     wait_for("a registered alarm", alarm_registered)
     wait_paused(False)
@@ -239,6 +246,7 @@ def missed_boundary():
 
 adb("root")
 adb("wait-for-device")
+adb("logcat", "-G", "16M")
 scenario("Setup", setup)
 scenario("Permission", permission)
 scenario("Manual pause and resume", manual)
