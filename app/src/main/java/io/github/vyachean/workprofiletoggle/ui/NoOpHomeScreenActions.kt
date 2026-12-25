@@ -10,6 +10,8 @@ internal object NoOpHomeScreenActions : HomeScreenActions {
     override fun resumeWorkProfile() = Unit
     override fun selectProfile(serialNumber: Long) = Unit
     override fun copySetupText() = Unit
+    override fun grantWithShizuku() = Unit
+    override fun openShizuku() = Unit
     override fun setPauseTime(time: ScheduleTime) = Unit
     override fun setResumeTime(time: ScheduleTime) = Unit
     override fun setActiveDays(days: Set<ScheduleDay>) = Unit

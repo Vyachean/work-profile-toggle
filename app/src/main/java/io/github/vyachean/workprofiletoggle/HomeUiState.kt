@@ -23,6 +23,7 @@ internal data class HomeSetupState(
     val selectedProfileLabel: String?,
     val permissionGranted: Boolean,
     val profileOptions: List<HomeProfileOption> = emptyList(),
+    val shizuku: ShizukuAvailability = ShizukuAvailability.NOT_INSTALLED,
 )
 
 internal data class HomeProfileOption(
@@ -59,6 +60,7 @@ internal data class HomeUiStateInput(
     val exactAlarmAccessState: ScheduleExactAlarmAccessState,
     val scheduleRuntimeResult: ScheduleRuntimeResult?,
     val profileOptions: List<HomeProfileOption> = emptyList(),
+    val shizuku: ShizukuAvailability = ShizukuAvailability.NOT_INSTALLED,
 )
 
 internal object HomeUiStateFactory {
@@ -88,6 +90,7 @@ internal object HomeUiStateFactory {
             selectedProfileLabel = input.selectedProfileLabel,
             permissionGranted = input.permissionGranted,
             profileOptions = input.profileOptions,
+            shizuku = input.shizuku,
         )
     }
 
