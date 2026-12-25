@@ -13,13 +13,14 @@ internal class ScheduleResync(
     private val boundaryPlanner: ScheduleBoundaryPlanner,
     private val boundaryHandler: ScheduleBoundaryHandler,
     private val clock: Clock,
+    private val postponementStore: PausePostponementStore,
 ) {
     fun resync() {
         val schedule = scheduleStore.load()
         if (!schedule.enabled) return
 
         val now = ZonedDateTime.now(clock)
-        val calculation = WorkProfileScheduleCalculator.evaluate(schedule, now)
+        val calculation = WorkProfileScheduleCalculator.evaluate(schedule, now, postponementStore.load())
         val lastResult = runtimeResultStore.load()
         val plannedBoundary = lastResult?.nextBoundary
 

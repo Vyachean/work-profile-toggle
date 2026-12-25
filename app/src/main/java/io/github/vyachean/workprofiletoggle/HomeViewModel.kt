@@ -75,6 +75,8 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
                 schedule = schedule,
                 exactAlarmAccessState = exactAlarmAccess.state(),
                 scheduleRuntimeResult = dependencies.scheduleRuntimeResultStore.load(),
+                pausePostponement = dependencies.pausePostponementStore.load(),
+                pauseWarningsAllowed = pauseWarningsAllowed(app),
                 profileOptions = selection.availableProfiles.map {
                     HomeProfileOption(it.profile.identifier.serialNumber, it.profile.label)
                 },
@@ -148,6 +150,14 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
 
     override fun setScheduleEnabled(enabled: Boolean) = updateSchedule { it.copy(enabled = enabled) }
 
+    val scheduleEnabled: Boolean
+        get() = dependencies.scheduleStore.load().enabled
+
+    override fun allowPauseWarnings() {
+        // Asking for a permission needs an activity; MainActivity overrides this.
+        error("allowPauseWarnings must be handled by the activity")
+    }
+
     override fun openExactAlarmSettings() {
         // Starting settings needs an activity; MainActivity overrides this.
         error("openExactAlarmSettings must be handled by the activity")
@@ -159,6 +169,7 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
 
     override fun clearSchedule() {
         dependencies.scheduleStore.clear()
+        dependencies.pausePostponementStore.clear()
         dependencies.scheduleBoundaryPlanner.cancel()
         refresh()
     }
@@ -193,6 +204,8 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
     private fun updateSchedule(change: (WorkProfileSchedule) -> WorkProfileSchedule) {
         val schedule = change(dependencies.scheduleStore.load())
         dependencies.scheduleStore.save(ScheduleSavePolicy.normalizeForSave(schedule))
+        // A changed schedule starts over.
+        dependencies.pausePostponementStore.clear()
         dependencies.scheduleBoundaryPlanner.refresh()
         refresh()
     }

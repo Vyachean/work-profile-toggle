@@ -12,6 +12,7 @@ internal object WorkProfileScheduleCalculator {
     fun evaluate(
         schedule: WorkProfileSchedule,
         now: ZonedDateTime,
+        postponement: PausePostponement? = null,
     ): WorkProfileScheduleCalculation {
         val validation = validate(schedule)
         if (validation != null) return WorkProfileScheduleCalculation.Blocked(validation)
@@ -35,9 +36,46 @@ internal object WorkProfileScheduleCalculator {
             ),
         ) { "validated schedule must have a next boundary" }
 
-        return WorkProfileScheduleCalculation.Ready(
+        val scheduled = WorkProfileScheduleCalculation.Ready(
             expectedState = expectedState,
             nextBoundary = nextBoundary,
+        )
+        if (postponement == null || !now.toInstant().isBefore(postponement.until)) return scheduled
+
+        val pauseAt = postponement.pauseAt.atZone(now.zone)
+        val following = requireNotNull(
+            findNextBoundary(pauseAt, workStart, workEnd, activeDays),
+        ) { "validated schedule must have a next boundary" }
+        val nextResume = if (following.expectedState == WorkProfileScheduleExpectedState.ACTIVE) {
+            following
+        } else {
+            findNextBoundary(following.at, workStart, workEnd, activeDays) ?: return scheduled
+        }
+
+        val expected = when {
+            // The planned pause has not come yet, so only the next boundary moves.
+            now.isBefore(pauseAt) -> {
+                val movesNext = nextBoundary.at.toInstant() == postponement.pauseAt &&
+                    nextBoundary.expectedState == WorkProfileScheduleExpectedState.PAUSED
+                if (!movesNext) return scheduled
+                expectedState
+            }
+            now.isBefore(nextResume.at) -> WorkProfileScheduleExpectedState.ACTIVE
+            else -> return scheduled
+        }
+        // A pause postponed into the next active interval is dropped.
+        val next = if (postponement.until.isBefore(nextResume.at.toInstant())) {
+            WorkProfileScheduleBoundary(
+                at = postponement.until.atZone(now.zone),
+                expectedState = WorkProfileScheduleExpectedState.PAUSED,
+            )
+        } else {
+            nextResume
+        }
+        return WorkProfileScheduleCalculation.Ready(
+            expectedState = expected,
+            nextBoundary = next,
+            postponement = postponement,
         )
     }
 
@@ -120,6 +158,7 @@ internal sealed class WorkProfileScheduleCalculation {
     data class Ready(
         val expectedState: WorkProfileScheduleExpectedState,
         val nextBoundary: WorkProfileScheduleBoundary,
+        val postponement: PausePostponement? = null,
     ) : WorkProfileScheduleCalculation()
 
     data class Blocked(

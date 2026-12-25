@@ -3,6 +3,7 @@ package io.github.vyachean.workprofiletoggle
 import android.app.AlarmManager
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.content.pm.ShortcutManager
 import android.os.UserManager
 import java.time.Clock
@@ -33,6 +34,10 @@ internal class WorkProfileAppDependencies(
         keyValueStore = keyValueStore,
     )
 
+    val pausePostponementStore: PausePostponementStore = PausePostponementStore(
+        keyValueStore = keyValueStore,
+    )
+
     private val scheduleBoundaryPendingIntent by lazy {
         AndroidScheduleBoundaryPendingIntentFactory(appContext).create()
     }
@@ -53,6 +58,8 @@ internal class WorkProfileAppDependencies(
             alarmScheduler = scheduleAlarmScheduler,
             runtimeResultStore = scheduleRuntimeResultStore,
             clock = clock,
+            postponementStore = pausePostponementStore,
+            pauseWarningPlanner = AndroidPauseWarningPlanner(appContext, clock),
         )
     }
 
@@ -97,6 +104,7 @@ internal class WorkProfileAppDependencies(
             workProfileReconciler = scheduleWorkProfileReconciler,
             refreshBoundaryPlan = { scheduleBoundaryPlanner.refresh() },
             clock = clock,
+            postponementStore = pausePostponementStore,
         )
     }
 
@@ -107,7 +115,29 @@ internal class WorkProfileAppDependencies(
             boundaryPlanner = scheduleBoundaryPlanner,
             boundaryHandler = scheduleBoundaryHandler,
             clock = clock,
+            postponementStore = pausePostponementStore,
         )
+    }
+
+    val pauseWarningHandler: PauseWarningHandler by lazy {
+        PauseWarningHandler(
+            scheduleStore = scheduleStore,
+            postponementStore = pausePostponementStore,
+            notifier = AndroidPauseWarningNotifier(appContext, clock),
+            canStillPause = ::isSelectedProfileActive,
+            replan = { scheduleBoundaryPlanner.refresh() },
+            clock = clock,
+        )
+    }
+
+    private fun isSelectedProfileActive(): Boolean {
+        if (appContext.checkSelfPermission(MODIFY_QUIET_MODE_PERMISSION) != PackageManager.PERMISSION_GRANTED) {
+            return false
+        }
+        val discovery = workProfileRepository.discoverProfiles()
+        val selected = workProfileRepository.resolveProfileSelection(discovery.labeledEntries).selected
+            ?: return false
+        return quietModeController.isQuietModeEnabled(selected.userHandle).getOrNull() == false
     }
 
     val shortcutController: ShortcutController by lazy {

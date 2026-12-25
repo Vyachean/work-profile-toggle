@@ -58,6 +58,7 @@ The schedule feature models work-profile availability:
 - outside that interval, the work profile should be paused;
 - the user can still pause or resume manually;
 - the next schedule boundary reconciles the selected profile back to the state expected by the saved schedule;
+- shortly before a scheduled pause the user is warned and can postpone it or skip it for today;
 - the app clearly communicates when the schedule is disabled, incomplete, invalid, blocked, or missing required setup.
 
 The schedule is not a generic automation engine. It is specifically for work-profile pause/resume.

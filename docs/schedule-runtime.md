@@ -154,9 +154,20 @@ Baseline rule:
 - The next schedule boundary may override that manual state according to the configured schedule.
 - The Home screen communicates the next scheduled boundary so the behavior is predictable.
 
-Future decision:
+Postponing from the warning is the only way to override a future boundary. See [Warning and postponing](#warning-and-postponing).
 
-- Add an explicit override-until-next-boundary or disable-for-today feature only after a separate product decision.
+## Warning and postponing
+
+Ten minutes before a scheduled pause the app shows a notification with two actions:
+
+- **Postpone 30 min** moves this pause 30 minutes later. It can be used again on the next warning.
+- **Not today** keeps the profile on until the end of that day. It is then paused at midnight without a warning, or stays on if a scheduled resume comes first.
+
+The saved schedule does not change. The moved pause is stored next to it, so it survives a reboot, an app update and resynchronization, and it is shown in the Schedule card. A pause moved to or past the next resume is dropped. Changing, turning off or clearing the schedule discards it.
+
+The warning needs notification permission on Android 13 and newer. The app asks when the schedule is turned on, and the Schedule card offers it again while it is missing. Without it the profile is paused on schedule as before. No warning is shown if the profile is already paused or the permission to switch it is missing.
+
+The warning uses its own exact alarm. Android may deliver it late under power saving.
 
 ## Runtime result model
 
