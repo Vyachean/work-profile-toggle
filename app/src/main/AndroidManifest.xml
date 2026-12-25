@@ -66,6 +66,18 @@
             </intent-filter>
         </activity>
 
+        <!-- Secondary surface: the tile is added by the user from the Quick Settings editor. -->
+        <service
+            android:name=".WorkProfileQuickSettingsTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_work"
+            android:label="@string/quick_settings_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- Receives the Shizuku connection. The permission keeps ordinary apps out. -->
         <provider
             android:name="rikka.shizuku.ShizukuProvider"

@@ -120,6 +120,10 @@
     <string name="create_profile_island_action">Island (Google Play)</string>
     <string name="create_profile_limit">A phone can have only one work profile.</string>
     <string name="link_open_failed_message">Could not open the link.</string>
+    <string name="quick_settings_tile_label">Work profile</string>
+    <string name="quick_settings_subtitle_active">Active</string>
+    <string name="quick_settings_subtitle_paused">Paused</string>
+    <string name="quick_settings_subtitle_setup_needed">Setup needed</string>
     <string name="section_expanded">Expanded</string>
     <string name="section_collapsed">Collapsed</string>
 </resources>

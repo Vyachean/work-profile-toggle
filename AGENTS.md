@@ -10,6 +10,7 @@ The app should be a simple alternative for users whose devices do not expose a c
 
 - Keep the main UI friendly and setup-first: status, readiness, pause/resume, then schedule.
 - Launcher shortcuts are an advanced/secondary surface, not the primary product flow.
+- The Quick Settings tile is a secondary surface: it shows the selected profile's state and pauses or resumes it, but setup, schedule, and diagnostics stay in the app.
 - Schedule and background execution are active product functionality; expand them only when setup/status UX, Android capability checks, and runtime diagnostics stay clear.
 - Do not add widgets, profile provisioning, app cloning, network features, telemetry, or Shelter-like management features.
 - UI text must be in English.

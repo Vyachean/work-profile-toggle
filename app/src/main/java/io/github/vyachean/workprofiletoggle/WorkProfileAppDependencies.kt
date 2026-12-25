@@ -5,7 +5,10 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.ShortcutManager
 import android.os.UserManager
+import java.text.SimpleDateFormat
 import java.time.Clock
+import java.util.Date
+import java.util.Locale
 
 internal class WorkProfileAppDependencies(
     context: Context,
@@ -127,4 +130,30 @@ internal class WorkProfileAppDependencies(
             detail,
         )
     }
+
+    /** Last-result text for an action, shared by the app screen and the Quick Settings tile. */
+    fun actionResultText(action: QuietModeAction, result: WorkProfileActionResult): String? {
+        return when (result) {
+            is WorkProfileActionResult.Completed -> appContext.getString(
+                R.string.operation_returned,
+                operationLabel(action),
+                result.userHandle.toString(),
+                result.changed.toString(),
+                SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(Date()),
+            )
+            is WorkProfileActionResult.Failed -> formatFailure(operationLabel(action), result.error)
+            WorkProfileActionResult.Ignored,
+            WorkProfileActionResult.MissingProfileSerial,
+            WorkProfileActionResult.UntrustedShortcut,
+            is WorkProfileActionResult.UnknownProfile -> null
+        }
+    }
+
+    private fun operationLabel(action: QuietModeAction): String = appContext.getString(
+        when (action) {
+            QuietModeAction.Enable -> R.string.operation_enable_quiet_mode
+            QuietModeAction.Disable -> R.string.operation_disable_quiet_mode
+            QuietModeAction.Toggle -> R.string.operation_toggle_quiet_mode
+        },
+    )
 }

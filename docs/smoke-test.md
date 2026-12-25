@@ -181,6 +181,36 @@ The Home screen's **Next action** is calculated from the saved schedule and curr
 3. Confirm that the payload does not include profile names, serial numbers, `UserHandle` values, or raw profile identifiers.
 4. Confirm that blocked and failed runtime states are understandable from the payload.
 
+## Quick Settings tile
+
+1. Open the system Quick Settings editor and add **Work profile**. Add it manually; the app does not prompt for it.
+2. Open the shade with a selected profile and confirm that the tile subtitle shows **Active** or **Paused** and matches Home.
+3. Tap the tile and confirm that the profile changes, and that the subtitle matches the new state after the shade is reopened.
+4. Confirm that the last result in Diagnostics was updated.
+5. Revoke `MODIFY_QUIET_MODE`, reopen the shade, and confirm that the tile shows **Setup needed**. Tap it and confirm that the app opens.
+6. Restore the permission and confirm that the tile recovers without reinstalling.
+
+### Locked device
+
+1. Lock the device with the profile active.
+2. Tap the tile. Confirm that Android asks for unlock and that the profile does not change while locked.
+3. Unlock and confirm that the profile changes once.
+4. Confirm that the subtitle is correct after the shade is reopened.
+
+### Profile that needs unlock
+
+1. Use a profile that Android protects with a credential, and let the device lock with the profile paused.
+2. Tap the tile to resume. Confirm that Android shows the work profile unlock screen.
+3. Unlock and confirm that the profile resumes and the tile shows **Active**.
+4. If Android rejects the request, confirm that the tile shows the real state and that Diagnostics records the result.
+
+### After a scheduled change
+
+1. Configure a schedule boundary a few minutes ahead and keep the shade closed.
+2. Wait for the boundary, then open the shade.
+3. Confirm that the tile shows the state the schedule applied, not the state from before the boundary.
+4. With the shade open during a boundary, confirm that the tile updates without reopening the shade.
+
 ## Shortcut behavior
 
 1. Refresh launcher shortcuts by opening the app with a selected profile.
