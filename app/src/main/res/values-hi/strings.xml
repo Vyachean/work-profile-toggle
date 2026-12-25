@@ -16,10 +16,10 @@
     <string name="adb_setup_description">ADB वाले कंप्यूटर से यह कमांड चलाएँ:</string>
     <string name="shortcut_enable_short_label">रोकें: %1$s</string>
     <string name="shortcut_disable_short_label">चालू: %1$s</string>
-    <string name="shortcut_toggle_short_label">बदलें: %1$s</string>
+    <string name="shortcut_toggle_short_label">चालू/बंद: %1$s</string>
     <string name="shortcut_enable_long_label">वर्क प्रोफ़ाइल रोकें: %1$s</string>
     <string name="shortcut_disable_long_label">वर्क प्रोफ़ाइल चालू करें: %1$s</string>
-    <string name="shortcut_toggle_long_label">वर्क प्रोफ़ाइल बदलें: %1$s</string>
+    <string name="shortcut_toggle_long_label">वर्क प्रोफ़ाइल चालू/बंद करें: %1$s</string>
     <string name="legacy_shortcut_picker_title">शॉर्टकट की कार्रवाई चुनें</string>
     <string name="legacy_shortcut_picker_description">ऑटोमेशन ऐप के लिए पुराने तरह का Android शॉर्टकट बनाने के लिए प्रोफ़ाइल और कार्रवाई चुनें।</string>
     <string name="legacy_shortcut_picker_empty">शॉर्टकट बनाने के लिए कोई बदलने योग्य प्रोफ़ाइल नहीं है।</string>
@@ -33,7 +33,7 @@
     <string name="profile_serial_invalid">अमान्य सीरियल नंबर -1</string>
     <string name="operation_enable_quiet_mode">वर्क प्रोफ़ाइल रोकना</string>
     <string name="operation_disable_quiet_mode">वर्क प्रोफ़ाइल चालू करना</string>
-    <string name="operation_toggle_quiet_mode">वर्क प्रोफ़ाइल बदलना</string>
+    <string name="operation_toggle_quiet_mode">वर्क प्रोफ़ाइल चालू/बंद करना</string>
     <string name="operation_returned">%2$s के लिए \"%1$s\" ने %4$s पर %3$s लौटाया।</string>
     <string name="operation_failed">\"%1$s\" %2$s के साथ विफल हुआ: %3$s</string>
     <string name="home_screen_pause_action">रोकें</string>
@@ -72,10 +72,10 @@
     <string name="details">ब्योरा</string>
     <string name="back">वापस</string>
     <string name="change_profile">प्रोफ़ाइल बदलें</string>
-    <string name="toggle_action">बदलें</string>
+    <string name="toggle_action">चालू/बंद</string>
     <string name="profile_details">हैंडल: %1$s\nसीरियल: %2$s\nशांत मोड: %3$s</string>
-    <string name="schedule_resume_label">चालू करें</string>
-    <string name="schedule_pause_label">रोकें</string>
+    <string name="schedule_resume_label">चालू करने का समय</string>
+    <string name="schedule_pause_label">रोकने का समय</string>
     <string name="schedule_switch_description">शेड्यूल चलाएँ</string>
     <string name="schedule_allow_alarms">अलार्म की अनुमति दें</string>
     <string name="schedule_summary_not_set">चालू करने के लिए दोनों समय चुनें।</string>

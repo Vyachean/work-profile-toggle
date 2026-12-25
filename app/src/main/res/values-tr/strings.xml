@@ -14,9 +14,9 @@
     <string name="schedule_save">Kaydet</string>
     <string name="diagnostics_title">Tanılama</string>
     <string name="adb_setup_description">Bu komutu ADB kurulu bir bilgisayardan çalıştırın:</string>
-    <string name="shortcut_enable_short_label">Durdur: %1$s</string>
+    <string name="shortcut_enable_short_label">Duraklat: %1$s</string>
     <string name="shortcut_disable_short_label">Aç: %1$s</string>
-    <string name="shortcut_toggle_short_label">Değiştir: %1$s</string>
+    <string name="shortcut_toggle_short_label">Aç/kapat: %1$s</string>
     <string name="shortcut_enable_long_label">İş profilini duraklat: %1$s</string>
     <string name="shortcut_disable_long_label">İş profilini devam ettir: %1$s</string>
     <string name="shortcut_toggle_long_label">İş profilini aç/kapat: %1$s</string>
@@ -72,10 +72,10 @@
     <string name="details">Ayrıntılar</string>
     <string name="back">Geri</string>
     <string name="change_profile">Profili değiştir</string>
-    <string name="toggle_action">Değiştir</string>
+    <string name="toggle_action">Aç/kapat</string>
     <string name="profile_details">Tanıtıcı: %1$s\nSeri no: %2$s\nSessiz mod: %3$s</string>
-    <string name="schedule_resume_label">Devam saati</string>
-    <string name="schedule_pause_label">Duraklatma saati</string>
+    <string name="schedule_resume_label">Devam</string>
+    <string name="schedule_pause_label">Duraklat</string>
     <string name="schedule_switch_description">Zamanlamayı kullan</string>
     <string name="schedule_allow_alarms">Alarmlara izin ver</string>
     <string name="schedule_summary_not_set">Açmak için iki saati de ayarlayın.</string>
@@ -110,7 +110,7 @@
     <string name="shizuku_denied_message">Shizuku içinde bu uygulamaya izin verip tekrar deneyin.</string>
     <string name="shizuku_failed_message">İzin verilemedi. Tanılamaya bakın.</string>
     <string name="shizuku_open_failed_message">Shizuku açılamadı.</string>
-    <string name="shizuku_grant_failed_result">Shizuku kurulumu başarısız: %1$s</string>
+    <string name="shizuku_grant_failed_result">Shizuku ile kurulum başarısız: %1$s</string>
     <string name="create_profile_title">İş profili nasıl oluşturulur</string>
     <string name="create_profile_for_work">İş için: genellikle iş hesabınızı eklerken BT ekibiniz kurar.</string>
     <string name="create_profile_for_personal">Kişisel kullanım için: bu ücretsiz uygulamalardan biri oluşturabilir.</string>

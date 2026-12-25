@@ -14,7 +14,7 @@
     <string name="schedule_save">Lưu</string>
     <string name="diagnostics_title">Chẩn đoán</string>
     <string name="adb_setup_description">Chạy lệnh này trên máy tính có ADB:</string>
-    <string name="shortcut_enable_short_label">Dừng: %1$s</string>
+    <string name="shortcut_enable_short_label">Tạm dừng: %1$s</string>
     <string name="shortcut_disable_short_label">Bật: %1$s</string>
     <string name="shortcut_toggle_short_label">Chuyển: %1$s</string>
     <string name="shortcut_enable_long_label">Tạm dừng hồ sơ công việc: %1$s</string>
@@ -74,8 +74,8 @@
     <string name="change_profile">Đổi hồ sơ</string>
     <string name="toggle_action">Bật/tắt</string>
     <string name="profile_details">Mã định danh: %1$s\nSố sê-ri: %2$s\nChế độ yên lặng: %3$s</string>
-    <string name="schedule_resume_label">Bật lại lúc</string>
-    <string name="schedule_pause_label">Tạm dừng lúc</string>
+    <string name="schedule_resume_label">Bật lại</string>
+    <string name="schedule_pause_label">Tạm dừng</string>
     <string name="schedule_switch_description">Chạy theo lịch</string>
     <string name="schedule_allow_alarms">Cho phép chuông báo</string>
     <string name="schedule_summary_not_set">Đặt cả hai giờ để bật lịch.</string>
@@ -90,7 +90,7 @@
     <string name="pause_warning_channel">Cảnh báo trước khi tạm dừng</string>
     <string name="pause_warning_title">Hồ sơ công việc sẽ tạm dừng lúc %1$s</string>
     <string name="pause_warning_postpone">Hoãn 30 phút</string>
-    <string name="pause_warning_skip">Để hôm khác</string>
+    <string name="pause_warning_skip">Bỏ qua hôm nay</string>
     <string name="pause_warning_blocked">Cho phép thông báo để được nhắc trước khi tạm dừng và có thể hoãn.</string>
     <string name="pause_warning_allow">Cho phép thông báo</string>
     <string name="clear_schedule_title">Xóa lịch?</string>

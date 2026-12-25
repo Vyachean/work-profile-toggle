@@ -36,7 +36,7 @@
     <string name="operation_toggle_quiet_mode">переключение рабочего профиля</string>
     <string name="operation_returned">Операция «%1$s» для %2$s вернула %3$s в %4$s.</string>
     <string name="operation_failed">Операция «%1$s» не выполнена, %2$s: %3$s</string>
-    <string name="home_screen_pause_action">Приостановить</string>
+    <string name="home_screen_pause_action">Пауза</string>
     <string name="home_screen_resume_action">Включить</string>
     <string name="home_screen_choose_profile_action">Выбрать профиль</string>
     <string name="home_screen_clear_schedule_action">Очистить расписание</string>
@@ -74,12 +74,12 @@
     <string name="change_profile">Сменить профиль</string>
     <string name="toggle_action">Переключить</string>
     <string name="profile_details">Идентификатор: %1$s\nСерийный номер: %2$s\nТихий режим: %3$s</string>
-    <string name="schedule_resume_label">Включать в</string>
-    <string name="schedule_pause_label">Пауза в</string>
+    <string name="schedule_resume_label">Включить</string>
+    <string name="schedule_pause_label">Пауза</string>
     <string name="schedule_switch_description">Работа по расписанию</string>
     <string name="schedule_allow_alarms">Разрешить будильники</string>
-    <string name="schedule_summary_not_set">Задайте оба времени, чтобы включить.</string>
-    <string name="schedule_summary_incomplete">Задайте оба времени и хотя бы один день.</string>
+    <string name="schedule_summary_not_set">Укажите время включения и паузы, чтобы запустить расписание.</string>
+    <string name="schedule_summary_incomplete">Укажите время включения и паузы и хотя бы один день.</string>
     <string name="schedule_summary_off">Выключено</string>
     <string name="schedule_summary_on">Включено</string>
     <string name="schedule_summary_blocked">Нужен доступ к будильникам</string>
@@ -88,7 +88,7 @@
     <string name="schedule_summary_postponed">Пауза отложена. %1$s</string>
     <string name="schedule_summary_skipped">Сегодня без паузы. %1$s</string>
     <string name="pause_warning_channel">Предупреждение перед паузой</string>
-    <string name="pause_warning_title">Рабочий профиль отключится в %1$s</string>
+    <string name="pause_warning_title">Рабочий профиль будет приостановлен в %1$s</string>
     <string name="pause_warning_postpone">Отложить на 30 мин</string>
     <string name="pause_warning_skip">Не сегодня</string>
     <string name="pause_warning_blocked">Разрешите уведомления, чтобы получать предупреждение перед паузой и откладывать её.</string>

@@ -16,7 +16,7 @@
     <string name="adb_setup_description">Esegui questo comando da un computer con ADB:</string>
     <string name="shortcut_enable_short_label">Pausa: %1$s</string>
     <string name="shortcut_disable_short_label">Attiva: %1$s</string>
-    <string name="shortcut_toggle_short_label">Cambia: %1$s</string>
+    <string name="shortcut_toggle_short_label">Attiva/pausa: %1$s</string>
     <string name="shortcut_enable_long_label">Metti in pausa il profilo di lavoro: %1$s</string>
     <string name="shortcut_disable_long_label">Riattiva il profilo di lavoro: %1$s</string>
     <string name="shortcut_toggle_long_label">Cambia stato al profilo di lavoro: %1$s</string>
@@ -72,7 +72,7 @@
     <string name="details">Dettagli</string>
     <string name="back">Indietro</string>
     <string name="change_profile">Cambia profilo</string>
-    <string name="toggle_action">Cambia</string>
+    <string name="toggle_action">Attiva/pausa</string>
     <string name="profile_details">Identificativo: %1$s\nSeriale: %2$s\nModalità silenziosa: %3$s</string>
     <string name="schedule_resume_label">Riprendi alle</string>
     <string name="schedule_pause_label">Pausa alle</string>

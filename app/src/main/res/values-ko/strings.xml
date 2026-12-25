@@ -14,7 +14,7 @@
     <string name="schedule_save">저장</string>
     <string name="diagnostics_title">진단</string>
     <string name="adb_setup_description">ADB가 설치된 컴퓨터에서 다음 명령어를 실행하세요.</string>
-    <string name="shortcut_enable_short_label">중지: %1$s</string>
+    <string name="shortcut_enable_short_label">일시중지: %1$s</string>
     <string name="shortcut_disable_short_label">시작: %1$s</string>
     <string name="shortcut_toggle_short_label">전환: %1$s</string>
     <string name="shortcut_enable_long_label">직장 프로필 일시중지: %1$s</string>

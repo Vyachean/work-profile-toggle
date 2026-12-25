@@ -4,7 +4,7 @@
     <string name="setup_required">Einrichtung nötig</string>
     <string name="check_again">Erneut prüfen</string>
     <string name="schedule_title">Zeitplan</string>
-    <string name="schedule_exact_alarm_missing_description">Damit der Zeitplan das Arbeitsprofil pünktlich umschaltet, braucht er den Zugriff „Wecker &amp; Erinnerungen“.</string>
+    <string name="schedule_exact_alarm_missing_description">Damit der Zeitplan das Arbeitsprofil pünktlich umschaltet, braucht er den Zugriff „Wecker und Erinnerungen“.</string>
     <string name="schedule_exact_alarm_settings_unavailable">App-Einstellungen konnten nicht geöffnet werden.</string>
     <string name="copy_schedule_diagnostics">Zeitplan-Diagnose kopieren</string>
     <string name="schedule_diagnostics_clip_label">Zeitplan-Diagnose</string>

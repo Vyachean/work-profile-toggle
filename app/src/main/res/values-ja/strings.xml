@@ -14,7 +14,7 @@
     <string name="schedule_save">保存</string>
     <string name="diagnostics_title">診断</string>
     <string name="adb_setup_description">ADBが使えるパソコンで次のコマンドを実行してください:</string>
-    <string name="shortcut_enable_short_label">停止: %1$s</string>
+    <string name="shortcut_enable_short_label">一時停止: %1$s</string>
     <string name="shortcut_disable_short_label">再開: %1$s</string>
     <string name="shortcut_toggle_short_label">切替: %1$s</string>
     <string name="shortcut_enable_long_label">仕事用プロファイルを一時停止: %1$s</string>
@@ -73,7 +73,7 @@
     <string name="back">戻る</string>
     <string name="change_profile">プロファイルを変更</string>
     <string name="toggle_action">切り替え</string>
-    <string name="profile_details">ハンドル: %1$s\nシリアル: %2$s\nおやすみモード: %3$s</string>
+    <string name="profile_details">ハンドル: %1$s\nシリアル: %2$s\nQuiet mode: %3$s</string>
     <string name="schedule_resume_label">再開時刻</string>
     <string name="schedule_pause_label">一時停止時刻</string>
     <string name="schedule_switch_description">スケジュールを使う</string>

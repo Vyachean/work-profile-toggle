@@ -15,7 +15,7 @@
     <string name="diagnostics_title">Diagnostik</string>
     <string name="adb_setup_description">Jalankan perintah ini dari komputer dengan ADB:</string>
     <string name="shortcut_enable_short_label">Jeda: %1$s</string>
-    <string name="shortcut_disable_short_label">Aktif: %1$s</string>
+    <string name="shortcut_disable_short_label">Lanjutkan: %1$s</string>
     <string name="shortcut_toggle_short_label">Alihkan: %1$s</string>
     <string name="shortcut_enable_long_label">Jeda profil kerja: %1$s</string>
     <string name="shortcut_disable_long_label">Lanjutkan profil kerja: %1$s</string>
