@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Work Profile Toggle</string>
+    <string name="app_name" translatable="false">Work Profile Toggle</string>
     <string name="setup_title">Setup</string>
     <string name="setup_required">Setup required</string>
     <string name="check_again">Check again</string>
@@ -21,7 +21,7 @@
     <string name="shortcut_enable_long_label">Pause work profile: %1$s</string>
     <string name="shortcut_disable_long_label">Resume work profile: %1$s</string>
     <string name="shortcut_toggle_long_label">Toggle work profile: %1$s</string>
-    <string name="shortcut_profile_short_label">P%1$d</string>
+    <string name="shortcut_profile_short_label" translatable="false">P%1$d</string>
     <string name="legacy_shortcut_picker_title">Choose shortcut action</string>
     <string name="legacy_shortcut_picker_description">Select the profile and action to expose as a legacy Android shortcut for automation apps.</string>
     <string name="legacy_shortcut_picker_empty">No switchable profiles are available for shortcut creation.</string>
@@ -68,7 +68,7 @@
     <string name="action_failed_message">Could not change the work profile. See Diagnostics for details.</string>
     <string name="action_resume_pending_message">Unlock the work profile if Android asks, to finish resuming it.</string>
     <string name="action_pause_rejected_message">Android did not pause the work profile.</string>
-    <string name="adb_grant_command">adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE</string>
+    <string name="adb_grant_command" translatable="false">adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE</string>
     <string name="permission_card_title">Grant permission</string>
     <string name="copy_command">Copy command</string>
     <string name="copied">Copied.</string>
@@ -123,9 +123,9 @@
     <string name="create_profile_title">How to create a work profile</string>
     <string name="create_profile_for_work">For work: your IT department sets it up, usually when you add your work account.</string>
     <string name="create_profile_for_personal">For personal use: one of these free apps can create it.</string>
-    <string name="create_profile_haven_action">Haven (GitHub)</string>
-    <string name="create_profile_shelter_action">Shelter (F-Droid)</string>
-    <string name="create_profile_island_action">Island (Google Play)</string>
+    <string name="create_profile_haven_action" translatable="false">Haven (GitHub)</string>
+    <string name="create_profile_shelter_action" translatable="false">Shelter (F-Droid)</string>
+    <string name="create_profile_island_action" translatable="false">Island (Google Play)</string>
     <string name="create_profile_limit">A phone can have only one work profile.</string>
     <string name="link_open_failed_message">Could not open the link.</string>
     <string name="quick_settings_tile_label">Work profile</string>

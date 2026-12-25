@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">Einrichtung</string>
+    <string name="setup_required">Einrichtung nötig</string>
+    <string name="check_again">Erneut prüfen</string>
+    <string name="schedule_title">Zeitplan</string>
+    <string name="schedule_exact_alarm_missing_description">Damit der Zeitplan das Arbeitsprofil pünktlich umschaltet, braucht er den Zugriff „Wecker und Erinnerungen“.</string>
+    <string name="schedule_exact_alarm_settings_unavailable">App-Einstellungen konnten nicht geöffnet werden.</string>
+    <string name="copy_schedule_diagnostics">Zeitplan-Diagnose kopieren</string>
+    <string name="schedule_diagnostics_clip_label">Zeitplan-Diagnose</string>
+    <string name="schedule_time_not_set">Nicht gesetzt</string>
+    <string name="schedule_set_pause_time">Pausenzeit festlegen</string>
+    <string name="schedule_set_resume_time">Startzeit festlegen</string>
+    <string name="schedule_save">Speichern</string>
+    <string name="diagnostics_title">Diagnose</string>
+    <string name="adb_setup_description">Führe diesen Befehl an einem Computer mit ADB aus:</string>
+    <string name="shortcut_enable_short_label">Pause: %1$s</string>
+    <string name="shortcut_disable_short_label">Start: %1$s</string>
+    <string name="shortcut_toggle_short_label">Wechsel: %1$s</string>
+    <string name="shortcut_enable_long_label">Arbeitsprofil pausieren: %1$s</string>
+    <string name="shortcut_disable_long_label">Arbeitsprofil aktivieren: %1$s</string>
+    <string name="shortcut_toggle_long_label">Arbeitsprofil umschalten: %1$s</string>
+    <string name="legacy_shortcut_picker_title">Aktion der Verknüpfung wählen</string>
+    <string name="legacy_shortcut_picker_description">Wähle Profil und Aktion für eine klassische Android-Verknüpfung, die Automatisierungs-Apps nutzen können.</string>
+    <string name="legacy_shortcut_picker_empty">Es gibt keine umschaltbaren Profile für eine Verknüpfung.</string>
+    <string name="shortcuts_updated">Launcher-Verknüpfungen: %1$d von %2$d Plätzen belegt.</string>
+    <string name="no_action_executed">Noch keine Aktion ausgeführt.</string>
+    <string name="last_result">Letztes Ergebnis:\n%1$s</string>
+    <string name="profiles_found">Umschaltbare Profile gefunden: %1$d</string>
+    <string name="no_switchable_profiles">Keine umschaltbaren Profile gefunden. Das Hauptprofil ist ausgeblendet, weil Android es nicht umschalten lässt.</string>
+    <string name="profile_fallback_label">Profil %1$d (Seriennummer %2$d)</string>
+    <string name="profile_serial_diagnostic_label">Profil mit Seriennummernfehler</string>
+    <string name="profile_serial_invalid">ungültige Seriennummer -1</string>
+    <string name="operation_enable_quiet_mode">Arbeitsprofil pausieren</string>
+    <string name="operation_disable_quiet_mode">Arbeitsprofil aktivieren</string>
+    <string name="operation_toggle_quiet_mode">Arbeitsprofil umschalten</string>
+    <string name="operation_returned">Aktion „%1$s“ für %2$s ergab %3$s um %4$s.</string>
+    <string name="operation_failed">Aktion „%1$s“ fehlgeschlagen mit %2$s: %3$s</string>
+    <string name="home_screen_pause_action">Pausieren</string>
+    <string name="home_screen_resume_action">Aktivieren</string>
+    <string name="home_screen_choose_profile_action">Profil wählen</string>
+    <string name="home_screen_clear_schedule_action">Zeitplan löschen</string>
+    <string name="home_screen_no_work_profile_title">Kein Arbeitsprofil gefunden</string>
+    <string name="home_screen_choose_work_profile_title">Arbeitsprofil wählen</string>
+    <string name="home_screen_work_profile_paused_title">Arbeitsprofil pausiert</string>
+    <string name="home_screen_work_profile_active_title">Arbeitsprofil aktiv</string>
+    <string name="home_screen_work_profile_unknown_title">Status des Arbeitsprofils unbekannt</string>
+    <string name="home_screen_no_work_profile_description">Erstelle oder aktiviere ein Arbeitsprofil und prüfe erneut.</string>
+    <string name="home_screen_choose_work_profile_description">Wähle das Profil, das diese App steuern soll.</string>
+    <string name="home_screen_setup_required_description">Eine Berechtigung fehlt.</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s ist pausiert.</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s ist aktiv.</string>
+    <string name="home_screen_work_profile_unknown_description">Die App konnte nicht erkennen, ob es aktiv oder pausiert ist.</string>
+    <string name="home_screen_issue_pending">Warten auf die nächste Aktualisierung des Zeitplans.</string>
+    <string name="home_screen_issue_schedule_disabled">Der Zeitplan ist aus.</string>
+    <string name="home_screen_issue_schedule_incomplete">Der Zeitplan ist unvollständig.</string>
+    <string name="home_screen_issue_schedule_invalid">Start- und Pausenzeit müssen sich unterscheiden.</string>
+    <string name="home_screen_issue_selected_profile_missing">Das gewählte Arbeitsprofil gibt es nicht mehr. Wähle ein anderes.</string>
+    <string name="home_screen_issue_work_profile_unavailable">Das Arbeitsprofil war beim letzten geplanten Wechsel nicht verfügbar.</string>
+    <string name="home_screen_issue_permission_missing">Beim letzten geplanten Wechsel fehlte die Berechtigung.</string>
+    <string name="home_screen_issue_credential_required">Entsperre das Arbeitsprofil, um die letzte geplante Aktivierung abzuschließen.</string>
+    <string name="home_screen_issue_android_request_rejected">Android hat den letzten geplanten Wechsel abgelehnt.</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">Der Zugriff auf Wecker fehlt.</string>
+    <string name="home_screen_issue_runtime_exception">Der letzte geplante Wechsel ist fehlgeschlagen. Siehe Diagnose.</string>
+    <string name="shortcut_outdated">Diese Verknüpfung ist veraltet. Erstelle sie in Work Profile Toggle neu.</string>
+    <string name="action_failed_message">Das Arbeitsprofil konnte nicht umgeschaltet werden. Siehe Diagnose.</string>
+    <string name="action_resume_pending_message">Entsperre das Arbeitsprofil, falls Android danach fragt, um es zu aktivieren.</string>
+    <string name="action_pause_rejected_message">Android hat das Arbeitsprofil nicht pausiert.</string>
+    <string name="permission_card_title">Berechtigung erteilen</string>
+    <string name="copy_command">Befehl kopieren</string>
+    <string name="copied">Kopiert.</string>
+    <string name="details">Details</string>
+    <string name="back">Zurück</string>
+    <string name="change_profile">Profil wechseln</string>
+    <string name="toggle_action">Umschalten</string>
+    <string name="profile_details">Kennung: %1$s\nSeriennummer: %2$s\nRuhemodus: %3$s</string>
+    <string name="schedule_resume_label">Start um</string>
+    <string name="schedule_pause_label">Pause um</string>
+    <string name="schedule_switch_description">Zeitplan verwenden</string>
+    <string name="schedule_allow_alarms">Wecker erlauben</string>
+    <string name="schedule_summary_not_set">Lege beide Zeiten fest, um ihn einzuschalten.</string>
+    <string name="schedule_summary_incomplete">Lege beide Zeiten und mindestens einen Tag fest.</string>
+    <string name="schedule_summary_off">Aus</string>
+    <string name="schedule_summary_on">An</string>
+    <string name="schedule_summary_blocked">Wecker-Zugriff fehlt</string>
+    <string name="schedule_summary_next_pause">Pause: %1$s, %2$s</string>
+    <string name="schedule_summary_next_resume">Start: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Pause verschoben. %1$s</string>
+    <string name="schedule_summary_skipped">Heute keine Pause. %1$s</string>
+    <string name="pause_warning_channel">Hinweis vor einer Pause</string>
+    <string name="pause_warning_title">Arbeitsprofil pausiert um %1$s</string>
+    <string name="pause_warning_postpone">30 Min. später</string>
+    <string name="pause_warning_skip">Heute nicht</string>
+    <string name="pause_warning_blocked">Erlaube Benachrichtigungen, um vor einer Pause gewarnt zu werden und sie zu verschieben.</string>
+    <string name="pause_warning_allow">Benachrichtigungen erlauben</string>
+    <string name="clear_schedule_title">Zeitplan löschen?</string>
+    <string name="clear_schedule_description">Zeiten und Tage werden entfernt. Das Arbeitsprofil bleibt, wie es ist.</string>
+    <string name="permission_description">Android erlaubt dieser App das Pausieren des Arbeitsprofils erst nach einer einmaligen Berechtigung.</string>
+    <string name="shizuku_setup_title">Auf diesem Telefon, mit Shizuku</string>
+    <string name="shizuku_not_installed_description">Shizuku ist eine separate App, die die Berechtigung ab Android 11 ohne Computer erteilen kann.</string>
+    <string name="shizuku_not_running_description">Starte Shizuku und komm dann hierher zurück.</string>
+    <string name="shizuku_running_description">Shizuku läuft. Es fragt, ob du diese App zulassen möchtest.</string>
+    <string name="shizuku_get_action">Shizuku holen</string>
+    <string name="shizuku_open_action">Shizuku öffnen</string>
+    <string name="shizuku_grant_action">Mit Shizuku erteilen</string>
+    <string name="adb_setup_title">Oder über einen Computer</string>
+    <string name="shizuku_granted_message">Berechtigung erteilt.</string>
+    <string name="shizuku_not_running_message">Shizuku läuft nicht.</string>
+    <string name="shizuku_unsupported_message">Aktualisiere Shizuku, um es hier zu nutzen.</string>
+    <string name="shizuku_denied_message">Lass diese App in Shizuku zu und versuche es erneut.</string>
+    <string name="shizuku_failed_message">Berechtigung konnte nicht erteilt werden. Siehe Diagnose.</string>
+    <string name="shizuku_open_failed_message">Shizuku konnte nicht geöffnet werden.</string>
+    <string name="shizuku_grant_failed_result">Einrichtung mit Shizuku fehlgeschlagen: %1$s</string>
+    <string name="create_profile_title">So erstellst du ein Arbeitsprofil</string>
+    <string name="create_profile_for_work">Für die Arbeit: Deine IT richtet es ein, meist beim Hinzufügen des Arbeitskontos.</string>
+    <string name="create_profile_for_personal">Für private Nutzung: Eine dieser kostenlosen Apps kann es anlegen.</string>
+    <string name="create_profile_limit">Ein Telefon kann nur ein Arbeitsprofil haben.</string>
+    <string name="link_open_failed_message">Der Link konnte nicht geöffnet werden.</string>
+    <string name="quick_settings_tile_label">Arbeitsprofil</string>
+    <string name="quick_settings_subtitle_active">Aktiv</string>
+    <string name="quick_settings_subtitle_paused">Pausiert</string>
+    <string name="quick_settings_subtitle_setup_needed">Einrichtung nötig</string>
+    <string name="section_expanded">Ausgeklappt</string>
+    <string name="section_collapsed">Eingeklappt</string>
+    <string-array name="schedule_day_initials">
+        <item>M</item>
+        <item>D</item>
+        <item>M</item>
+        <item>D</item>
+        <item>F</item>
+        <item>S</item>
+        <item>S</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>Montag</item>
+        <item>Dienstag</item>
+        <item>Mittwoch</item>
+        <item>Donnerstag</item>
+        <item>Freitag</item>
+        <item>Samstag</item>
+        <item>Sonntag</item>
+    </string-array>
+</resources>

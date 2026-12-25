@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">Kurulum</string>
+    <string name="setup_required">Kurulum gerekli</string>
+    <string name="check_again">Tekrar denetle</string>
+    <string name="schedule_title">Zamanlama</string>
+    <string name="schedule_exact_alarm_missing_description">İş profilini belirlenen saatte açıp kapatmak için zamanlamanın \"Alarmlar ve hatırlatıcılar\" erişimine ihtiyacı var.</string>
+    <string name="schedule_exact_alarm_settings_unavailable">Uygulama ayarları açılamadı.</string>
+    <string name="copy_schedule_diagnostics">Zamanlama tanılamasını kopyala</string>
+    <string name="schedule_diagnostics_clip_label">Zamanlama tanılaması</string>
+    <string name="schedule_time_not_set">Ayarlanmadı</string>
+    <string name="schedule_set_pause_time">Duraklatma saati</string>
+    <string name="schedule_set_resume_time">Devam saati</string>
+    <string name="schedule_save">Kaydet</string>
+    <string name="diagnostics_title">Tanılama</string>
+    <string name="adb_setup_description">Bu komutu ADB kurulu bir bilgisayardan çalıştırın:</string>
+    <string name="shortcut_enable_short_label">Duraklat: %1$s</string>
+    <string name="shortcut_disable_short_label">Aç: %1$s</string>
+    <string name="shortcut_toggle_short_label">Aç/kapat: %1$s</string>
+    <string name="shortcut_enable_long_label">İş profilini duraklat: %1$s</string>
+    <string name="shortcut_disable_long_label">İş profilini devam ettir: %1$s</string>
+    <string name="shortcut_toggle_long_label">İş profilini aç/kapat: %1$s</string>
+    <string name="legacy_shortcut_picker_title">Kısayol işlemini seçin</string>
+    <string name="legacy_shortcut_picker_description">Otomasyon uygulamaları için klasik bir Android kısayolu oluşturmak üzere profil ve işlem seçin.</string>
+    <string name="legacy_shortcut_picker_empty">Kısayol oluşturulabilecek profil yok.</string>
+    <string name="shortcuts_updated">Simge kısayolları: %2$d yuvadan %1$d tanesi dolu.</string>
+    <string name="no_action_executed">Henüz bir işlem yapılmadı.</string>
+    <string name="last_result">Son sonuç:\n%1$s</string>
+    <string name="profiles_found">Açılıp kapatılabilen profil sayısı: %1$d</string>
+    <string name="no_switchable_profiles">Açılıp kapatılabilen profil bulunamadı. Android izin vermediği için ana profil gizlenir.</string>
+    <string name="profile_fallback_label">Profil %1$d (seri no %2$d)</string>
+    <string name="profile_serial_diagnostic_label">Seri numarası hatalı profil</string>
+    <string name="profile_serial_invalid">geçersiz seri numarası -1</string>
+    <string name="operation_enable_quiet_mode">iş profilini duraklatma</string>
+    <string name="operation_disable_quiet_mode">iş profilini devam ettirme</string>
+    <string name="operation_toggle_quiet_mode">iş profilini açma/kapatma</string>
+    <string name="operation_returned">%2$s için \"%1$s\" işlemi %4$s saatinde %3$s döndürdü.</string>
+    <string name="operation_failed">\"%1$s\" işlemi başarısız oldu, %2$s: %3$s</string>
+    <string name="home_screen_pause_action">Duraklat</string>
+    <string name="home_screen_resume_action">Devam ettir</string>
+    <string name="home_screen_choose_profile_action">Profil seç</string>
+    <string name="home_screen_clear_schedule_action">Zamanlamayı temizle</string>
+    <string name="home_screen_no_work_profile_title">İş profili bulunamadı</string>
+    <string name="home_screen_choose_work_profile_title">İş profilini seçin</string>
+    <string name="home_screen_work_profile_paused_title">İş profili duraklatıldı</string>
+    <string name="home_screen_work_profile_active_title">İş profili etkin</string>
+    <string name="home_screen_work_profile_unknown_title">İş profili durumu bilinmiyor</string>
+    <string name="home_screen_no_work_profile_description">Bir iş profili oluşturun veya etkinleştirin, sonra tekrar denetleyin.</string>
+    <string name="home_screen_choose_work_profile_description">Bu uygulamanın yöneteceği profili seçin.</string>
+    <string name="home_screen_setup_required_description">Bir izin eksik.</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s duraklatıldı.</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s etkin.</string>
+    <string name="home_screen_work_profile_unknown_description">Uygulama, profilin etkin mi duraklatılmış mı olduğunu anlayamadı.</string>
+    <string name="home_screen_issue_pending">Bir sonraki zamanlama güncellemesi bekleniyor.</string>
+    <string name="home_screen_issue_schedule_disabled">Zamanlama kapalı.</string>
+    <string name="home_screen_issue_schedule_incomplete">Zamanlama eksik.</string>
+    <string name="home_screen_issue_schedule_invalid">Devam ve duraklatma saatleri farklı olmalı.</string>
+    <string name="home_screen_issue_selected_profile_missing">Seçilen iş profili artık yok. Başka bir profil seçin.</string>
+    <string name="home_screen_issue_work_profile_unavailable">Son zamanlanmış değişiklikte iş profili kullanılamıyordu.</string>
+    <string name="home_screen_issue_permission_missing">Son zamanlanmış değişiklikte izin eksikti.</string>
+    <string name="home_screen_issue_credential_required">Son zamanlanmış devam işlemi için iş profilinin kilidini açın.</string>
+    <string name="home_screen_issue_android_request_rejected">Android son zamanlanmış değişikliği reddetti.</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">Alarm erişimi eksik.</string>
+    <string name="home_screen_issue_runtime_exception">Son zamanlanmış değişiklik başarısız oldu. Tanılamaya bakın.</string>
+    <string name="shortcut_outdated">Bu kısayol eski. Work Profile Toggle içinden yeniden oluşturun.</string>
+    <string name="action_failed_message">İş profili değiştirilemedi. Tanılamaya bakın.</string>
+    <string name="action_resume_pending_message">Android isterse devam ettirmeyi tamamlamak için iş profilinin kilidini açın.</string>
+    <string name="action_pause_rejected_message">Android iş profilini duraklatmadı.</string>
+    <string name="permission_card_title">İzin verin</string>
+    <string name="copy_command">Komutu kopyala</string>
+    <string name="copied">Kopyalandı.</string>
+    <string name="details">Ayrıntılar</string>
+    <string name="back">Geri</string>
+    <string name="change_profile">Profili değiştir</string>
+    <string name="toggle_action">Aç/kapat</string>
+    <string name="profile_details">Tanıtıcı: %1$s\nSeri no: %2$s\nSessiz mod: %3$s</string>
+    <string name="schedule_resume_label">Devam</string>
+    <string name="schedule_pause_label">Duraklat</string>
+    <string name="schedule_switch_description">Zamanlamayı kullan</string>
+    <string name="schedule_allow_alarms">Alarmlara izin ver</string>
+    <string name="schedule_summary_not_set">Açmak için iki saati de ayarlayın.</string>
+    <string name="schedule_summary_incomplete">İki saati ve en az bir günü ayarlayın.</string>
+    <string name="schedule_summary_off">Kapalı</string>
+    <string name="schedule_summary_on">Açık</string>
+    <string name="schedule_summary_blocked">Alarm erişimi bekleniyor</string>
+    <string name="schedule_summary_next_pause">Duraklatma: %1$s, %2$s</string>
+    <string name="schedule_summary_next_resume">Devam: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Duraklatma ertelendi. %1$s</string>
+    <string name="schedule_summary_skipped">Bugün duraklatma yok. %1$s</string>
+    <string name="pause_warning_channel">Duraklatma öncesi uyarı</string>
+    <string name="pause_warning_title">İş profili duraklatılacak: %1$s</string>
+    <string name="pause_warning_postpone">30 dk ertele</string>
+    <string name="pause_warning_skip">Bugün değil</string>
+    <string name="pause_warning_blocked">Duraklatmadan önce uyarılmak ve onu ertelemek için bildirimlere izin verin.</string>
+    <string name="pause_warning_allow">Bildirimlere izin ver</string>
+    <string name="clear_schedule_title">Zamanlama temizlensin mi?</string>
+    <string name="clear_schedule_description">Saatler ve günler silinecek. İş profili şu anki durumunda kalır.</string>
+    <string name="permission_description">Android, bu uygulamanın iş profilini duraklatmasına ancak bir kerelik bir izinden sonra olanak tanır.</string>
+    <string name="shizuku_setup_title">Bu telefonda, Shizuku ile</string>
+    <string name="shizuku_not_installed_description">Shizuku, Android 11 ve sonrasında izni bilgisayarsız verebilen ayrı bir uygulamadır.</string>
+    <string name="shizuku_not_running_description">Shizuku’yu başlatın, sonra buraya dönün.</string>
+    <string name="shizuku_running_description">Shizuku çalışıyor. Bu uygulamaya izin vermenizi isteyecek.</string>
+    <string name="shizuku_get_action">Shizuku’yu edin</string>
+    <string name="shizuku_open_action">Shizuku’yu aç</string>
+    <string name="shizuku_grant_action">Shizuku ile izin ver</string>
+    <string name="adb_setup_title">Veya bilgisayardan</string>
+    <string name="shizuku_granted_message">İzin verildi.</string>
+    <string name="shizuku_not_running_message">Shizuku çalışmıyor.</string>
+    <string name="shizuku_unsupported_message">Burada kullanmak için Shizuku’yu güncelleyin.</string>
+    <string name="shizuku_denied_message">Shizuku içinde bu uygulamaya izin verip tekrar deneyin.</string>
+    <string name="shizuku_failed_message">İzin verilemedi. Tanılamaya bakın.</string>
+    <string name="shizuku_open_failed_message">Shizuku açılamadı.</string>
+    <string name="shizuku_grant_failed_result">Shizuku ile kurulum başarısız: %1$s</string>
+    <string name="create_profile_title">İş profili nasıl oluşturulur</string>
+    <string name="create_profile_for_work">İş için: genellikle iş hesabınızı eklerken BT ekibiniz kurar.</string>
+    <string name="create_profile_for_personal">Kişisel kullanım için: bu ücretsiz uygulamalardan biri oluşturabilir.</string>
+    <string name="create_profile_limit">Bir telefonda yalnızca bir iş profili olabilir.</string>
+    <string name="link_open_failed_message">Bağlantı açılamadı.</string>
+    <string name="quick_settings_tile_label">İş profili</string>
+    <string name="quick_settings_subtitle_active">Etkin</string>
+    <string name="quick_settings_subtitle_paused">Duraklatıldı</string>
+    <string name="quick_settings_subtitle_setup_needed">Kurulum gerekli</string>
+    <string name="section_expanded">Genişletildi</string>
+    <string name="section_collapsed">Daraltıldı</string>
+    <string-array name="schedule_day_initials">
+        <item>P</item>
+        <item>S</item>
+        <item>Ç</item>
+        <item>P</item>
+        <item>C</item>
+        <item>C</item>
+        <item>P</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>Pazartesi</item>
+        <item>Salı</item>
+        <item>Çarşamba</item>
+        <item>Perşembe</item>
+        <item>Cuma</item>
+        <item>Cumartesi</item>
+        <item>Pazar</item>
+    </string-array>
+</resources>

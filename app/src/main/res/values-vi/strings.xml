@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">Thiết lập</string>
+    <string name="setup_required">Cần thiết lập</string>
+    <string name="check_again">Kiểm tra lại</string>
+    <string name="schedule_title">Lịch</string>
+    <string name="schedule_exact_alarm_missing_description">Để bật tắt hồ sơ công việc đúng giờ, lịch cần quyền \"Chuông báo và lời nhắc\".</string>
+    <string name="schedule_exact_alarm_settings_unavailable">Không mở được phần cài đặt ứng dụng.</string>
+    <string name="copy_schedule_diagnostics">Sao chép thông tin chẩn đoán lịch</string>
+    <string name="schedule_diagnostics_clip_label">Chẩn đoán lịch</string>
+    <string name="schedule_time_not_set">Chưa đặt</string>
+    <string name="schedule_set_pause_time">Đặt giờ tạm dừng</string>
+    <string name="schedule_set_resume_time">Đặt giờ bật lại</string>
+    <string name="schedule_save">Lưu</string>
+    <string name="diagnostics_title">Chẩn đoán</string>
+    <string name="adb_setup_description">Chạy lệnh này trên máy tính có ADB:</string>
+    <string name="shortcut_enable_short_label">Tạm dừng: %1$s</string>
+    <string name="shortcut_disable_short_label">Bật: %1$s</string>
+    <string name="shortcut_toggle_short_label">Chuyển: %1$s</string>
+    <string name="shortcut_enable_long_label">Tạm dừng hồ sơ công việc: %1$s</string>
+    <string name="shortcut_disable_long_label">Bật lại hồ sơ công việc: %1$s</string>
+    <string name="shortcut_toggle_long_label">Bật/tắt hồ sơ công việc: %1$s</string>
+    <string name="legacy_shortcut_picker_title">Chọn thao tác cho lối tắt</string>
+    <string name="legacy_shortcut_picker_description">Chọn hồ sơ và thao tác để tạo lối tắt Android kiểu cũ cho ứng dụng tự động hóa.</string>
+    <string name="legacy_shortcut_picker_empty">Không có hồ sơ nào bật tắt được để tạo lối tắt.</string>
+    <string name="shortcuts_updated">Lối tắt trên biểu tượng: đã dùng %1$d/%2$d.</string>
+    <string name="no_action_executed">Chưa thực hiện thao tác nào.</string>
+    <string name="last_result">Kết quả gần nhất:\n%1$s</string>
+    <string name="profiles_found">Số hồ sơ bật tắt được: %1$d</string>
+    <string name="no_switchable_profiles">Không có hồ sơ nào bật tắt được. Hồ sơ chính bị ẩn vì Android không cho phép tắt.</string>
+    <string name="profile_fallback_label">Hồ sơ %1$d (số sê-ri %2$d)</string>
+    <string name="profile_serial_diagnostic_label">Hồ sơ bị lỗi số sê-ri</string>
+    <string name="profile_serial_invalid">số sê-ri không hợp lệ -1</string>
+    <string name="operation_enable_quiet_mode">tạm dừng hồ sơ công việc</string>
+    <string name="operation_disable_quiet_mode">bật lại hồ sơ công việc</string>
+    <string name="operation_toggle_quiet_mode">bật/tắt hồ sơ công việc</string>
+    <string name="operation_returned">Thao tác \"%1$s\" cho %2$s trả về %3$s lúc %4$s.</string>
+    <string name="operation_failed">Thao tác \"%1$s\" thất bại với %2$s: %3$s</string>
+    <string name="home_screen_pause_action">Tạm dừng</string>
+    <string name="home_screen_resume_action">Bật lại</string>
+    <string name="home_screen_choose_profile_action">Chọn hồ sơ</string>
+    <string name="home_screen_clear_schedule_action">Xóa lịch</string>
+    <string name="home_screen_no_work_profile_title">Không có hồ sơ công việc</string>
+    <string name="home_screen_choose_work_profile_title">Chọn hồ sơ công việc</string>
+    <string name="home_screen_work_profile_paused_title">Hồ sơ công việc đang tạm dừng</string>
+    <string name="home_screen_work_profile_active_title">Hồ sơ công việc đang bật</string>
+    <string name="home_screen_work_profile_unknown_title">Không rõ trạng thái hồ sơ</string>
+    <string name="home_screen_no_work_profile_description">Tạo hoặc bật một hồ sơ công việc rồi kiểm tra lại.</string>
+    <string name="home_screen_choose_work_profile_description">Chọn hồ sơ mà ứng dụng này sẽ điều khiển.</string>
+    <string name="home_screen_setup_required_description">Còn thiếu một quyền.</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s đang tạm dừng.</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s đang bật.</string>
+    <string name="home_screen_work_profile_unknown_description">Ứng dụng không xác định được hồ sơ đang bật hay tạm dừng.</string>
+    <string name="home_screen_issue_pending">Đang chờ lần cập nhật lịch tiếp theo.</string>
+    <string name="home_screen_issue_schedule_disabled">Lịch đang tắt.</string>
+    <string name="home_screen_issue_schedule_incomplete">Lịch chưa đầy đủ.</string>
+    <string name="home_screen_issue_schedule_invalid">Giờ bật lại và giờ tạm dừng phải khác nhau.</string>
+    <string name="home_screen_issue_selected_profile_missing">Hồ sơ công việc đã chọn không còn. Hãy chọn hồ sơ khác.</string>
+    <string name="home_screen_issue_work_profile_unavailable">Hồ sơ công việc không khả dụng ở lần thay đổi theo lịch gần nhất.</string>
+    <string name="home_screen_issue_permission_missing">Thiếu quyền ở lần thay đổi theo lịch gần nhất.</string>
+    <string name="home_screen_issue_credential_required">Mở khóa hồ sơ công việc để hoàn tất lần bật lại theo lịch gần nhất.</string>
+    <string name="home_screen_issue_android_request_rejected">Android đã từ chối lần thay đổi theo lịch gần nhất.</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">Thiếu quyền đặt chuông báo.</string>
+    <string name="home_screen_issue_runtime_exception">Lần thay đổi theo lịch gần nhất thất bại. Xem phần Chẩn đoán.</string>
+    <string name="shortcut_outdated">Lối tắt này đã cũ. Hãy tạo lại từ Work Profile Toggle.</string>
+    <string name="action_failed_message">Không thay đổi được hồ sơ công việc. Xem phần Chẩn đoán.</string>
+    <string name="action_resume_pending_message">Nếu Android yêu cầu, hãy mở khóa hồ sơ công việc để bật lại.</string>
+    <string name="action_pause_rejected_message">Android đã không tạm dừng hồ sơ công việc.</string>
+    <string name="permission_card_title">Cấp quyền</string>
+    <string name="copy_command">Sao chép lệnh</string>
+    <string name="copied">Đã sao chép.</string>
+    <string name="details">Chi tiết</string>
+    <string name="back">Quay lại</string>
+    <string name="change_profile">Đổi hồ sơ</string>
+    <string name="toggle_action">Bật/tắt</string>
+    <string name="profile_details">Mã định danh: %1$s\nSố sê-ri: %2$s\nChế độ yên lặng: %3$s</string>
+    <string name="schedule_resume_label">Bật lại</string>
+    <string name="schedule_pause_label">Tạm dừng</string>
+    <string name="schedule_switch_description">Chạy theo lịch</string>
+    <string name="schedule_allow_alarms">Cho phép chuông báo</string>
+    <string name="schedule_summary_not_set">Đặt cả hai giờ để bật lịch.</string>
+    <string name="schedule_summary_incomplete">Đặt cả hai giờ và ít nhất một ngày.</string>
+    <string name="schedule_summary_off">Tắt</string>
+    <string name="schedule_summary_on">Bật</string>
+    <string name="schedule_summary_blocked">Đang chờ quyền chuông báo</string>
+    <string name="schedule_summary_next_pause">Tạm dừng: %1$s, %2$s</string>
+    <string name="schedule_summary_next_resume">Bật lại: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Đã hoãn tạm dừng. %1$s</string>
+    <string name="schedule_summary_skipped">Hôm nay không tạm dừng. %1$s</string>
+    <string name="pause_warning_channel">Cảnh báo trước khi tạm dừng</string>
+    <string name="pause_warning_title">Hồ sơ công việc sẽ tạm dừng lúc %1$s</string>
+    <string name="pause_warning_postpone">Hoãn 30 phút</string>
+    <string name="pause_warning_skip">Bỏ qua hôm nay</string>
+    <string name="pause_warning_blocked">Cho phép thông báo để được nhắc trước khi tạm dừng và có thể hoãn.</string>
+    <string name="pause_warning_allow">Cho phép thông báo</string>
+    <string name="clear_schedule_title">Xóa lịch?</string>
+    <string name="clear_schedule_description">Giờ và ngày sẽ bị xóa. Hồ sơ công việc giữ nguyên trạng thái hiện tại.</string>
+    <string name="permission_description">Android chỉ cho phép ứng dụng này tạm dừng hồ sơ công việc sau khi được cấp quyền một lần.</string>
+    <string name="shizuku_setup_title">Ngay trên điện thoại, bằng Shizuku</string>
+    <string name="shizuku_not_installed_description">Shizuku là một ứng dụng riêng, có thể cấp quyền mà không cần máy tính trên Android 11 trở lên.</string>
+    <string name="shizuku_not_running_description">Khởi động Shizuku rồi quay lại đây.</string>
+    <string name="shizuku_running_description">Shizuku đang chạy. Nó sẽ hỏi bạn có cho phép ứng dụng này không.</string>
+    <string name="shizuku_get_action">Tải Shizuku</string>
+    <string name="shizuku_open_action">Mở Shizuku</string>
+    <string name="shizuku_grant_action">Cấp bằng Shizuku</string>
+    <string name="adb_setup_title">Hoặc từ máy tính</string>
+    <string name="shizuku_granted_message">Đã cấp quyền.</string>
+    <string name="shizuku_not_running_message">Shizuku chưa chạy.</string>
+    <string name="shizuku_unsupported_message">Cập nhật Shizuku để dùng ở đây.</string>
+    <string name="shizuku_denied_message">Cho phép ứng dụng này trong Shizuku rồi thử lại.</string>
+    <string name="shizuku_failed_message">Không cấp được quyền. Xem phần Chẩn đoán.</string>
+    <string name="shizuku_open_failed_message">Không mở được Shizuku.</string>
+    <string name="shizuku_grant_failed_result">Thiết lập bằng Shizuku thất bại: %1$s</string>
+    <string name="create_profile_title">Cách tạo hồ sơ công việc</string>
+    <string name="create_profile_for_work">Cho công việc: bộ phận CNTT thiết lập, thường khi bạn thêm tài khoản công việc.</string>
+    <string name="create_profile_for_personal">Cho cá nhân: một trong các ứng dụng miễn phí này có thể tạo hồ sơ.</string>
+    <string name="create_profile_limit">Mỗi điện thoại chỉ có thể có một hồ sơ công việc.</string>
+    <string name="link_open_failed_message">Không mở được liên kết.</string>
+    <string name="quick_settings_tile_label">Hồ sơ công việc</string>
+    <string name="quick_settings_subtitle_active">Đang bật</string>
+    <string name="quick_settings_subtitle_paused">Tạm dừng</string>
+    <string name="quick_settings_subtitle_setup_needed">Cần thiết lập</string>
+    <string name="section_expanded">Đã mở rộng</string>
+    <string name="section_collapsed">Đã thu gọn</string>
+    <string-array name="schedule_day_initials">
+        <item>T2</item>
+        <item>T3</item>
+        <item>T4</item>
+        <item>T5</item>
+        <item>T6</item>
+        <item>T7</item>
+        <item>CN</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>Thứ Hai</item>
+        <item>Thứ Ba</item>
+        <item>Thứ Tư</item>
+        <item>Thứ Năm</item>
+        <item>Thứ Sáu</item>
+        <item>Thứ Bảy</item>
+        <item>Chủ Nhật</item>
+    </string-array>
+</resources>

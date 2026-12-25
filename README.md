@@ -13,6 +13,7 @@ Some phones can schedule the work profile in Digital Wellbeing or in the manufac
 - **One button** to pause or resume your work profile.
 - **A weekly schedule:** choose when work starts, when it ends, and on which days.
 - **Shortcuts** for your launcher and for automation apps such as MacroDroid.
+- **Your language:** English, Arabic, Bengali, Chinese (Simplified), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish and Vietnamese.
 - **No network access, ads or analytics.**
 
 ## Before you start

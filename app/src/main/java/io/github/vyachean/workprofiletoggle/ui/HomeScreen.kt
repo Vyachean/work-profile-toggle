@@ -47,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import io.github.vyachean.workprofiletoggle.HomePrimaryState
 import io.github.vyachean.workprofiletoggle.HomeUiState
@@ -311,7 +312,8 @@ private fun ComputerSetup(actions: HomeScreenActions) {
         SelectionContainer {
             Text(
                 text = stringResource(R.string.adb_grant_command),
-                style = MaterialTheme.typography.bodySmall,
+                // A shell command reads left to right in every language.
+                style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
                 fontFamily = FontFamily.Monospace,
                 modifier = Modifier.padding(12.dp),
             )

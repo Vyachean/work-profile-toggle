@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">Настройка</string>
+    <string name="setup_required">Нужна настройка</string>
+    <string name="check_again">Проверить снова</string>
+    <string name="schedule_title">Расписание</string>
+    <string name="schedule_exact_alarm_missing_description">Чтобы переключать рабочий профиль в заданное время, расписанию нужен доступ «Будильники и напоминания».</string>
+    <string name="schedule_exact_alarm_settings_unavailable">Не удалось открыть настройки приложения.</string>
+    <string name="copy_schedule_diagnostics">Скопировать диагностику расписания</string>
+    <string name="schedule_diagnostics_clip_label">Диагностика расписания</string>
+    <string name="schedule_time_not_set">Не задано</string>
+    <string name="schedule_set_pause_time">Время паузы</string>
+    <string name="schedule_set_resume_time">Время включения</string>
+    <string name="schedule_save">Сохранить</string>
+    <string name="diagnostics_title">Диагностика</string>
+    <string name="adb_setup_description">Выполните эту команду на компьютере с ADB:</string>
+    <string name="shortcut_enable_short_label">Пауза: %1$s</string>
+    <string name="shortcut_disable_short_label">Вкл.: %1$s</string>
+    <string name="shortcut_toggle_short_label">Перекл.: %1$s</string>
+    <string name="shortcut_enable_long_label">Приостановить рабочий профиль: %1$s</string>
+    <string name="shortcut_disable_long_label">Включить рабочий профиль: %1$s</string>
+    <string name="shortcut_toggle_long_label">Переключить рабочий профиль: %1$s</string>
+    <string name="legacy_shortcut_picker_title">Выберите действие ярлыка</string>
+    <string name="legacy_shortcut_picker_description">Выберите профиль и действие для обычного ярлыка Android, которым смогут пользоваться приложения автоматизации.</string>
+    <string name="legacy_shortcut_picker_empty">Нет переключаемых профилей, для которых можно создать ярлык.</string>
+    <string name="shortcuts_updated">Ярлыки на значке приложения: занято %1$d из %2$d.</string>
+    <string name="no_action_executed">Действий ещё не было.</string>
+    <string name="last_result">Последний результат:\n%1$s</string>
+    <string name="profiles_found">Найдено переключаемых профилей: %1$d</string>
+    <string name="no_switchable_profiles">Переключаемые профили не найдены. Основной профиль скрыт, потому что Android не разрешает его переключать.</string>
+    <string name="profile_fallback_label">Профиль %1$d (серийный номер %2$d)</string>
+    <string name="profile_serial_diagnostic_label">Профиль с ошибкой серийного номера</string>
+    <string name="profile_serial_invalid">недопустимый серийный номер -1</string>
+    <string name="operation_enable_quiet_mode">приостановка рабочего профиля</string>
+    <string name="operation_disable_quiet_mode">включение рабочего профиля</string>
+    <string name="operation_toggle_quiet_mode">переключение рабочего профиля</string>
+    <string name="operation_returned">Операция «%1$s» для %2$s вернула %3$s в %4$s.</string>
+    <string name="operation_failed">Операция «%1$s» не выполнена, %2$s: %3$s</string>
+    <string name="home_screen_pause_action">Пауза</string>
+    <string name="home_screen_resume_action">Включить</string>
+    <string name="home_screen_choose_profile_action">Выбрать профиль</string>
+    <string name="home_screen_clear_schedule_action">Очистить расписание</string>
+    <string name="home_screen_no_work_profile_title">Рабочий профиль не найден</string>
+    <string name="home_screen_choose_work_profile_title">Выберите рабочий профиль</string>
+    <string name="home_screen_work_profile_paused_title">Рабочий профиль приостановлен</string>
+    <string name="home_screen_work_profile_active_title">Рабочий профиль включён</string>
+    <string name="home_screen_work_profile_unknown_title">Состояние профиля неизвестно</string>
+    <string name="home_screen_no_work_profile_description">Создайте или включите рабочий профиль и проверьте снова.</string>
+    <string name="home_screen_choose_work_profile_description">Выберите профиль, которым будет управлять приложение.</string>
+    <string name="home_screen_setup_required_description">Не хватает одного разрешения.</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s: приостановлен.</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s: включён.</string>
+    <string name="home_screen_work_profile_unknown_description">Приложению не удалось определить, включён он или приостановлен.</string>
+    <string name="home_screen_issue_pending">Ожидается следующее обновление расписания.</string>
+    <string name="home_screen_issue_schedule_disabled">Расписание выключено.</string>
+    <string name="home_screen_issue_schedule_incomplete">Расписание заполнено не полностью.</string>
+    <string name="home_screen_issue_schedule_invalid">Время включения и паузы должно различаться.</string>
+    <string name="home_screen_issue_selected_profile_missing">Выбранный рабочий профиль исчез. Выберите другой.</string>
+    <string name="home_screen_issue_work_profile_unavailable">Во время последнего переключения по расписанию рабочий профиль был недоступен.</string>
+    <string name="home_screen_issue_permission_missing">Во время последнего переключения по расписанию не было разрешения.</string>
+    <string name="home_screen_issue_credential_required">Чтобы включить профиль по расписанию, разблокируйте рабочий профиль.</string>
+    <string name="home_screen_issue_android_request_rejected">Android отклонил последнее переключение по расписанию.</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">Нет доступа к будильникам.</string>
+    <string name="home_screen_issue_runtime_exception">Последнее переключение по расписанию не удалось. Подробности в диагностике.</string>
+    <string name="shortcut_outdated">Этот ярлык устарел. Создайте его заново в Work Profile Toggle.</string>
+    <string name="action_failed_message">Не удалось переключить рабочий профиль. Подробности в диагностике.</string>
+    <string name="action_resume_pending_message">Если Android попросит, разблокируйте рабочий профиль, чтобы включить его.</string>
+    <string name="action_pause_rejected_message">Android не приостановил рабочий профиль.</string>
+    <string name="permission_card_title">Выдайте разрешение</string>
+    <string name="copy_command">Скопировать команду</string>
+    <string name="copied">Скопировано.</string>
+    <string name="details">Подробнее</string>
+    <string name="back">Назад</string>
+    <string name="change_profile">Сменить профиль</string>
+    <string name="toggle_action">Переключить</string>
+    <string name="profile_details">Идентификатор: %1$s\nСерийный номер: %2$s\nТихий режим: %3$s</string>
+    <string name="schedule_resume_label">Включить</string>
+    <string name="schedule_pause_label">Пауза</string>
+    <string name="schedule_switch_description">Работа по расписанию</string>
+    <string name="schedule_allow_alarms">Разрешить будильники</string>
+    <string name="schedule_summary_not_set">Укажите время включения и паузы, чтобы запустить расписание.</string>
+    <string name="schedule_summary_incomplete">Укажите время включения и паузы и хотя бы один день.</string>
+    <string name="schedule_summary_off">Выключено</string>
+    <string name="schedule_summary_on">Включено</string>
+    <string name="schedule_summary_blocked">Нужен доступ к будильникам</string>
+    <string name="schedule_summary_next_pause">Пауза: %1$s, %2$s</string>
+    <string name="schedule_summary_next_resume">Включение: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Пауза отложена. %1$s</string>
+    <string name="schedule_summary_skipped">Сегодня без паузы. %1$s</string>
+    <string name="pause_warning_channel">Предупреждение перед паузой</string>
+    <string name="pause_warning_title">Рабочий профиль будет приостановлен в %1$s</string>
+    <string name="pause_warning_postpone">Отложить на 30 мин</string>
+    <string name="pause_warning_skip">Не сегодня</string>
+    <string name="pause_warning_blocked">Разрешите уведомления, чтобы получать предупреждение перед паузой и откладывать её.</string>
+    <string name="pause_warning_allow">Разрешить уведомления</string>
+    <string name="clear_schedule_title">Очистить расписание?</string>
+    <string name="clear_schedule_description">Время и дни будут удалены. Рабочий профиль останется в текущем состоянии.</string>
+    <string name="permission_description">Android разрешает приложению приостанавливать рабочий профиль только после однократной выдачи разрешения.</string>
+    <string name="shizuku_setup_title">На этом телефоне через Shizuku</string>
+    <string name="shizuku_not_installed_description">Shizuku — отдельное приложение, которое может выдать разрешение без компьютера на Android 11 и новее.</string>
+    <string name="shizuku_not_running_description">Запустите Shizuku и вернитесь сюда.</string>
+    <string name="shizuku_running_description">Shizuku запущен. Он спросит, разрешить ли доступ этому приложению.</string>
+    <string name="shizuku_get_action">Скачать Shizuku</string>
+    <string name="shizuku_open_action">Открыть Shizuku</string>
+    <string name="shizuku_grant_action">Выдать через Shizuku</string>
+    <string name="adb_setup_title">Или с компьютера</string>
+    <string name="shizuku_granted_message">Разрешение выдано.</string>
+    <string name="shizuku_not_running_message">Shizuku не запущен.</string>
+    <string name="shizuku_unsupported_message">Обновите Shizuku, чтобы использовать его здесь.</string>
+    <string name="shizuku_denied_message">Разрешите доступ этому приложению в Shizuku и повторите.</string>
+    <string name="shizuku_failed_message">Не удалось выдать разрешение. Подробности в диагностике.</string>
+    <string name="shizuku_open_failed_message">Не удалось открыть Shizuku.</string>
+    <string name="shizuku_grant_failed_result">Ошибка настройки через Shizuku: %1$s</string>
+    <string name="create_profile_title">Как создать рабочий профиль</string>
+    <string name="create_profile_for_work">Для работы: его настраивает ИТ-отдел, обычно при добавлении рабочего аккаунта.</string>
+    <string name="create_profile_for_personal">Для личного использования: профиль можно создать одним из этих бесплатных приложений.</string>
+    <string name="create_profile_limit">На телефоне может быть только один рабочий профиль.</string>
+    <string name="link_open_failed_message">Не удалось открыть ссылку.</string>
+    <string name="quick_settings_tile_label">Рабочий профиль</string>
+    <string name="quick_settings_subtitle_active">Включён</string>
+    <string name="quick_settings_subtitle_paused">На паузе</string>
+    <string name="quick_settings_subtitle_setup_needed">Нужна настройка</string>
+    <string name="section_expanded">Развёрнуто</string>
+    <string name="section_collapsed">Свёрнуто</string>
+    <string-array name="schedule_day_initials">
+        <item>П</item>
+        <item>В</item>
+        <item>С</item>
+        <item>Ч</item>
+        <item>П</item>
+        <item>С</item>
+        <item>В</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>Понедельник</item>
+        <item>Вторник</item>
+        <item>Среда</item>
+        <item>Четверг</item>
+        <item>Пятница</item>
+        <item>Суббота</item>
+        <item>Воскресенье</item>
+    </string-array>
+</resources>
