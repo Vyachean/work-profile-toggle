@@ -1,5 +1,6 @@
 package io.github.vyachean.workprofiletoggle.ui
 
+import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -43,6 +44,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import io.github.vyachean.workprofiletoggle.HomePrimaryState
@@ -170,7 +173,9 @@ private fun StatusCard(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(text = statusTitle(state.primary), style = MaterialTheme.typography.headlineSmall)
-                    Text(text = statusDescription(state), style = MaterialTheme.typography.bodyMedium)
+                    statusDescription(state)?.let {
+                        Text(text = it, style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
             }
             val buttonModifier = Modifier.fillMaxWidth().height(56.dp)
@@ -246,25 +251,7 @@ private fun PermissionCard(
                 ),
             )
         }
-        Text(stringResource(R.string.adb_setup_title), style = MaterialTheme.typography.titleMedium)
-        Text(stringResource(R.string.adb_setup_description), style = MaterialTheme.typography.bodyMedium)
-        Surface(
-            color = MaterialTheme.colorScheme.surfaceContainerHighest,
-            shape = MaterialTheme.shapes.medium,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            SelectionContainer {
-                Text(
-                    text = stringResource(R.string.adb_grant_command),
-                    style = MaterialTheme.typography.bodySmall,
-                    fontFamily = FontFamily.Monospace,
-                    modifier = Modifier.padding(12.dp),
-                )
-            }
-        }
-        OutlinedButton(onClick = actions::copySetupText, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.copy_command))
-        }
+        ComputerSetup(actions)
         TextButton(onClick = actions::checkAgain, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.check_again))
         }
@@ -296,6 +283,45 @@ private const val HAVEN_URL = "https://github.com/Kenneth-Cho-InfoSec/Haven/rele
 private const val SHELTER_URL = "https://f-droid.org/packages/net.typeblog.shelter/"
 private const val ISLAND_URL = "https://play.google.com/store/apps/details?id=com.oasisfeng.island"
 
+/** The ADB path. It stays folded away unless Shizuku cannot work without a computer anyway. */
+@Composable
+private fun ComputerSetup(actions: HomeScreenActions) {
+    // Before Android 11 Shizuku itself has to be started from a computer.
+    var expanded by rememberSaveable { mutableStateOf(Build.VERSION.SDK_INT < Build.VERSION_CODES.R) }
+    val stateText = stringResource(if (expanded) R.string.section_expanded else R.string.section_collapsed)
+
+    TextButton(
+        onClick = { expanded = !expanded },
+        modifier = Modifier.fillMaxWidth().semantics { stateDescription = stateText },
+    ) {
+        Text(stringResource(R.string.adb_setup_title), modifier = Modifier.weight(1f))
+        Icon(
+            painter = painterResource(if (expanded) R.drawable.ic_expand_less else R.drawable.ic_expand_more),
+            contentDescription = null,
+        )
+    }
+    if (!expanded) return
+
+    Text(stringResource(R.string.adb_setup_description), style = MaterialTheme.typography.bodyMedium)
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        SelectionContainer {
+            Text(
+                text = stringResource(R.string.adb_grant_command),
+                style = MaterialTheme.typography.bodySmall,
+                fontFamily = FontFamily.Monospace,
+                modifier = Modifier.padding(12.dp),
+            )
+        }
+    }
+    OutlinedButton(onClick = actions::copySetupText, modifier = Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.copy_command))
+    }
+}
+
 @Composable
 internal fun SectionCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Card(
@@ -324,7 +350,13 @@ private fun statusTitle(state: HomePrimaryState): String = stringResource(
 )
 
 @Composable
-private fun statusDescription(state: HomeUiState): String {
+private fun statusDescription(state: HomeUiState): String? {
+    // With a single profile the title already says everything.
+    val onlyRepeatsTitle = state.setup.profileOptions.size <= 1 &&
+        (state.primary == HomePrimaryState.WORK_PROFILE_ACTIVE ||
+            state.primary == HomePrimaryState.WORK_PROFILE_PAUSED)
+    if (onlyRepeatsTitle) return null
+
     val label = state.setup.selectedProfileLabel.orEmpty()
     return when (state.primary) {
         HomePrimaryState.NO_WORK_PROFILE -> stringResource(R.string.home_screen_no_work_profile_description)

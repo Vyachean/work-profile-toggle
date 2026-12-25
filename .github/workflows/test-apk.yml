@@ -1,0 +1,115 @@
+name: Test APK
+
+# A release-signed APK from main for checking on a device before a release.
+# Nothing is tagged or published.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-apk:
+    name: Build release-signed test APK
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Decode release keystore
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ]; then
+            echo "RELEASE_KEYSTORE_BASE64 is required." >&2
+            exit 1
+          fi
+
+          keystore_path="$RUNNER_TEMP/work-profile-toggle-release.keystore"
+          normalized_keystore_base64="$(printf '%s' "$RELEASE_KEYSTORE_BASE64" | tr -d '\r\n[:space:]')"
+          printf '%s' "$normalized_keystore_base64" | base64 --decode > "$keystore_path"
+          echo "RELEASE_KEYSTORE_PATH=$keystore_path" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        env:
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_PATH" ]; then
+            echo "RELEASE_KEYSTORE_PATH is required." >&2
+            exit 1
+          fi
+          if [ -z "$RELEASE_KEYSTORE_PASSWORD" ]; then
+            echo "RELEASE_KEYSTORE_PASSWORD is required." >&2
+            exit 1
+          fi
+          if [ -z "$RELEASE_KEY_ALIAS" ]; then
+            echo "RELEASE_KEY_ALIAS is required." >&2
+            exit 1
+          fi
+          if [ -z "$RELEASE_KEY_PASSWORD" ]; then
+            echo "RELEASE_KEY_PASSWORD is required." >&2
+            exit 1
+          fi
+
+          sh ./gradlew \
+            -PreleaseKeystorePath="$RELEASE_KEYSTORE_PATH" \
+            -PreleaseKeystorePassword="$RELEASE_KEYSTORE_PASSWORD" \
+            -PreleaseKeyAlias="$RELEASE_KEY_ALIAS" \
+            -PreleaseKeyPassword="$RELEASE_KEY_PASSWORD" \
+            assembleRelease
+
+      - name: Verify release APK
+        env:
+          RELEASE_CERT_SHA256: ${{ secrets.RELEASE_CERT_SHA256 }}
+        run: |
+          apksigner_path="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          if [ -z "$apksigner_path" ]; then
+            echo "apksigner was not found under $ANDROID_HOME/build-tools" >&2
+            exit 1
+          fi
+
+          certs="$($apksigner_path verify --print-certs app/build/outputs/apk/release/app-release.apk)"
+          printf '%s\n' "$certs"
+
+          if [ -n "$RELEASE_CERT_SHA256" ]; then
+            expected_sha256="$(printf '%s' "$RELEASE_CERT_SHA256" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]:')"
+            actual_sha256="$(printf '%s\n' "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p; s/^V[0-9].*Signer: certificate SHA-256 digest: //p' | head -n 1 | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]:')"
+
+            if [ -z "$actual_sha256" ]; then
+              echo "Could not read release APK signing certificate SHA-256." >&2
+              exit 1
+            fi
+            if [ "$actual_sha256" != "$expected_sha256" ]; then
+              echo "Unexpected release APK signing certificate SHA-256: $actual_sha256" >&2
+              echo "Expected: $expected_sha256" >&2
+              exit 1
+            fi
+          else
+            echo "RELEASE_CERT_SHA256 is not configured; skipping fixed release certificate fingerprint check."
+          fi
+
+      - name: Upload test APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: work-profile-toggle-test-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 7
