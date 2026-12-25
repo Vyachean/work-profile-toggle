@@ -177,8 +177,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Notes written for users, when there are any; otherwise the list of changes.
+          notes_file="docs/release-notes/${RELEASE_TAG}.md"
+          if [ -f "$notes_file" ]; then
+            notes=(--notes-file "$notes_file")
+          else
+            notes=(--generate-notes)
+          fi
+
           gh release create "$RELEASE_TAG" \
             release-artifacts/*.apk \
             --title "$RELEASE_TAG" \
-            --generate-notes \
+            "${notes[@]}" \
             --verify-tag
