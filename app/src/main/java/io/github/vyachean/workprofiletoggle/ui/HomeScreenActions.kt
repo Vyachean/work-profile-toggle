@@ -12,6 +12,7 @@ internal interface HomeScreenActions {
     fun copySetupText()
     fun grantWithShizuku()
     fun openShizuku()
+    fun openLink(url: String)
     fun setPauseTime(time: ScheduleTime)
     fun setResumeTime(time: ScheduleTime)
     fun setActiveDays(days: Set<ScheduleDay>)

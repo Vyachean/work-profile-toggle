@@ -81,6 +81,7 @@ The current app can:
 - persist the last schedule runtime result;
 - show saved schedule values, the next scheduled action, and current blocking issues;
 - expose technical details and advanced profile actions through Diagnostics;
+- when no work profile is found, say how one can be created and link to Haven, Island, and Shelter;
 - build stable CI debug APK artifacts;
 - publish signed release APKs through the configured GitHub Actions release workflow.
 
