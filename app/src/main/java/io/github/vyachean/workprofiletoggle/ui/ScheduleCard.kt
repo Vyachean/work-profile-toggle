@@ -101,6 +101,17 @@ internal fun ScheduleCard(
 
         ScheduleProblem(schedule, actions)
 
+        if (schedule.pauseWarningsBlocked) {
+            Text(
+                stringResource(R.string.pause_warning_blocked),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedButton(onClick = actions::allowPauseWarnings) {
+                Text(stringResource(R.string.pause_warning_allow))
+            }
+        }
+
         if (schedule.editor.canClear) {
             TextButton(onClick = { dialog = ScheduleDialog.CLEAR }, modifier = Modifier.align(Alignment.End)) {
                 Text(stringResource(R.string.home_screen_clear_schedule_action))
@@ -226,7 +237,7 @@ private fun scheduleSummary(schedule: HomeScheduleUiState): String {
                 nextAction.boundary.at.withZoneSameInstant(ZoneId.systemDefault())
                     .let { ScheduleTime(it.hour, it.minute) },
             )
-            stringResource(
+            val next = stringResource(
                 when (nextAction.type) {
                     ScheduleRuntimeNextActionType.PAUSE_WORK_PROFILE -> R.string.schedule_summary_next_pause
                     ScheduleRuntimeNextActionType.RESUME_WORK_PROFILE -> R.string.schedule_summary_next_resume
@@ -234,6 +245,12 @@ private fun scheduleSummary(schedule: HomeScheduleUiState): String {
                 day,
                 time,
             )
+            val postponement = schedule.runtimeStatus.postponement
+            when {
+                postponement == null -> next
+                postponement.skipped -> stringResource(R.string.schedule_summary_skipped, next)
+                else -> stringResource(R.string.schedule_summary_postponed, next)
+            }
         }
     }
 }

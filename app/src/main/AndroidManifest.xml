@@ -5,6 +5,8 @@
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Warns before a scheduled pause so it can be postponed. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <uses-permission
         android:name="android.permission.MODIFY_QUIET_MODE"
@@ -42,6 +44,10 @@
 
         <receiver
             android:name=".ScheduleBoundaryReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".PauseWarningReceiver"
             android:exported="false" />
 
         <receiver

@@ -235,3 +235,7 @@ A release is accepted when:
 - shortcuts perform actions without opening the main UI;
 - Diagnostics remains useful and copied schedule diagnostics exclude profile identifiers;
 - the recorded test result contains the device and software context needed to reproduce failures.
+
+## Pause warning
+
+Set a pause 12 minutes ahead. Check that the warning arrives about 10 minutes before it, that **Postpone 30 min** and **Not today** move the pause and are shown in the Schedule card, and that a postponed pause survives a reboot.

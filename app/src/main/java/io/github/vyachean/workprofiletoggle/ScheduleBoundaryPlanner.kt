@@ -8,10 +8,12 @@ internal class ScheduleBoundaryPlanner(
     private val alarmScheduler: ScheduleAlarmScheduler,
     private val runtimeResultStore: ScheduleRuntimeResultStore,
     private val clock: Clock,
+    private val postponementStore: PausePostponementStore,
+    private val pauseWarningPlanner: PauseWarningPlanner,
 ) {
     fun refresh(): ScheduleBoundaryPlanResult {
         val now = ZonedDateTime.now(clock)
-        return when (val calculation = WorkProfileScheduleCalculator.evaluate(scheduleStore.load(), now)) {
+        return when (val calculation = WorkProfileScheduleCalculator.evaluate(scheduleStore.load(), now, postponementStore.load())) {
             is WorkProfileScheduleCalculation.Ready -> scheduleBoundary(
                 calculation = calculation,
                 now = now,
@@ -29,7 +31,7 @@ internal class ScheduleBoundaryPlanner(
      */
     fun restoreAlarm(): ScheduleBoundaryPlanResult {
         val now = ZonedDateTime.now(clock)
-        return when (val calculation = WorkProfileScheduleCalculator.evaluate(scheduleStore.load(), now)) {
+        return when (val calculation = WorkProfileScheduleCalculator.evaluate(scheduleStore.load(), now, postponementStore.load())) {
             is WorkProfileScheduleCalculation.Ready -> scheduleBoundary(
                 calculation = calculation,
                 now = now,
@@ -44,6 +46,7 @@ internal class ScheduleBoundaryPlanner(
 
     fun cancel(): ScheduleBoundaryPlanResult {
         val now = ZonedDateTime.now(clock)
+        pauseWarningPlanner.plan(null)
         return when (val result = alarmScheduler.cancel()) {
             ScheduleAlarmCancelResult.Cancelled -> {
                 runtimeResultStore.save(blockedResult(now, ScheduleRuntimeFailureCategory.SCHEDULE_DISABLED))
@@ -67,6 +70,7 @@ internal class ScheduleBoundaryPlanner(
         )
         return when (val result = alarmScheduler.schedule(request)) {
             is ScheduleAlarmScheduleResult.Scheduled -> {
+                pauseWarningPlanner.plan(calculation.pauseToWarnAbout())
                 if (recordSuccess) {
                     runtimeResultStore.save(
                         readyResult(
@@ -79,11 +83,13 @@ internal class ScheduleBoundaryPlanner(
                 ScheduleBoundaryPlanResult.Scheduled(calculation.nextBoundary)
             }
             is ScheduleAlarmScheduleResult.Blocked -> {
+                pauseWarningPlanner.plan(null)
                 val failureCategory = result.reason.toFailureCategory()
                 runtimeResultStore.save(failedResult(now, failureCategory))
                 ScheduleBoundaryPlanResult.Failed(failureCategory)
             }
             is ScheduleAlarmScheduleResult.Failed -> {
+                pauseWarningPlanner.plan(null)
                 val failureCategory = result.reason.toFailureCategory()
                 runtimeResultStore.save(failedResult(now, failureCategory))
                 ScheduleBoundaryPlanResult.Failed(failureCategory)
@@ -96,6 +102,7 @@ internal class ScheduleBoundaryPlanner(
         now: ZonedDateTime,
     ): ScheduleBoundaryPlanResult {
         val failureCategory = reason.toFailureCategory()
+        pauseWarningPlanner.plan(null)
         return when (val cancelResult = alarmScheduler.cancel()) {
             ScheduleAlarmCancelResult.Cancelled -> {
                 runtimeResultStore.save(blockedResult(now, failureCategory))

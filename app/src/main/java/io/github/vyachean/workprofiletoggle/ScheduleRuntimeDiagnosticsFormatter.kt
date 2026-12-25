@@ -9,6 +9,7 @@ internal object ScheduleRuntimeDiagnosticsFormatter {
         schedule: WorkProfileSchedule,
         exactAlarmAccessState: ScheduleExactAlarmAccessState,
         runtimeResult: ScheduleRuntimeResult?,
+        postponement: PausePostponement? = null,
     ): String {
         val runtime = runtimeResult
         return buildString {
@@ -21,6 +22,11 @@ internal object ScheduleRuntimeDiagnosticsFormatter {
             appendLine("schedule.resumeAt=" + schedule.resumeAt.formatTime())
             appendLine("schedule.pauseAt=" + schedule.pauseAt.formatTime())
             appendLine("exactAlarmAccess=" + exactAlarmAccessState)
+            if (postponement != null) {
+                appendLine("postponement.pauseAt=" + postponement.pauseAt)
+                appendLine("postponement.until=" + postponement.until)
+                appendLine("postponement.skipped=" + postponement.skipped)
+            }
             appendLine("runtimeResult.present=" + (runtime != null))
             appendLine("runtime.triggerTime=" + runtime?.triggerTime.formatNullable())
             appendLine("runtime.expectedState=" + runtime?.expectedState.formatNullable())
