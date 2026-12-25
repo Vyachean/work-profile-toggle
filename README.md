@@ -27,6 +27,8 @@ You need:
 
 ## Get started
 
+> These instructions describe the next release. Version 0.1.5 looks different and cannot use Shizuku: give it the permission from a computer.
+
 1. Install the app in one of two ways:
 
    - **With [Obtainium](https://github.com/ImranR98/Obtainium)** (recommended, it tells you when a new version is out): tap the button below on your phone, or add `https://github.com/Vyachean/work-profile-toggle` in Obtainium.
@@ -53,7 +55,7 @@ You need:
    ```
 
 4. If the setup card is still there, tap **Check again**. Pause and Resume now work.
-5. Set **Resume at**, **Pause at** and the days, then turn the schedule on.
+5. Set **Resume at**, **Pause at** and the days, then turn the schedule on. It takes effect from the next of these times.
 6. If the app shows **Allow alarms**, tap it and allow access, so the schedule runs on time.
 
 Something not working? See the [setup guide and troubleshooting](docs/setup.md).
@@ -61,7 +63,7 @@ Something not working? See the [setup guide and troubleshooting](docs/setup.md).
 ## Good to know
 
 - This is an early version. It has had little testing across phone models, so check that the schedule works on yours during the first days.
-- Android may ask you to unlock the work profile when you resume it. A scheduled resume does not prompt you; the app tells you if unlocking was needed.
+- Android may ask you to unlock the work profile when you resume it. On Android 11 and newer a scheduled resume does not prompt you; the app tells you if unlocking was needed.
 - The app does not create, remove or manage work profiles or the apps inside them.
 
 ## Verify the download

@@ -4,6 +4,8 @@ How to install Work Profile Toggle, give it the permission it needs, set up a sc
 
 You need Android 9 or newer and a work profile that already exists on the phone.
 
+> These instructions describe the next release. Version 0.1.5 looks different and cannot use Shizuku: give it the permission from a computer.
+
 ## 1. Install
 
 **With Obtainium (recommended).** [Obtainium](https://github.com/ImranR98/Obtainium) installs the app from GitHub and tells you when a new version is out. Add `https://github.com/Vyachean/work-profile-toggle` in Obtainium.
@@ -51,7 +53,7 @@ If the phone has one work profile, the app may select it for you. If it has seve
 
 The work profile is active inside these hours and paused outside them. If work ends after midnight, pick the day on which it starts: resume at 22:00 and pause at 06:00 on Monday means Monday evening to Tuesday morning.
 
-You can still pause or resume by hand. The next scheduled change brings the profile back in line with the schedule.
+Turning the schedule on changes nothing until the next **Resume at** or **Pause at** time. You can still pause or resume by hand. The next scheduled change brings the profile back in line with the schedule.
 
 ## Shortcuts
 
@@ -71,7 +73,7 @@ Shortcuts made with version 0.1.5 or older no longer work. Create them again. La
 adb shell "dumpsys package io.github.vyachean.workprofiletoggle | grep MODIFY_QUIET_MODE"
 ```
 
-**The work profile does not resume on schedule.** Android may require you to unlock it. A scheduled resume does not prompt you, so resume it from the app and unlock.
+**The work profile does not resume on schedule.** Android may require you to unlock it. On Android 11 and newer a scheduled resume does not prompt you, so resume it from the app and unlock.
 
 **The schedule runs late or not at all.** Check that the **Schedule** card does not ask you to **Allow alarms**.
 

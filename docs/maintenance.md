@@ -10,7 +10,7 @@ Documentation is part of the implementation contract. A green build does not mak
 
 Use these sources as the authority for their subject:
 
-- `README.md` — concise public product entry point and current high-level status;
+- `README.md` — public entry point for users;
 - `docs/README.md` — complete documentation index;
 - `docs/product.md` — product terminology, scope, non-goals, and user-flow contract;
 - `docs/platform.md` — Android API assumptions, supported-version policy, and platform limitations;
