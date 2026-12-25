@@ -112,4 +112,6 @@
     <string name="shizuku_failed_message">Could not grant the permission. See Diagnostics for details.</string>
     <string name="shizuku_open_failed_message">Could not open Shizuku.</string>
     <string name="shizuku_grant_failed_result">Shizuku setup failed: %1$s</string>
+    <string name="section_expanded">Expanded</string>
+    <string name="section_collapsed">Collapsed</string>
 </resources>
