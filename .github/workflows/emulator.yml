@@ -79,6 +79,8 @@ jobs:
           exit 1
 
       - name: Check the app
+        env:
+          PAUSE_REPEATS: 8
         run: python3 .github/emulator/check.py app/build/outputs/apk/release/app-release.apk emulator-report
 
       - name: Upload screenshots and log

@@ -244,6 +244,13 @@ def missed_boundary():
     wait_paused(True, timeout=180)
 
 
+def repeated_pause():
+    open_app()
+    tap("Resume")
+    wait_paused(False)
+    scheduled_pause()
+
+
 adb("root")
 adb("wait-for-device")
 adb("logcat", "-G", "16M")
@@ -254,6 +261,8 @@ scenario("Scheduled pause", scheduled_pause)
 scenario("Scheduled resume", scheduled_resume)
 scenario("Schedule after reboot", reboot)
 scenario("Pause due while restarting", missed_boundary)
+for attempt in range(int(os.environ.get("PAUSE_REPEATS", "0"))):
+    scenario(f"Scheduled pause, repeat {attempt + 1}", repeated_pause)
 
 with open(os.path.join(out, "logcat.txt"), "w") as file:
     file.write(adb("logcat", "-d", check=False))
