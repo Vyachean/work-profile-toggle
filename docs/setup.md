@@ -2,9 +2,14 @@
 
 How to install Work Profile Toggle, give it the permission it needs, set up a schedule and fix common problems.
 
-You need Android 9 or newer and a work profile that already exists on the phone.
+You need Android 9 or newer and a work profile on the phone.
 
-> These instructions describe the next release. Version 0.1.5 looks different and cannot use Shizuku: give it the permission from a computer.
+## No work profile yet?
+
+The app controls a work profile but does not create one. Android normally allows one work profile per user.
+
+- **For work:** your IT department sets it up, usually when you add your work account.
+- **For personal use:** one of these free apps can create it: [Haven](https://github.com/Kenneth-Cho-InfoSec/Haven/releases/latest) (from GitHub), [Island](https://play.google.com/store/apps/details?id=com.oasisfeng.island) (Google Play) or [Shelter](https://f-droid.org/packages/net.typeblog.shelter/) (F-Droid).
 
 ## 1. Install
 
@@ -54,6 +59,19 @@ If the phone has one work profile, the app may select it for you. If it has seve
 The work profile is active inside these hours and paused outside them. If work ends after midnight, pick the day on which it starts: resume at 22:00 and pause at 06:00 on Monday means Monday evening to Tuesday morning.
 
 Turning the schedule on changes nothing until the next **Resume at** or **Pause at** time. You can still pause or resume by hand. The next scheduled change brings the profile back in line with the schedule.
+
+## Warning before a pause
+
+Ten minutes before a scheduled pause, a notification offers:
+
+- **Postpone 30 min:** pause later. You can postpone again at the next warning.
+- **Not today:** keep the profile on until 04:00 the next day, unless a scheduled resume comes first. For a pause planned between midnight and 04:00, it holds until 04:00 the same morning, and always for at least 30 minutes.
+
+Your saved schedule does not change. On Android 13 and newer, allow notifications when the app asks, or tap **Allow notifications** on the **Schedule** card. Without them the profile pauses on schedule. Power saving can delay the warning.
+
+## Quick Settings tile
+
+Open Quick Settings, choose to edit the tiles and add **Work profile**. Tap it to pause or resume. If setup is not finished, it opens the app.
 
 ## Shortcuts
 
