@@ -25,7 +25,11 @@ android {
     }
 
     androidResources {
-        localeFilters += "en"
+        // Keep in sync with res/values-* and res/xml/locales_config.xml.
+        localeFilters += listOf(
+            "en", "ar", "bn", "de", "es", "fr", "hi", "in", "it",
+            "ja", "ko", "pt-rBR", "ru", "tr", "vi", "zh-rCN",
+        )
     }
 
     dependenciesInfo {

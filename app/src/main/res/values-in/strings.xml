@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">Penyiapan</string>
+    <string name="setup_required">Perlu penyiapan</string>
+    <string name="check_again">Periksa lagi</string>
+    <string name="schedule_title">Jadwal</string>
+    <string name="schedule_exact_alarm_missing_description">Agar bisa mengalihkan profil kerja tepat waktu, jadwal memerlukan akses \"Alarm &amp; pengingat\".</string>
+    <string name="schedule_exact_alarm_settings_unavailable">Tidak dapat membuka setelan aplikasi.</string>
+    <string name="copy_schedule_diagnostics">Salin diagnostik jadwal</string>
+    <string name="schedule_diagnostics_clip_label">Diagnostik jadwal</string>
+    <string name="schedule_time_not_set">Belum diatur</string>
+    <string name="schedule_set_pause_time">Atur waktu jeda</string>
+    <string name="schedule_set_resume_time">Atur waktu lanjut</string>
+    <string name="schedule_save">Simpan</string>
+    <string name="diagnostics_title">Diagnostik</string>
+    <string name="adb_setup_description">Jalankan perintah ini dari komputer dengan ADB:</string>
+    <string name="shortcut_enable_short_label">Jeda: %1$s</string>
+    <string name="shortcut_disable_short_label">Lanjutkan: %1$s</string>
+    <string name="shortcut_toggle_short_label">Alihkan: %1$s</string>
+    <string name="shortcut_enable_long_label">Jeda profil kerja: %1$s</string>
+    <string name="shortcut_disable_long_label">Lanjutkan profil kerja: %1$s</string>
+    <string name="shortcut_toggle_long_label">Alihkan profil kerja: %1$s</string>
+    <string name="legacy_shortcut_picker_title">Pilih tindakan pintasan</string>
+    <string name="legacy_shortcut_picker_description">Pilih profil dan tindakan untuk membuat pintasan Android lama bagi aplikasi otomatisasi.</string>
+    <string name="legacy_shortcut_picker_empty">Tidak ada profil yang bisa dialihkan untuk dibuatkan pintasan.</string>
+    <string name="shortcuts_updated">Pintasan ikon: %1$d dari %2$d slot terpakai.</string>
+    <string name="no_action_executed">Belum ada tindakan.</string>
+    <string name="last_result">Hasil terakhir:\n%1$s</string>
+    <string name="profiles_found">Profil yang bisa dialihkan: %1$d</string>
+    <string name="no_switchable_profiles">Tidak ada profil yang bisa dialihkan. Profil utama disembunyikan karena Android tidak mengizinkannya dimatikan.</string>
+    <string name="profile_fallback_label">Profil %1$d (serial %2$d)</string>
+    <string name="profile_serial_diagnostic_label">Profil dengan masalah nomor serial</string>
+    <string name="profile_serial_invalid">nomor serial tidak valid -1</string>
+    <string name="operation_enable_quiet_mode">jeda profil kerja</string>
+    <string name="operation_disable_quiet_mode">lanjutkan profil kerja</string>
+    <string name="operation_toggle_quiet_mode">alihkan profil kerja</string>
+    <string name="operation_returned">Operasi \"%1$s\" untuk %2$s menghasilkan %3$s pada %4$s.</string>
+    <string name="operation_failed">Operasi \"%1$s\" gagal dengan %2$s: %3$s</string>
+    <string name="home_screen_pause_action">Jeda</string>
+    <string name="home_screen_resume_action">Lanjutkan</string>
+    <string name="home_screen_choose_profile_action">Pilih profil</string>
+    <string name="home_screen_clear_schedule_action">Hapus jadwal</string>
+    <string name="home_screen_no_work_profile_title">Profil kerja tidak ditemukan</string>
+    <string name="home_screen_choose_work_profile_title">Pilih profil kerja</string>
+    <string name="home_screen_work_profile_paused_title">Profil kerja dijeda</string>
+    <string name="home_screen_work_profile_active_title">Profil kerja aktif</string>
+    <string name="home_screen_work_profile_unknown_title">Status profil kerja tidak diketahui</string>
+    <string name="home_screen_no_work_profile_description">Buat atau aktifkan profil kerja, lalu periksa lagi.</string>
+    <string name="home_screen_choose_work_profile_description">Pilih profil yang akan dikendalikan aplikasi ini.</string>
+    <string name="home_screen_setup_required_description">Ada satu izin yang belum diberikan.</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s sedang dijeda.</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s aktif.</string>
+    <string name="home_screen_work_profile_unknown_description">Aplikasi tidak bisa memastikan apakah profil aktif atau dijeda.</string>
+    <string name="home_screen_issue_pending">Menunggu pembaruan jadwal berikutnya.</string>
+    <string name="home_screen_issue_schedule_disabled">Jadwal nonaktif.</string>
+    <string name="home_screen_issue_schedule_incomplete">Jadwal belum lengkap.</string>
+    <string name="home_screen_issue_schedule_invalid">Waktu lanjut dan jeda harus berbeda.</string>
+    <string name="home_screen_issue_selected_profile_missing">Profil kerja yang dipilih sudah tidak ada. Pilih yang lain.</string>
+    <string name="home_screen_issue_work_profile_unavailable">Profil kerja tidak tersedia saat perubahan terjadwal terakhir.</string>
+    <string name="home_screen_issue_permission_missing">Izin belum diberikan saat perubahan terjadwal terakhir.</string>
+    <string name="home_screen_issue_credential_required">Buka kunci profil kerja untuk menyelesaikan jadwal lanjut terakhir.</string>
+    <string name="home_screen_issue_android_request_rejected">Android menolak perubahan terjadwal terakhir.</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">Akses alarm belum diberikan.</string>
+    <string name="home_screen_issue_runtime_exception">Perubahan terjadwal terakhir gagal. Lihat Diagnostik.</string>
+    <string name="shortcut_outdated">Pintasan ini sudah usang. Buat ulang dari Work Profile Toggle.</string>
+    <string name="action_failed_message">Tidak dapat mengubah profil kerja. Lihat Diagnostik.</string>
+    <string name="action_resume_pending_message">Jika Android meminta, buka kunci profil kerja untuk melanjutkannya.</string>
+    <string name="action_pause_rejected_message">Android tidak menjeda profil kerja.</string>
+    <string name="permission_card_title">Berikan izin</string>
+    <string name="copy_command">Salin perintah</string>
+    <string name="copied">Disalin.</string>
+    <string name="details">Detail</string>
+    <string name="back">Kembali</string>
+    <string name="change_profile">Ganti profil</string>
+    <string name="toggle_action">Alihkan</string>
+    <string name="profile_details">Pengenal: %1$s\nSerial: %2$s\nMode senyap: %3$s</string>
+    <string name="schedule_resume_label">Lanjut pukul</string>
+    <string name="schedule_pause_label">Jeda pukul</string>
+    <string name="schedule_switch_description">Jalankan jadwal</string>
+    <string name="schedule_allow_alarms">Izinkan alarm</string>
+    <string name="schedule_summary_not_set">Atur kedua waktu untuk mengaktifkan.</string>
+    <string name="schedule_summary_incomplete">Atur kedua waktu dan minimal satu hari.</string>
+    <string name="schedule_summary_off">Nonaktif</string>
+    <string name="schedule_summary_on">Aktif</string>
+    <string name="schedule_summary_blocked">Menunggu akses alarm</string>
+    <string name="schedule_summary_next_pause">Jeda: %1$s, %2$s</string>
+    <string name="schedule_summary_next_resume">Lanjut: %1$s, %2$s</string>
+    <string name="schedule_summary_postponed">Jeda ditunda. %1$s</string>
+    <string name="schedule_summary_skipped">Hari ini tanpa jeda. %1$s</string>
+    <string name="pause_warning_channel">Peringatan sebelum jeda</string>
+    <string name="pause_warning_title">Profil kerja dijeda pukul %1$s</string>
+    <string name="pause_warning_postpone">Tunda 30 menit</string>
+    <string name="pause_warning_skip">Jangan hari ini</string>
+    <string name="pause_warning_blocked">Izinkan notifikasi agar diperingatkan sebelum jeda dan bisa menundanya.</string>
+    <string name="pause_warning_allow">Izinkan notifikasi</string>
+    <string name="clear_schedule_title">Hapus jadwal?</string>
+    <string name="clear_schedule_description">Waktu dan hari akan dihapus. Profil kerja tetap seperti sekarang.</string>
+    <string name="permission_description">Android hanya mengizinkan aplikasi ini menjeda profil kerja setelah izin diberikan satu kali.</string>
+    <string name="shizuku_setup_title">Di ponsel ini, dengan Shizuku</string>
+    <string name="shizuku_not_installed_description">Shizuku adalah aplikasi terpisah yang bisa memberikan izin tanpa komputer di Android 11 dan yang lebih baru.</string>
+    <string name="shizuku_not_running_description">Jalankan Shizuku, lalu kembali ke sini.</string>
+    <string name="shizuku_running_description">Shizuku sedang berjalan. Shizuku akan meminta Anda mengizinkan aplikasi ini.</string>
+    <string name="shizuku_get_action">Dapatkan Shizuku</string>
+    <string name="shizuku_open_action">Buka Shizuku</string>
+    <string name="shizuku_grant_action">Berikan dengan Shizuku</string>
+    <string name="adb_setup_title">Atau dari komputer</string>
+    <string name="shizuku_granted_message">Izin diberikan.</string>
+    <string name="shizuku_not_running_message">Shizuku tidak berjalan.</string>
+    <string name="shizuku_unsupported_message">Perbarui Shizuku untuk menggunakannya di sini.</string>
+    <string name="shizuku_denied_message">Izinkan aplikasi ini di Shizuku, lalu coba lagi.</string>
+    <string name="shizuku_failed_message">Tidak dapat memberikan izin. Lihat Diagnostik.</string>
+    <string name="shizuku_open_failed_message">Tidak dapat membuka Shizuku.</string>
+    <string name="shizuku_grant_failed_result">Penyiapan dengan Shizuku gagal: %1$s</string>
+    <string name="create_profile_title">Cara membuat profil kerja</string>
+    <string name="create_profile_for_work">Untuk kerja: tim TI Anda yang menyiapkan, biasanya saat Anda menambahkan akun kerja.</string>
+    <string name="create_profile_for_personal">Untuk pribadi: salah satu aplikasi gratis ini bisa membuatnya.</string>
+    <string name="create_profile_limit">Satu ponsel hanya bisa memiliki satu profil kerja.</string>
+    <string name="link_open_failed_message">Tidak dapat membuka link.</string>
+    <string name="quick_settings_tile_label">Profil kerja</string>
+    <string name="quick_settings_subtitle_active">Aktif</string>
+    <string name="quick_settings_subtitle_paused">Dijeda</string>
+    <string name="quick_settings_subtitle_setup_needed">Perlu penyiapan</string>
+    <string name="section_expanded">Diluaskan</string>
+    <string name="section_collapsed">Diciutkan</string>
+    <string-array name="schedule_day_initials">
+        <item>S</item>
+        <item>S</item>
+        <item>R</item>
+        <item>K</item>
+        <item>J</item>
+        <item>S</item>
+        <item>M</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>Senin</item>
+        <item>Selasa</item>
+        <item>Rabu</item>
+        <item>Kamis</item>
+        <item>Jumat</item>
+        <item>Sabtu</item>
+        <item>Minggu</item>
+    </string-array>
+</resources>

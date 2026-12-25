@@ -4,12 +4,16 @@ import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
@@ -82,18 +86,19 @@ internal fun ScheduleCard(
             )
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        // A label may wrap in some languages; both tiles then take the taller height.
+        Row(modifier = Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             TimeTile(
                 label = stringResource(R.string.schedule_resume_label),
                 time = schedule.resumeAt,
                 onClick = { dialog = ScheduleDialog.RESUME_TIME },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
             )
             TimeTile(
                 label = stringResource(R.string.schedule_pause_label),
                 time = schedule.pauseAt,
                 onClick = { dialog = ScheduleDialog.PAUSE_TIME },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
             )
         }
 
@@ -160,8 +165,10 @@ private fun TimeTile(label: String, time: ScheduleTime?, onClick: () -> Unit, mo
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp)) {
             Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             // One line even on narrow screens with a 12-hour clock.
+            // Unbounded height keeps the stretched row from shrinking the time: only width limits it.
             BasicText(
                 text = formatTime(time),
+                modifier = Modifier.wrapContentHeight(align = Alignment.Top, unbounded = true),
                 style = MaterialTheme.typography.headlineSmall.copy(color = LocalContentColor.current),
                 maxLines = 1,
                 autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 24.sp),

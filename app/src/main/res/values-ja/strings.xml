@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">セットアップ</string>
+    <string name="setup_required">セットアップが必要です</string>
+    <string name="check_again">再確認</string>
+    <string name="schedule_title">スケジュール</string>
+    <string name="schedule_exact_alarm_missing_description">指定した時刻に仕事用プロファイルを切り替えるには、「アラームとリマインダー」の権限が必要です。</string>
+    <string name="schedule_exact_alarm_settings_unavailable">アプリの設定を開けませんでした。</string>
+    <string name="copy_schedule_diagnostics">スケジュールの診断情報をコピー</string>
+    <string name="schedule_diagnostics_clip_label">スケジュールの診断情報</string>
+    <string name="schedule_time_not_set">未設定</string>
+    <string name="schedule_set_pause_time">一時停止する時刻</string>
+    <string name="schedule_set_resume_time">再開する時刻</string>
+    <string name="schedule_save">保存</string>
+    <string name="diagnostics_title">診断</string>
+    <string name="adb_setup_description">ADBが使えるパソコンで次のコマンドを実行してください:</string>
+    <string name="shortcut_enable_short_label">一時停止: %1$s</string>
+    <string name="shortcut_disable_short_label">再開: %1$s</string>
+    <string name="shortcut_toggle_short_label">切替: %1$s</string>
+    <string name="shortcut_enable_long_label">仕事用プロファイルを一時停止: %1$s</string>
+    <string name="shortcut_disable_long_label">仕事用プロファイルを再開: %1$s</string>
+    <string name="shortcut_toggle_long_label">仕事用プロファイルを切り替え: %1$s</string>
+    <string name="legacy_shortcut_picker_title">ショートカットの操作を選択</string>
+    <string name="legacy_shortcut_picker_description">自動化アプリ向けの従来型Androidショートカットにするプロファイルと操作を選んでください。</string>
+    <string name="legacy_shortcut_picker_empty">ショートカットを作成できるプロファイルがありません。</string>
+    <string name="shortcuts_updated">アイコンのショートカット: %2$d枠中%1$d枠を使用中。</string>
+    <string name="no_action_executed">まだ操作は実行されていません。</string>
+    <string name="last_result">前回の結果:\n%1$s</string>
+    <string name="profiles_found">切り替え可能なプロファイル: %1$d</string>
+    <string name="no_switchable_profiles">切り替え可能なプロファイルがありません。メインのプロファイルはAndroidが切り替えを許可しないため表示されません。</string>
+    <string name="profile_fallback_label">プロファイル %1$d(シリアル %2$d)</string>
+    <string name="profile_serial_diagnostic_label">シリアル番号に問題があるプロファイル</string>
+    <string name="profile_serial_invalid">無効なシリアル番号 -1</string>
+    <string name="operation_enable_quiet_mode">仕事用プロファイルの一時停止</string>
+    <string name="operation_disable_quiet_mode">仕事用プロファイルの再開</string>
+    <string name="operation_toggle_quiet_mode">仕事用プロファイルの切り替え</string>
+    <string name="operation_returned">%2$sの「%1$s」は%4$sに%3$sを返しました。</string>
+    <string name="operation_failed">「%1$s」が%2$sで失敗しました: %3$s</string>
+    <string name="home_screen_pause_action">一時停止</string>
+    <string name="home_screen_resume_action">再開</string>
+    <string name="home_screen_choose_profile_action">プロファイルを選択</string>
+    <string name="home_screen_clear_schedule_action">スケジュールを消去</string>
+    <string name="home_screen_no_work_profile_title">仕事用プロファイルなし</string>
+    <string name="home_screen_choose_work_profile_title">仕事用プロファイルを選択</string>
+    <string name="home_screen_work_profile_paused_title">仕事用プロファイルは一時停止中</string>
+    <string name="home_screen_work_profile_active_title">仕事用プロファイルは有効</string>
+    <string name="home_screen_work_profile_unknown_title">仕事用プロファイルの状態が不明</string>
+    <string name="home_screen_no_work_profile_description">仕事用プロファイルを作成するか有効にして、もう一度確認してください。</string>
+    <string name="home_screen_choose_work_profile_description">このアプリで操作するプロファイルを選んでください。</string>
+    <string name="home_screen_setup_required_description">権限が1つ不足しています。</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$sは一時停止中です。</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$sは有効です。</string>
+    <string name="home_screen_work_profile_unknown_description">有効か一時停止中かを判定できませんでした。</string>
+    <string name="home_screen_issue_pending">次のスケジュール更新を待っています。</string>
+    <string name="home_screen_issue_schedule_disabled">スケジュールはオフです。</string>
+    <string name="home_screen_issue_schedule_incomplete">スケジュールの設定が不完全です。</string>
+    <string name="home_screen_issue_schedule_invalid">再開と一時停止の時刻は別にしてください。</string>
+    <string name="home_screen_issue_selected_profile_missing">選択した仕事用プロファイルがなくなりました。別のものを選んでください。</string>
+    <string name="home_screen_issue_work_profile_unavailable">前回の予定の切り替え時に仕事用プロファイルを利用できませんでした。</string>
+    <string name="home_screen_issue_permission_missing">前回の予定の切り替え時に権限がありませんでした。</string>
+    <string name="home_screen_issue_credential_required">前回の予定の再開を完了するには、仕事用プロファイルのロックを解除してください。</string>
+    <string name="home_screen_issue_android_request_rejected">Androidが前回の予定の切り替えを拒否しました。</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">アラームの権限がありません。</string>
+    <string name="home_screen_issue_runtime_exception">前回の予定の切り替えに失敗しました。診断を確認してください。</string>
+    <string name="shortcut_outdated">このショートカットは古くなっています。Work Profile Toggleで作り直してください。</string>
+    <string name="action_failed_message">仕事用プロファイルを切り替えられませんでした。診断を確認してください。</string>
+    <string name="action_resume_pending_message">Androidに求められたら、仕事用プロファイルのロックを解除して再開を完了してください。</string>
+    <string name="action_pause_rejected_message">Androidは仕事用プロファイルを一時停止しませんでした。</string>
+    <string name="permission_card_title">権限を付与</string>
+    <string name="copy_command">コマンドをコピー</string>
+    <string name="copied">コピーしました。</string>
+    <string name="details">詳細</string>
+    <string name="back">戻る</string>
+    <string name="change_profile">プロファイルを変更</string>
+    <string name="toggle_action">切り替え</string>
+    <string name="profile_details">ハンドル: %1$s\nシリアル: %2$s\nQuiet mode: %3$s</string>
+    <string name="schedule_resume_label">再開時刻</string>
+    <string name="schedule_pause_label">一時停止時刻</string>
+    <string name="schedule_switch_description">スケジュールを使う</string>
+    <string name="schedule_allow_alarms">アラームを許可</string>
+    <string name="schedule_summary_not_set">両方の時刻を設定するとオンにできます。</string>
+    <string name="schedule_summary_incomplete">両方の時刻と曜日を1つ以上設定してください。</string>
+    <string name="schedule_summary_off">オフ</string>
+    <string name="schedule_summary_on">オン</string>
+    <string name="schedule_summary_blocked">アラームの権限待ち</string>
+    <string name="schedule_summary_next_pause">次の一時停止: %1$s %2$s</string>
+    <string name="schedule_summary_next_resume">次の再開: %1$s %2$s</string>
+    <string name="schedule_summary_postponed">一時停止を延期しました。%1$s</string>
+    <string name="schedule_summary_skipped">今日は一時停止しません。%1$s</string>
+    <string name="pause_warning_channel">一時停止の事前通知</string>
+    <string name="pause_warning_title">仕事用プロファイルは%1$sに一時停止します</string>
+    <string name="pause_warning_postpone">30分延期</string>
+    <string name="pause_warning_skip">今日はしない</string>
+    <string name="pause_warning_blocked">通知を許可すると、一時停止の前に知らせを受けて延期できます。</string>
+    <string name="pause_warning_allow">通知を許可</string>
+    <string name="clear_schedule_title">スケジュールを消去しますか?</string>
+    <string name="clear_schedule_description">時刻と曜日が削除されます。仕事用プロファイルは現在の状態のままです。</string>
+    <string name="permission_description">このアプリが仕事用プロファイルを一時停止するには、Androidで一度だけ権限を付与する必要があります。</string>
+    <string name="shizuku_setup_title">この端末でShizukuを使う</string>
+    <string name="shizuku_not_installed_description">Shizukuは別のアプリで、Android 11以降ならパソコンなしで権限を付与できます。</string>
+    <string name="shizuku_not_running_description">Shizukuを起動してから戻ってください。</string>
+    <string name="shizuku_running_description">Shizukuは実行中です。このアプリを許可するか確認されます。</string>
+    <string name="shizuku_get_action">Shizukuを入手</string>
+    <string name="shizuku_open_action">Shizukuを開く</string>
+    <string name="shizuku_grant_action">Shizukuで付与</string>
+    <string name="adb_setup_title">またはパソコンから</string>
+    <string name="shizuku_granted_message">権限を付与しました。</string>
+    <string name="shizuku_not_running_message">Shizukuが実行されていません。</string>
+    <string name="shizuku_unsupported_message">ここで使うにはShizukuを更新してください。</string>
+    <string name="shizuku_denied_message">Shizukuでこのアプリを許可してから、もう一度お試しください。</string>
+    <string name="shizuku_failed_message">権限を付与できませんでした。診断を確認してください。</string>
+    <string name="shizuku_open_failed_message">Shizukuを開けませんでした。</string>
+    <string name="shizuku_grant_failed_result">Shizukuでのセットアップに失敗しました: %1$s</string>
+    <string name="create_profile_title">仕事用プロファイルの作り方</string>
+    <string name="create_profile_for_work">仕事の場合: 通常は仕事用アカウントを追加するときにIT部門が設定します。</string>
+    <string name="create_profile_for_personal">個人の場合: 次の無料アプリのいずれかで作成できます。</string>
+    <string name="create_profile_limit">1台の端末に作れる仕事用プロファイルは1つだけです。</string>
+    <string name="link_open_failed_message">リンクを開けませんでした。</string>
+    <string name="quick_settings_tile_label">仕事用プロファイル</string>
+    <string name="quick_settings_subtitle_active">有効</string>
+    <string name="quick_settings_subtitle_paused">一時停止中</string>
+    <string name="quick_settings_subtitle_setup_needed">要セットアップ</string>
+    <string name="section_expanded">展開</string>
+    <string name="section_collapsed">折りたたみ</string>
+    <string-array name="schedule_day_initials">
+        <item>月</item>
+        <item>火</item>
+        <item>水</item>
+        <item>木</item>
+        <item>金</item>
+        <item>土</item>
+        <item>日</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>月曜日</item>
+        <item>火曜日</item>
+        <item>水曜日</item>
+        <item>木曜日</item>
+        <item>金曜日</item>
+        <item>土曜日</item>
+        <item>日曜日</item>
+    </string-array>
+</resources>

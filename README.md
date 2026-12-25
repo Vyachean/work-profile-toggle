@@ -15,6 +15,7 @@ Some phones can schedule the work profile in Digital Wellbeing or in the manufac
 - **A warning 10 minutes before a scheduled pause:** postpone it by 30 minutes, or choose **Not today**.
 - **A Quick Settings tile** to pause or resume without opening the app.
 - **Shortcuts** for your launcher and for automation apps such as MacroDroid.
+- **Your language:** English, Arabic, Bengali, Chinese (Simplified), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish and Vietnamese.
 - **No network access, ads or analytics.**
 
 ## Before you start

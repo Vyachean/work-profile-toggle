@@ -13,7 +13,8 @@ The app should be a simple alternative for users whose devices do not expose a c
 - The Quick Settings tile is a secondary surface: it shows the selected profile's state and pauses or resumes it, but setup, schedule, and diagnostics stay in the app.
 - Schedule and background execution are active product functionality; expand them only when setup/status UX, Android capability checks, and runtime diagnostics stay clear.
 - Do not add widgets, profile provisioning, app cloning, network features, telemetry, or Shelter-like management features.
-- UI text must be in English.
+- English in `res/values/strings.xml` is the source text. Every translatable string must also be added to each `res/values-*/strings.xml`; lint fails when one is missing.
+- A new language also goes to `localeFilters` in `app/build.gradle.kts` and to `res/xml/locales_config.xml`.
 - Prioritize validation and UX for the latest two Android versions. Keep older supported versions only when they do not add meaningful code, UX, or testing complexity.
 
 ## UX constraints

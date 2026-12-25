@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">الإعداد</string>
+    <string name="setup_required">يلزم الإعداد</string>
+    <string name="check_again">التحقق مجددًا</string>
+    <string name="schedule_title">الجدول</string>
+    <string name="schedule_exact_alarm_missing_description">لتبديل ملف العمل في الوقت المحدد، يحتاج الجدول إلى إذن \"المنبّهات والتذكيرات\".</string>
+    <string name="schedule_exact_alarm_settings_unavailable">تعذّر فتح إعدادات التطبيق.</string>
+    <string name="copy_schedule_diagnostics">نسخ تشخيص الجدول</string>
+    <string name="schedule_diagnostics_clip_label">تشخيص الجدول</string>
+    <string name="schedule_time_not_set">لم يُضبط</string>
+    <string name="schedule_set_pause_time">ضبط وقت الإيقاف المؤقت</string>
+    <string name="schedule_set_resume_time">ضبط وقت التشغيل</string>
+    <string name="schedule_save">حفظ</string>
+    <string name="diagnostics_title">التشخيص</string>
+    <string name="adb_setup_description">شغّل هذا الأمر من كمبيوتر عليه ADB:</string>
+    <string name="shortcut_enable_short_label">إيقاف: %1$s</string>
+    <string name="shortcut_disable_short_label">تشغيل: %1$s</string>
+    <string name="shortcut_toggle_short_label">تبديل: %1$s</string>
+    <string name="shortcut_enable_long_label">إيقاف ملف العمل مؤقتًا: %1$s</string>
+    <string name="shortcut_disable_long_label">تشغيل ملف العمل: %1$s</string>
+    <string name="shortcut_toggle_long_label">تبديل ملف العمل: %1$s</string>
+    <string name="legacy_shortcut_picker_title">اختيار إجراء الاختصار</string>
+    <string name="legacy_shortcut_picker_description">اختر الملف والإجراء لإنشاء اختصار Android تقليدي لتطبيقات الأتمتة.</string>
+    <string name="legacy_shortcut_picker_empty">لا توجد ملفات قابلة للتبديل لإنشاء اختصار.</string>
+    <string name="shortcuts_updated">اختصارات أيقونة التطبيق: المستخدم %1$d من %2$d.</string>
+    <string name="no_action_executed">لم يُنفَّذ أي إجراء بعد.</string>
+    <string name="last_result">آخر نتيجة:\n%1$s</string>
+    <string name="profiles_found">الملفات القابلة للتبديل: %1$d</string>
+    <string name="no_switchable_profiles">لا توجد ملفات قابلة للتبديل. الملف الرئيسي مخفي لأن Android لا يسمح بإيقافه.</string>
+    <string name="profile_fallback_label">الملف %1$d (الرقم التسلسلي %2$d)</string>
+    <string name="profile_serial_diagnostic_label">ملف به خطأ في الرقم التسلسلي</string>
+    <string name="profile_serial_invalid">رقم تسلسلي غير صالح -1</string>
+    <string name="operation_enable_quiet_mode">إيقاف ملف العمل مؤقتًا</string>
+    <string name="operation_disable_quiet_mode">تشغيل ملف العمل</string>
+    <string name="operation_toggle_quiet_mode">تبديل ملف العمل</string>
+    <string name="operation_returned">العملية \"%1$s\" على %2$s أعادت %3$s في %4$s.</string>
+    <string name="operation_failed">فشلت العملية \"%1$s\" بسبب %2$s: %3$s</string>
+    <string name="home_screen_pause_action">إيقاف مؤقت</string>
+    <string name="home_screen_resume_action">تشغيل</string>
+    <string name="home_screen_choose_profile_action">اختيار ملف</string>
+    <string name="home_screen_clear_schedule_action">مسح الجدول</string>
+    <string name="home_screen_no_work_profile_title">لم يُعثر على ملف عمل</string>
+    <string name="home_screen_choose_work_profile_title">اختر ملف العمل</string>
+    <string name="home_screen_work_profile_paused_title">ملف العمل متوقف مؤقتًا</string>
+    <string name="home_screen_work_profile_active_title">ملف العمل نشط</string>
+    <string name="home_screen_work_profile_unknown_title">حالة ملف العمل غير معروفة</string>
+    <string name="home_screen_no_work_profile_description">أنشئ ملف عمل أو فعّله ثم تحقق مجددًا.</string>
+    <string name="home_screen_choose_work_profile_description">اختر الملف الذي سيتحكم فيه هذا التطبيق.</string>
+    <string name="home_screen_setup_required_description">ينقص إذن واحد.</string>
+    <string name="home_screen_work_profile_paused_labeled_description">%1$s متوقف مؤقتًا.</string>
+    <string name="home_screen_work_profile_active_labeled_description">%1$s نشط.</string>
+    <string name="home_screen_work_profile_unknown_description">تعذّر على التطبيق معرفة ما إذا كان نشطًا أم متوقفًا.</string>
+    <string name="home_screen_issue_pending">في انتظار التحديث التالي للجدول.</string>
+    <string name="home_screen_issue_schedule_disabled">الجدول متوقف.</string>
+    <string name="home_screen_issue_schedule_incomplete">الجدول غير مكتمل.</string>
+    <string name="home_screen_issue_schedule_invalid">يجب أن يختلف وقت التشغيل عن وقت الإيقاف.</string>
+    <string name="home_screen_issue_selected_profile_missing">ملف العمل المحدد لم يعد موجودًا. اختر غيره.</string>
+    <string name="home_screen_issue_work_profile_unavailable">كان ملف العمل غير متاح عند آخر تغيير مجدول.</string>
+    <string name="home_screen_issue_permission_missing">كان الإذن مفقودًا عند آخر تغيير مجدول.</string>
+    <string name="home_screen_issue_credential_required">افتح قفل ملف العمل لإكمال آخر تشغيل مجدول.</string>
+    <string name="home_screen_issue_android_request_rejected">رفض Android آخر تغيير مجدول.</string>
+    <string name="home_screen_issue_exact_alarm_access_missing">إذن المنبّهات مفقود.</string>
+    <string name="home_screen_issue_runtime_exception">فشل آخر تغيير مجدول. راجع التشخيص.</string>
+    <string name="shortcut_outdated">هذا الاختصار قديم. أنشئه من جديد في Work Profile Toggle.</string>
+    <string name="action_failed_message">تعذّر تغيير ملف العمل. راجع التشخيص.</string>
+    <string name="action_resume_pending_message">إذا طلب Android ذلك، فافتح قفل ملف العمل لإكمال تشغيله.</string>
+    <string name="action_pause_rejected_message">لم يوقف Android ملف العمل مؤقتًا.</string>
+    <string name="permission_card_title">منح الإذن</string>
+    <string name="copy_command">نسخ الأمر</string>
+    <string name="copied">تم النسخ.</string>
+    <string name="details">التفاصيل</string>
+    <string name="back">رجوع</string>
+    <string name="change_profile">تغيير الملف</string>
+    <string name="toggle_action">تبديل</string>
+    <string name="profile_details">المعرّف: %1$s\nالرقم التسلسلي: %2$s\nالوضع الصامت: %3$s</string>
+    <string name="schedule_resume_label">التشغيل في</string>
+    <string name="schedule_pause_label">الإيقاف في</string>
+    <string name="schedule_switch_description">تشغيل الجدول</string>
+    <string name="schedule_allow_alarms">السماح بالمنبّهات</string>
+    <string name="schedule_summary_not_set">اضبط الوقتين لتفعيله.</string>
+    <string name="schedule_summary_incomplete">اضبط الوقتين ويومًا واحدًا على الأقل.</string>
+    <string name="schedule_summary_off">متوقف</string>
+    <string name="schedule_summary_on">مفعّل</string>
+    <string name="schedule_summary_blocked">في انتظار إذن المنبّهات</string>
+    <string name="schedule_summary_next_pause">الإيقاف التالي: %1$s، %2$s</string>
+    <string name="schedule_summary_next_resume">التشغيل التالي: %1$s، %2$s</string>
+    <string name="schedule_summary_postponed">تم تأجيل الإيقاف. %1$s</string>
+    <string name="schedule_summary_skipped">لا إيقاف اليوم. %1$s</string>
+    <string name="pause_warning_channel">تنبيه قبل الإيقاف المؤقت</string>
+    <string name="pause_warning_title">سيتوقف ملف العمل مؤقتًا في %1$s</string>
+    <string name="pause_warning_postpone">تأجيل 30 دقيقة</string>
+    <string name="pause_warning_skip">ليس اليوم</string>
+    <string name="pause_warning_blocked">اسمح بالإشعارات ليصلك تنبيه قبل الإيقاف وتتمكن من تأجيله.</string>
+    <string name="pause_warning_allow">السماح بالإشعارات</string>
+    <string name="clear_schedule_title">هل تريد مسح الجدول؟</string>
+    <string name="clear_schedule_description">ستُحذف الأوقات والأيام. يبقى ملف العمل على حاله.</string>
+    <string name="permission_description">لا يسمح Android لهذا التطبيق بإيقاف ملف العمل مؤقتًا إلا بعد منحه إذنًا مرة واحدة.</string>
+    <string name="shizuku_setup_title">على هذا الهاتف باستخدام Shizuku</string>
+    <string name="shizuku_not_installed_description">‏Shizuku تطبيق منفصل يمكنه منح الإذن بدون كمبيوتر على Android 11 والأحدث.</string>
+    <string name="shizuku_not_running_description">شغّل Shizuku ثم عُد إلى هنا.</string>
+    <string name="shizuku_running_description">‏Shizuku قيد التشغيل. سيطلب منك السماح لهذا التطبيق.</string>
+    <string name="shizuku_get_action">الحصول على Shizuku</string>
+    <string name="shizuku_open_action">فتح Shizuku</string>
+    <string name="shizuku_grant_action">منح الإذن عبر Shizuku</string>
+    <string name="adb_setup_title">أو من كمبيوتر</string>
+    <string name="shizuku_granted_message">تم منح الإذن.</string>
+    <string name="shizuku_not_running_message">‏Shizuku ليس قيد التشغيل.</string>
+    <string name="shizuku_unsupported_message">حدّث Shizuku لاستخدامه هنا.</string>
+    <string name="shizuku_denied_message">اسمح لهذا التطبيق في Shizuku ثم أعد المحاولة.</string>
+    <string name="shizuku_failed_message">تعذّر منح الإذن. راجع التشخيص.</string>
+    <string name="shizuku_open_failed_message">تعذّر فتح Shizuku.</string>
+    <string name="shizuku_grant_failed_result">فشل الإعداد عبر Shizuku:‏ %1$s</string>
+    <string name="create_profile_title">كيفية إنشاء ملف عمل</string>
+    <string name="create_profile_for_work">للعمل: يُعدّه قسم تكنولوجيا المعلومات، عادةً عند إضافة حساب العمل.</string>
+    <string name="create_profile_for_personal">للاستخدام الشخصي: يمكن لأحد هذه التطبيقات المجانية إنشاؤه.</string>
+    <string name="create_profile_limit">لا يمكن أن يضم الهاتف سوى ملف عمل واحد.</string>
+    <string name="link_open_failed_message">تعذّر فتح الرابط.</string>
+    <string name="quick_settings_tile_label">ملف العمل</string>
+    <string name="quick_settings_subtitle_active">نشط</string>
+    <string name="quick_settings_subtitle_paused">متوقف مؤقتًا</string>
+    <string name="quick_settings_subtitle_setup_needed">يلزم الإعداد</string>
+    <string name="section_expanded">موسَّع</string>
+    <string name="section_collapsed">مطويّ</string>
+    <string-array name="schedule_day_initials">
+        <item>ن</item>
+        <item>ث</item>
+        <item>ر</item>
+        <item>خ</item>
+        <item>ج</item>
+        <item>س</item>
+        <item>ح</item>
+    </string-array>
+    <string-array name="schedule_day_names">
+        <item>الاثنين</item>
+        <item>الثلاثاء</item>
+        <item>الأربعاء</item>
+        <item>الخميس</item>
+        <item>الجمعة</item>
+        <item>السبت</item>
+        <item>الأحد</item>
+    </string-array>
+</resources>
