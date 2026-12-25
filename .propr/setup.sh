@@ -27,14 +27,15 @@ exec 9>"$sdk/.lock"
 flock 9
 
 if [ ! -x "$sdkmanager" ]; then
-  tmp="$(mktemp -d)"
+  # Stage on the same filesystem so the final move is atomic.
+  tmp="$(mktemp -d "$sdk/.tmp.XXXXXX")"
+  trap 'rm -rf "$tmp"' EXIT
   curl -fsSL --retry 3 -o "$tmp/$tools_zip" "https://dl.google.com/android/repository/$tools_zip"
   echo "$tools_sha256  $tmp/$tools_zip" | sha256sum -c -
   unzip -q "$tmp/$tools_zip" -d "$tmp"
   rm -rf "$sdk/cmdline-tools/latest"
   mkdir -p "$sdk/cmdline-tools"
   mv "$tmp/cmdline-tools" "$sdk/cmdline-tools/latest"
-  rm -rf "$tmp"
 fi
 
 # `yes` exits with SIGPIPE once sdkmanager stops reading, so ignore its status.

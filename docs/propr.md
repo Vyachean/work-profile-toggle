@@ -16,11 +16,11 @@ If the agent image's Debian release has no `openjdk-17-jdk-headless`, use a newe
 
 - Add the `AI` label (or the processing label configured in ProPR) to an issue to have an agent implement it.
 - Comment `/review` on a pull request for a read-only review, and `/fix` to apply its findings.
-- A self-hosted ProPR that polls GitHub ignores these comments on a pull request without a processing label such as `AI` or `propr`, and adding `!propr` to the comment does not help. Without a label, start the command on the ProPR host: `propr task followup <task-id> "/review"`. With a label, ProPR may also treat other comments on that pull request as tasks.
+- On this project's ProPR installation (checked 2026-12-25), comments on a pull request without a processing label such as `AI` or `propr` are ignored, and adding `!propr` does not help. Without a label, start the command on the ProPR host: `propr task followup <task-id> "/review"`. With a label, ProPR may also treat other comments on that pull request as tasks. Newer ProPR versions may run slash commands without a label.
 
 ## Network
 
-With ProPR's `restricted` network mode, also allow `dl.google.com`, `maven.google.com`, `repo.maven.apache.org`, `plugins.gradle.org`, `services.gradle.org` and the hosts they redirect to.
+The setup needs ProPR's default `open` network mode. In `restricted` mode the container only has an HTTP proxy, which `sdkmanager` and Gradle do not pick up.
 
 ## Limits
 
