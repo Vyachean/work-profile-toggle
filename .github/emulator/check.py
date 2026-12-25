@@ -140,6 +140,8 @@ def dump_state():
         f"cat {PREFS}",
         f"appops get {PACKAGE} SCHEDULE_EXACT_ALARM",
         f"dumpsys alarm | grep -B2 -A4 {PACKAGE} | head -40",
+        f"ls -la /data/data/{PACKAGE}/shared_prefs",
+        f"dumpsys package {PACKAGE} | grep -E 'stopped=' ",
         "date",
         "logcat -d -t 2000 | grep -iE 'workprofiletoggle|AndroidRuntime' | tail -30",
     ):
@@ -203,19 +205,36 @@ def scheduled_resume():
     wait_paused(False, timeout=200)
 
 
-def reboot():
-    set_schedule(resume_at=device_time(-60), pause_at=device_time(5))
-    wait_for("a registered alarm", alarm_registered)
-    shell("input keyevent KEYCODE_HOME")
-    adb("reboot")
-    time.sleep(10)
+def restart():
+    # `svc power reboot` shuts Android down the way a person's restart does, so settings that
+    # are saved lazily (app ops among them) survive. `adb reboot` skips that step.
+    shell("svc power reboot", check=False)
+    time.sleep(20)
     wait_boot()
     adb("root")
     adb("wait-for-device")
+
+
+def reboot():
+    set_schedule(resume_at=device_time(-60), pause_at=device_time(6))
+    wait_for("a registered alarm", alarm_registered)
+    wait_paused(False)
+    shell("input keyevent KEYCODE_HOME")
+    restart()
     # The app is not opened here: the boot receiver has to register the alarm.
     wait_for("an alarm after reboot", alarm_registered, timeout=120)
     assert not paused(), "paused before the boundary"
-    wait_paused(True, timeout=400)
+    wait_paused(True, timeout=480)
+
+
+def missed_boundary():
+    set_schedule(resume_at=device_time(-60), pause_at=device_time(1))
+    wait_for("a registered alarm", alarm_registered)
+    wait_paused(False)
+    shell("input keyevent KEYCODE_HOME")
+    # The restart takes longer than the minute left, or the alarm fires right after it.
+    restart()
+    wait_paused(True, timeout=180)
 
 
 adb("root")
@@ -226,6 +245,7 @@ scenario("Manual pause and resume", manual)
 scenario("Scheduled pause", scheduled_pause)
 scenario("Scheduled resume", scheduled_resume)
 scenario("Schedule after reboot", reboot)
+scenario("Pause due while restarting", missed_boundary)
 
 with open(os.path.join(out, "logcat.txt"), "w") as file:
     file.write(adb("logcat", "-d", check=False))
