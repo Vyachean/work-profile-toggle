@@ -51,6 +51,7 @@ internal fun WorkProfileToggleApp(
             state = diagnostics,
             actions = actions,
             onBack = { showDiagnostics = false },
+            snackbarHostState = snackbarHostState,
         )
     } else {
         HomeScreen(
