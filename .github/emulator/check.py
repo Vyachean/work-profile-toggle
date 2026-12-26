@@ -389,6 +389,14 @@ scenario("Pause due around a restart", missed_boundary)
 for attempt in range(int(os.environ.get("PAUSE_REPEATS", "0"))):
     scenario(f"Scheduled pause, repeat {attempt + 1}", repeated_pause)
 
+for shot in ("default-hours", "time-picker", "warning-choices", "shortcut-picker"):
+    path = os.path.join(out, f"{shot}.png")
+    if os.path.exists(path):
+        small = os.path.join(out, f"{shot}.jpg")
+        subprocess.run(["convert", path, "-resize", "360x", "-quality", "60", small])
+        with open(small, "rb") as file:
+            print(f"SHOT {shot} {__import__('base64').b64encode(file.read()).decode()}", flush=True)
+
 with open(os.path.join(out, "logcat.txt"), "w") as file:
     file.write(adb("logcat", "-d", check=False))
 
