@@ -84,9 +84,9 @@ Something not working? See the [setup guide and troubleshooting](docs/setup.md).
 
 ## Questions
 
-**How do I turn off work apps after work automatically?** Set **Start**, **End** and the days under **Work hours** and turn the switch on. Outside those hours the work profile is paused, so its apps and notifications stop.
+**How do I turn off work apps after work automatically?** Set **Start**, **End** and the days under **Work hours** and turn the switch on. Outside those hours the work profile is paused, so its apps and notifications stop. If Android asks you to unlock the work profile in the morning, resume it from the app.
 
-**Does it work on Samsung?** The schedule uses the standard Android work profile, so it is meant to. The shortcuts for [Samsung Modes and Routines](docs/setup.md#shortcuts) have not been tried on a Samsung phone yet.
+**Does it work on Samsung?** It should, as it uses the standard Android work profile. But neither the schedule nor the shortcuts for [Samsung Modes and Routines](docs/setup.md#shortcuts) have been tried on a Samsung phone yet, so check them during the first days.
 
 **Does it work with a company work profile?** It only asks Android to pause or resume the profile. The one-time setup needs developer options, which some companies or phones do not allow.
 
