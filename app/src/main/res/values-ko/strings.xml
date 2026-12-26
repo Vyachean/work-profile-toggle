@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">앱 설정을 열 수 없습니다.</string>
     <string name="copy_schedule_diagnostics">일정 진단 정보 복사</string>
     <string name="schedule_diagnostics_clip_label">일정 진단 정보</string>
-    <string name="schedule_time_not_set">설정 안 됨</string>
     <string name="diagnostics_title">진단</string>
     <string name="adb_setup_description">ADB가 설치된 컴퓨터에서 다음 명령어를 실행하세요.</string>
     <string name="shortcut_pause_profile_label">직장 프로필 일시중지</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">핸들: %1$s\n일련번호: %2$s\n무음 모드: %3$s</string>
     <string name="schedule_switch_description">일정 사용</string>
     <string name="schedule_allow_alarms">알람 허용</string>
-    <string name="schedule_summary_not_set">켜려면 시작과 종료를 설정하세요.</string>
     <string name="schedule_summary_incomplete">시작, 종료, 요일 하나 이상을 설정하세요.</string>
     <string name="schedule_summary_off">꺼짐</string>
     <string name="schedule_summary_blocked">알람 권한 대기 중</string>

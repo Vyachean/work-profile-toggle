@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "io.github.vyachean.workprofiletoggle"
-    compileSdk = 36
+    compileSdk = 37
 
     experimentalProperties["android.experimental.enableScreenshotTest"] = true
 
@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.vyachean.workprofiletoggle"
         minSdk = 28
         targetSdk = 36
-        versionCode = 10
-        versionName = "0.5.0"
+        versionCode = 11
+        versionName = "0.6.0"
     }
 
     packaging {
@@ -78,19 +78,19 @@ android {
 
 dependencies {
     implementation("androidx.activity:activity-compose:1.13.0")
-    implementation("androidx.compose.material3:material3:1.4.0")
-    implementation("androidx.compose.ui:ui:1.11.4")
-    implementation("androidx.compose.ui:ui-tooling-preview:1.11.4")
+    implementation("androidx.compose.material3:material3:1.5.0")
+    implementation("androidx.compose.ui:ui:1.12.0")
+    implementation("androidx.compose.ui:ui-tooling-preview:1.12.0")
 
     implementation("dev.rikka.shizuku:api:13.1.5")
     implementation("dev.rikka.shizuku:provider:13.1.5")
 
-    debugImplementation("androidx.compose.ui:ui-tooling:1.11.4")
+    debugImplementation("androidx.compose.ui:ui-tooling:1.12.0")
 
     testImplementation("junit:junit:4.13.2")
 
     screenshotTestImplementation("com.android.tools.screenshot:screenshot-validation-api:0.0.1-alpha15")
-    screenshotTestImplementation("androidx.compose.ui:ui-tooling:1.11.4")
+    screenshotTestImplementation("androidx.compose.ui:ui-tooling:1.12.0")
 }
 
 fun requiredGradleProperty(name: String): String {

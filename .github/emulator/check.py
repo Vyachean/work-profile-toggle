@@ -121,7 +121,10 @@ def device_time(minutes_ahead):
 
 
 def set_schedule(resume_at, pause_at, enabled=True):
-    """Writes the schedule straight to storage, then opens the app so that it plans the alarm."""
+    """Writes the schedule straight to storage, then opens the app so that it plans the alarm.
+
+    Without times it only removes the saved schedule, as on a new install.
+    """
     shell(f"am force-stop {PACKAGE}")
     # Android drops a force-stopped app's alarms a moment later, on a busy emulator several
     # seconds later. Opening the app before that would lose the alarm it has just registered.
@@ -132,9 +135,13 @@ def set_schedule(resume_at, pause_at, enabled=True):
     for element in list(root):
         if element.get("name", "").startswith("schedule_"):
             root.remove(element)
-    ET.SubElement(root, "boolean", name="schedule_enabled", value=str(enabled).lower())
-    for name, value in (("schedule_resume_at", resume_at), ("schedule_pause_at", pause_at)):
-        ET.SubElement(root, "string", name=name).text = value
+    if resume_at is not None:
+        ET.SubElement(root, "boolean", name="schedule_enabled", value=str(enabled).lower())
+        for name, value in (("schedule_resume_at", resume_at), ("schedule_pause_at", pause_at)):
+            ET.SubElement(root, "string", name=name).text = value
+        days = ET.SubElement(root, "set", name="schedule_active_days")
+        for day in ("MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"):
+            ET.SubElement(days, "string").text = day
     local = os.path.join(out, "prefs.xml")
     ET.ElementTree(root).write(local, encoding="utf-8", xml_declaration=True)
     adb("push", local, "/data/local/tmp/prefs.xml")
@@ -237,6 +244,30 @@ def work_hours_apply_at_once():
         tap_described("Run schedule")
         wait_paused(expected)
     screenshot("work-hours")
+
+
+def default_hours():
+    """A new install: the switch works before any time is picked."""
+    shell(f"pm grant {PACKAGE} android.permission.POST_NOTIFICATIONS", check=False)
+    set_schedule(None, None)
+    tap_described("Run schedule")
+    wait_for("the default hours to be planned", alarm_registered)
+    screenshot("default-hours")
+    tap("Start")
+    wait_for("the time picker", lambda: find("OK"))
+    screenshot("time-picker")
+    tap("OK")
+    tap("Warn before the end")
+    wait_for("the warning choices", lambda: find("Cancel"))
+    screenshot("warning-choices")
+    tap("Cancel")
+
+
+def shortcut_picker():
+    shell(f"am start -W -a android.intent.action.CREATE_SHORTCUT -n {PACKAGE}/.LegacyShortcutPickerActivity")
+    wait_for("the picker", lambda: find("Choose shortcut action"))
+    screenshot("shortcut-picker")
+    shell("input keyevent KEYCODE_BACK")
 
 
 def restart():
@@ -350,6 +381,8 @@ scenario("Manual pause and resume", manual)
 scenario("Scheduled pause", scheduled_pause)
 scenario("Scheduled resume", scheduled_resume)
 scenario("Work hours apply at once", work_hours_apply_at_once)
+scenario("Default hours and pickers", default_hours)
+scenario("Shortcut picker", shortcut_picker)
 scenario("Launcher shortcuts", shortcuts)
 scenario("Schedule after reboot", reboot)
 scenario("Pause due around a restart", missed_boundary)

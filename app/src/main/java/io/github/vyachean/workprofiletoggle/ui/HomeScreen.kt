@@ -3,6 +3,8 @@ package io.github.vyachean.workprofiletoggle.ui
 import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,7 +27,9 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -76,7 +80,7 @@ internal fun HomeScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
                 actions = {
-                    IconButton(onClick = onOpenDiagnostics) {
+                    IconButton(shapes = IconButtonDefaults.shapes(), onClick = onOpenDiagnostics) {
                         Icon(
                             painter = painterResource(R.drawable.ic_info),
                             contentDescription = stringResource(R.string.diagnostics_title),
@@ -199,17 +203,17 @@ private fun StatusCard(
                 HomePrimaryState.WORK_PROFILE_PAUSED -> PrimaryButton(
                     R.drawable.ic_play, R.string.home_screen_resume_action, buttonModifier, actions::resumeWorkProfile,
                 )
-                HomePrimaryState.CHOOSE_WORK_PROFILE -> Button(onClick = onChooseProfile, modifier = buttonModifier) {
+                HomePrimaryState.CHOOSE_WORK_PROFILE -> Button(shapes = ButtonDefaults.shapes(), onClick = onChooseProfile, modifier = buttonModifier) {
                     Text(stringResource(R.string.home_screen_choose_profile_action))
                 }
                 HomePrimaryState.NO_WORK_PROFILE,
-                HomePrimaryState.WORK_PROFILE_UNKNOWN -> Button(onClick = actions::checkAgain, modifier = buttonModifier) {
+                HomePrimaryState.WORK_PROFILE_UNKNOWN -> Button(shapes = ButtonDefaults.shapes(), onClick = actions::checkAgain, modifier = buttonModifier) {
                     Text(stringResource(R.string.check_again))
                 }
                 HomePrimaryState.SETUP_REQUIRED -> Unit
             }
             if (state.setup.profileOptions.size > 1 && state.primary != HomePrimaryState.CHOOSE_WORK_PROFILE) {
-                TextButton(onClick = onChooseProfile, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                TextButton(shapes = ButtonDefaults.shapes(), onClick = onChooseProfile, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                     Text(stringResource(R.string.change_profile), color = style.content)
                 }
             }
@@ -224,7 +228,7 @@ private fun PrimaryButton(
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
-    Button(onClick = onClick, modifier = modifier) {
+    Button(shapes = ButtonDefaults.shapes(), onClick = onClick, modifier = modifier) {
         Icon(painter = painterResource(icon), contentDescription = null, modifier = Modifier.padding(end = 8.dp))
         Text(stringResource(text), style = MaterialTheme.typography.titleMedium)
     }
@@ -238,13 +242,13 @@ private fun CreateProfileCard(actions: HomeScreenActions, modifier: Modifier = M
         Text(stringResource(R.string.create_profile_for_work), style = MaterialTheme.typography.bodyMedium)
         Text(stringResource(R.string.create_profile_for_personal), style = MaterialTheme.typography.bodyMedium)
         // Most recently released first.
-        OutlinedButton(onClick = { actions.openLink(HAVEN_URL) }, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(shapes = ButtonDefaults.shapes(), onClick = { actions.openLink(HAVEN_URL) }, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.create_profile_haven_action))
         }
-        OutlinedButton(onClick = { actions.openLink(ISLAND_URL) }, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(shapes = ButtonDefaults.shapes(), onClick = { actions.openLink(ISLAND_URL) }, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.create_profile_island_action))
         }
-        OutlinedButton(onClick = { actions.openLink(SHELTER_URL) }, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(shapes = ButtonDefaults.shapes(), onClick = { actions.openLink(SHELTER_URL) }, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.create_profile_shelter_action))
         }
         Text(stringResource(R.string.create_profile_limit), style = MaterialTheme.typography.bodySmall)
@@ -274,16 +278,18 @@ private fun PermissionDetails(modifier: Modifier = Modifier) {
 @Composable
 private fun SectionToggle(@StringRes title: Int, expanded: Boolean, onClick: () -> Unit) {
     val stateText = stringResource(if (expanded) R.string.section_expanded else R.string.section_collapsed)
-    TextButton(
+    SegmentedListItem(
         onClick = onClick,
+        shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
+        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         modifier = Modifier.fillMaxWidth().semantics { stateDescription = stateText },
-    ) {
-        Text(stringResource(title), modifier = Modifier.weight(1f))
-        Icon(
-            painter = painterResource(if (expanded) R.drawable.ic_expand_less else R.drawable.ic_expand_more),
-            contentDescription = null,
-        )
-    }
+        trailingContent = {
+            Icon(
+                painter = painterResource(if (expanded) R.drawable.ic_expand_less else R.drawable.ic_expand_more),
+                contentDescription = null,
+            )
+        },
+    ) { Text(stringResource(title)) }
 }
 
 /** The ADB path. It stays folded away unless Shizuku cannot work without a computer anyway. */
@@ -312,11 +318,11 @@ private fun ComputerSetup(actions: HomeScreenActions, modifier: Modifier = Modif
                     )
                 }
             }
-            OutlinedButton(onClick = actions::copySetupText, modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(shapes = ButtonDefaults.shapes(), onClick = actions::copySetupText, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.copy_command))
             }
             // The app looks again by itself when it comes back to the screen, not while it stays on it.
-            TextButton(onClick = actions::checkAgain, modifier = Modifier.fillMaxWidth()) {
+            TextButton(shapes = ButtonDefaults.shapes(), onClick = actions::checkAgain, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.check_again))
             }
         }

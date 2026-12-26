@@ -2,30 +2,29 @@ package io.github.vyachean.workprofiletoggle.ui
 
 import android.content.Context
 import android.text.format.DateFormat
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -38,13 +37,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.vyachean.workprofiletoggle.HomeScheduleSavedState
@@ -83,8 +83,20 @@ internal fun ScheduleCard(
                 }
             }
             val switchDescription = stringResource(R.string.schedule_switch_description)
+            val on = toggle?.action == ScheduleEditorEnableToggleAction.DISABLE
             Switch(
-                checked = toggle?.action == ScheduleEditorEnableToggleAction.DISABLE,
+                checked = on,
+                thumbContent = if (on) {
+                    {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_check),
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize),
+                        )
+                    }
+                } else {
+                    null
+                },
                 onCheckedChange = actions::setScheduleEnabled,
                 enabled = toggle != null,
                 modifier = Modifier.semantics { contentDescription = switchDescription },
@@ -92,8 +104,8 @@ internal fun ScheduleCard(
         }
 
         WorkHours(
-            start = schedule.resumeAt,
-            end = schedule.pauseAt,
+            start = schedule.editor.resumeInitialTime,
+            end = schedule.editor.pauseInitialTime,
             onStartClick = { dialog = ScheduleDialog.RESUME_TIME },
             onEndClick = { dialog = ScheduleDialog.PAUSE_TIME },
         )
@@ -116,7 +128,7 @@ internal fun ScheduleCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            OutlinedButton(onClick = actions::allowPauseWarnings) {
+            OutlinedButton(shapes = ButtonDefaults.shapes(), onClick = actions::allowPauseWarnings) {
                 Text(stringResource(R.string.pause_warning_allow))
             }
         }
@@ -131,7 +143,7 @@ internal fun ScheduleCard(
 
     when (dialog) {
         ScheduleDialog.NONE -> Unit
-        ScheduleDialog.RESUME_TIME -> SystemTimePicker(
+        ScheduleDialog.RESUME_TIME -> WorkTimePicker(
             title = stringResource(R.string.work_hours_start),
             initialTime = schedule.editor.resumeInitialTime,
             onConfirm = {
@@ -140,7 +152,7 @@ internal fun ScheduleCard(
             },
             onDismiss = { dialog = ScheduleDialog.NONE },
         )
-        ScheduleDialog.PAUSE_TIME -> SystemTimePicker(
+        ScheduleDialog.PAUSE_TIME -> WorkTimePicker(
             title = stringResource(R.string.work_hours_end),
             initialTime = schedule.editor.pauseInitialTime,
             onConfirm = {
@@ -160,140 +172,99 @@ internal fun ScheduleCard(
     }
 }
 
-/** One block for one interval: it starts on the left and ends on the right. */
+/** One block for one interval: the start above the end. */
 @Composable
-private fun WorkHours(start: ScheduleTime?, end: ScheduleTime?, onStartClick: () -> Unit, onEndClick: () -> Unit) {
-    val nextDay = start != null && end != null &&
-        end.hour * 60 + end.minute < start.hour * 60 + start.minute
-    // Large text does not fit two times side by side, so they go one under the other.
-    val stacked = LocalDensity.current.fontScale >= STACKED_FONT_SCALE
-    val startSide: @Composable (Modifier) -> Unit = { modifier ->
-        TimeSide(stringResource(R.string.work_hours_start), start, onStartClick, Alignment.Start, modifier)
-    }
-    val endSide: @Composable (Modifier) -> Unit = { modifier ->
-        TimeSide(
-            label = stringResource(if (nextDay) R.string.work_hours_end_next_day else R.string.work_hours_end),
-            time = end,
-            onClick = onEndClick,
-            alignment = if (stacked) Alignment.Start else Alignment.End,
-            modifier = modifier,
+private fun WorkHours(start: ScheduleTime, end: ScheduleTime, onStartClick: () -> Unit, onEndClick: () -> Unit) {
+    val nextDay = end.hour * 60 + end.minute < start.hour * 60 + start.minute
+    Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+        TimeRow(stringResource(R.string.work_hours_start), start, index = 0, onStartClick)
+        TimeRow(
+            stringResource(if (nextDay) R.string.work_hours_end_next_day else R.string.work_hours_end),
+            end,
+            index = 1,
+            onEndClick,
         )
-    }
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-        shape = MaterialTheme.shapes.large,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        if (stacked) {
-            Column {
-                startSide(Modifier.fillMaxWidth())
-                endSide(Modifier.fillMaxWidth())
-            }
-        } else {
-            // A label may wrap in some languages; both sides then take the taller height.
-            Row(modifier = Modifier.height(IntrinsicSize.Max), verticalAlignment = Alignment.CenterVertically) {
-                startSide(Modifier.weight(1f).fillMaxHeight())
-                Text(
-                    "–",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                endSide(Modifier.weight(1f).fillMaxHeight())
-            }
-        }
     }
 }
 
 @Composable
-private fun TimeSide(
-    label: String,
-    time: ScheduleTime?,
-    onClick: () -> Unit,
-    alignment: Alignment.Horizontal,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier.clickable(role = Role.Button, onClick = onClick).padding(horizontal = 12.dp, vertical = 16.dp),
-        horizontalAlignment = alignment,
-    ) {
+private fun TimeRow(label: String, time: ScheduleTime, index: Int, onClick: () -> Unit) {
+    // Large text leaves no room for the time beside its label, so it goes underneath.
+    val stacked = LocalDensity.current.fontScale >= STACKED_FONT_SCALE
+    val value: @Composable () -> Unit = {
         Text(
-            label,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = if (alignment == Alignment.End) TextAlign.End else TextAlign.Start,
-        )
-        // One line even on narrow screens with a 12-hour clock.
-        // Unbounded height keeps the stretched row from shrinking the time: only width limits it.
-        BasicText(
-            text = formatTime(time),
-            modifier = Modifier.wrapContentHeight(align = Alignment.Top, unbounded = true),
-            style = MaterialTheme.typography.headlineSmall.copy(color = LocalContentColor.current),
+            formatTime(time),
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
-            autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = 24.sp),
         )
     }
+    SegmentedListItem(
+        onClick = onClick,
+        shapes = ListItemDefaults.segmentedShapes(index = index, count = 2),
+        colors = rowColors(),
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        overlineContent = if (stacked) ({ Text(label) }) else null,
+        trailingContent = if (stacked) null else value,
+    ) { if (stacked) value() else Text(label) }
 }
+
+/** The rows sit on a card, so they are one tone above it. */
+@Composable
+private fun rowColors() = ListItemDefaults.segmentedColors(
+    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+)
 
 @Composable
 private fun WarningRow(leadMinutes: Int, onClick: () -> Unit) {
-    Surface(
+    SegmentedListItem(
         onClick = onClick,
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-        shape = MaterialTheme.shapes.large,
+        shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
+        colors = rowColors(),
         modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp)) {
-            Text(
-                stringResource(R.string.pause_warning_channel),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(pauseWarningLeadText(leadMinutes), style = MaterialTheme.typography.titleMedium)
-        }
-    }
+        overlineContent = { Text(stringResource(R.string.pause_warning_channel)) },
+    ) { Text(pauseWarningLeadText(leadMinutes)) }
 }
 
 @Composable
 private fun DayChips(selected: Set<ScheduleDay>, onChange: (Set<ScheduleDay>) -> Unit) {
     val initials = stringArrayResource(R.array.schedule_day_initials)
     val names = stringArrayResource(R.array.schedule_day_names)
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    // A connected group: the days are one choice with several answers.
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+    ) {
         ScheduleDay.entries.forEachIndexed { index, day ->
             val checked = day in selected
-            Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                Surface(
-                    shape = CircleShape,
-                    color = if (checked) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerHighest
-                    },
-                    contentColor = if (checked) {
-                        MaterialTheme.colorScheme.onPrimary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                    modifier = Modifier
-                        .padding(2.dp)
-                        .widthIn(max = 44.dp)
-                        .aspectRatio(1f)
-                        .toggleable(value = checked, role = Role.Checkbox) { on ->
-                            onChange(if (on) selected + day else selected - day)
-                        }
-                        .semantics { contentDescription = names[index] },
-                ) {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        // Two letters shrink to fit the circle when the text is set large.
-                        BasicText(
-                            text = initials[index],
-                            modifier = Modifier.padding(horizontal = 2.dp).clearAndSetSemantics {},
-                            style = MaterialTheme.typography.labelLarge.copy(color = LocalContentColor.current),
-                            maxLines = 1,
-                            softWrap = false,
-                            autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
-                        )
-                    }
-                }
+            ToggleButton(
+                checked = checked,
+                onCheckedChange = { on -> onChange(if (on) selected + day else selected - day) },
+                shapes = when (index) {
+                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                    ScheduleDay.entries.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                },
+                colors = ToggleButtonDefaults.colors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
+                contentPadding = PaddingValues(horizontal = 2.dp),
+                modifier = Modifier.weight(1f).semantics {
+                    role = Role.Checkbox
+                    contentDescription = names[index]
+                },
+            ) {
+                // Two letters shrink to fit when the text is set large.
+                BasicText(
+                    text = initials[index],
+                    modifier = Modifier.clearAndSetSemantics {},
+                    style = MaterialTheme.typography.labelLarge.copy(color = LocalContentColor.current),
+                    maxLines = 1,
+                    softWrap = false,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
+                )
             }
         }
     }
@@ -307,7 +278,7 @@ private fun scheduleSummary(schedule: HomeScheduleUiState): String? {
     val noDays = schedule.savedState == HomeScheduleSavedState.ENABLED && schedule.activeDays.isEmpty()
     if (noDays) return stringResource(R.string.schedule_summary_incomplete)
     return when (schedule.savedState) {
-        HomeScheduleSavedState.NOT_CONFIGURED -> stringResource(R.string.schedule_summary_not_set)
+        HomeScheduleSavedState.NOT_CONFIGURED -> stringResource(R.string.schedule_summary_off)
         HomeScheduleSavedState.DISABLED -> stringResource(
             if (schedule.editor.enableToggle == null) {
                 R.string.schedule_summary_incomplete
@@ -343,7 +314,7 @@ private fun ScheduleProblem(schedule: HomeScheduleUiState, actions: HomeScreenAc
                 style = MaterialTheme.typography.bodyMedium,
             )
             if (alarmMissing) {
-                OutlinedButton(onClick = actions::openExactAlarmSettings) {
+                OutlinedButton(shapes = ButtonDefaults.shapes(), onClick = actions::openExactAlarmSettings) {
                     Text(
                         stringResource(R.string.schedule_allow_alarms),
                         color = MaterialTheme.colorScheme.onErrorContainer,
@@ -369,8 +340,7 @@ private fun issueText(issue: ScheduleRuntimeIssue): Int = when (issue) {
 }
 
 @Composable
-private fun formatTime(time: ScheduleTime?): String {
-    if (time == null) return stringResource(R.string.schedule_time_not_set)
+private fun formatTime(time: ScheduleTime): String {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     return remember(time, configuration, context) { formatClockTime(context, time.hour, time.minute) }

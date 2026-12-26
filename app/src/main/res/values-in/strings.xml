@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">Tidak dapat membuka setelan aplikasi.</string>
     <string name="copy_schedule_diagnostics">Salin diagnostik jadwal</string>
     <string name="schedule_diagnostics_clip_label">Diagnostik jadwal</string>
-    <string name="schedule_time_not_set">Belum diatur</string>
     <string name="diagnostics_title">Diagnostik</string>
     <string name="adb_setup_description">Jalankan perintah ini dari komputer dengan ADB:</string>
     <string name="shortcut_pause_profile_label">Jeda profil kerja</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">Pengenal: %1$s\nSerial: %2$s\nMode senyap: %3$s</string>
     <string name="schedule_switch_description">Jalankan jadwal</string>
     <string name="schedule_allow_alarms">Izinkan alarm</string>
-    <string name="schedule_summary_not_set">Atur mulai dan selesai untuk mengaktifkannya.</string>
     <string name="schedule_summary_incomplete">Atur mulai, selesai, dan setidaknya satu hari.</string>
     <string name="schedule_summary_off">Nonaktif</string>
     <string name="schedule_summary_blocked">Menunggu akses alarm</string>

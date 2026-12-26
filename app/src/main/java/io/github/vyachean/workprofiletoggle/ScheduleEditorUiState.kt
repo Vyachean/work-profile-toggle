@@ -26,7 +26,7 @@ internal object ScheduleEditorUiStateFactory {
         return ScheduleEditorUiState(
             pauseInitialTime = schedule.pauseAt ?: defaultPauseTime,
             resumeInitialTime = schedule.resumeAt ?: defaultResumeTime,
-            enableToggle = if (configured && complete) {
+            enableToggle = if (complete) {
                 ScheduleEditorEnableToggle(
                     action = if (schedule.enabled) {
                         ScheduleEditorEnableToggleAction.DISABLE

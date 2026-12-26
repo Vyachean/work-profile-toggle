@@ -1,9 +1,10 @@
 package io.github.vyachean.workprofiletoggle
 
+/** The defaults are what a new install offers: the switch works before anything is edited. */
 internal data class WorkProfileSchedule(
     val enabled: Boolean = false,
-    val pauseAt: ScheduleTime? = null,
-    val resumeAt: ScheduleTime? = null,
+    val pauseAt: ScheduleTime? = ScheduleTime(hour = 18, minute = 0),
+    val resumeAt: ScheduleTime? = ScheduleTime(hour = 9, minute = 0),
     val activeDays: Set<ScheduleDay> = ScheduleDay.defaultSet,
 )
 
@@ -45,7 +46,7 @@ internal enum class ScheduleDay {
     ;
 
     companion object {
-        val defaultSet: Set<ScheduleDay> = values().toSet()
+        val defaultSet: Set<ScheduleDay> by lazy { setOf(MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY) }
         private val lookup: Map<String, ScheduleDay> = values().associateBy { day -> day.name }
 
         fun fromStorageValues(values: Set<String>?): Set<ScheduleDay> {

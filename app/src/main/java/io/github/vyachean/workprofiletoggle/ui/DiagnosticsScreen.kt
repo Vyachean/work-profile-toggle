@@ -1,5 +1,7 @@
 package io.github.vyachean.workprofiletoggle.ui
 
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -44,7 +46,7 @@ internal fun DiagnosticsScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.diagnostics_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(shapes = IconButtonDefaults.shapes(), onClick = onBack) {
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back),
                             contentDescription = stringResource(R.string.back),
@@ -69,7 +71,7 @@ internal fun DiagnosticsScreen(
                     }
                 }
                 if (state.canCopyScheduleDiagnostics) {
-                    OutlinedButton(onClick = actions::copyScheduleDiagnostics) {
+                    OutlinedButton(shapes = ButtonDefaults.shapes(), onClick = actions::copyScheduleDiagnostics) {
                         Text(stringResource(R.string.copy_schedule_diagnostics))
                     }
                 }
@@ -81,13 +83,13 @@ internal fun DiagnosticsScreen(
                         Text(profile.details, style = MaterialTheme.typography.bodySmall)
                     }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { actions.runProfileAction(index, QuietModeAction.Enable) }) {
+                        OutlinedButton(shapes = ButtonDefaults.shapes(), onClick = { actions.runProfileAction(index, QuietModeAction.Enable) }) {
                             Text(stringResource(R.string.home_screen_pause_action))
                         }
-                        OutlinedButton(onClick = { actions.runProfileAction(index, QuietModeAction.Disable) }) {
+                        OutlinedButton(shapes = ButtonDefaults.shapes(), onClick = { actions.runProfileAction(index, QuietModeAction.Disable) }) {
                             Text(stringResource(R.string.home_screen_resume_action))
                         }
-                        OutlinedButton(onClick = { actions.runProfileAction(index, QuietModeAction.Toggle) }) {
+                        OutlinedButton(shapes = ButtonDefaults.shapes(), onClick = { actions.runProfileAction(index, QuietModeAction.Toggle) }) {
                             Text(stringResource(R.string.toggle_action))
                         }
                     }

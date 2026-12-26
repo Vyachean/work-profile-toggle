@@ -8,12 +8,12 @@ import org.junit.Test
 
 class ScheduleControlsUiStateFactoryTest {
     @Test
-    fun exposesDefaultPickerTimesForUnconfiguredSchedule() {
+    fun offersDefaultHoursThatCanBeTurnedOnAtOnce() {
         val state = ScheduleEditorUiStateFactory.from(WorkProfileSchedule())
 
         assertEquals(ScheduleTime(hour = 18, minute = 0), state.pauseInitialTime)
         assertEquals(ScheduleTime(hour = 9, minute = 0), state.resumeInitialTime)
-        assertNull(state.enableToggle)
+        assertEquals(ScheduleEditorEnableToggleAction.ENABLE, state.enableToggle?.action)
         assertFalse(state.showEnableRequirements)
     }
 

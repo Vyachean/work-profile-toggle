@@ -66,6 +66,7 @@ Inputs:
 
 Rules:
 
+- Until changed, resume time is 09:00, pause time is 18:00 and the active days are Monday to Friday. The schedule is off until the user turns it on.
 - If the schedule is disabled, no runtime boundary is scheduled.
 - If active days are empty, the schedule is incomplete and does not run.
 - If resume or pause time is missing, the schedule is incomplete and does not run.

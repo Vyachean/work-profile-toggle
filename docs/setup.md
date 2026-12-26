@@ -56,6 +56,8 @@ If the phone has one work profile, the app may select it for you. If it has seve
 
 ## 4. Set your work hours
 
+The card starts with 9:00 to 18:00, Monday to Friday. If that suits you, go straight to the switch.
+
 1. On the **Work hours** card, tap **Start** and set when work starts.
 2. Tap **End** and set when work ends.
 3. Tap the day letters to switch days on or off.

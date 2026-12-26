@@ -2,6 +2,7 @@ package io.github.vyachean.workprofiletoggle.ui
 
 import android.os.Build
 import androidx.annotation.StringRes
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -139,7 +140,7 @@ private fun StepText(text: String) {
 
 @Composable
 private fun StepButton(@StringRes text: Int, onClick: () -> Unit) {
-    Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+    Button(shapes = ButtonDefaults.shapes(), onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(text))
     }
 }

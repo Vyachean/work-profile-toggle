@@ -10,7 +10,6 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.UserHandle
-import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -333,7 +332,7 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
         clipboard.setPrimaryClip(ClipData.newPlainText(label, text))
         // Android 13 and newer show their own clipboard confirmation.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            Toast.makeText(app, R.string.copied, Toast.LENGTH_SHORT).show()
+            message = HomeMessage(R.string.copied)
         }
     }
 }
