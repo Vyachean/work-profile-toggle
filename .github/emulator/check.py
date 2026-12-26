@@ -40,6 +40,8 @@ def wait_for(what, predicate, timeout=60, step=2):
         if value is not None and value is not False:
             return value
         if time.time() > deadline:
+            shown = [n.get("text") or n.get("content-desc") for n in nodes()]
+            print(f"On screen at timeout: {[text for text in shown if text]}", flush=True)
             raise AssertionError(f"Timed out after {timeout}s waiting for {what}")
         time.sleep(step)
 
