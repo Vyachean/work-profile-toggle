@@ -82,11 +82,6 @@ internal class ScheduleChange(
         if (!hasPauseAt(scheduleStore.load(), postponement.pauseAt)) postponementStore.clear()
     }
 
-    fun discard() = synchronized(SCHEDULE_LOCK) {
-        clearDraft()
-        keyValueStore.edit { remove(PREF_STATE_BEFORE_EDIT) }
-    }
-
     private fun save(schedule: WorkProfileSchedule) {
         if (keyValueStore.getString(PREF_STATE_BEFORE_EDIT) == null) {
             val before = expectedState()

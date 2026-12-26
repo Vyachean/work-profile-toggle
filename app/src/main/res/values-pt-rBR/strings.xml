@@ -35,7 +35,6 @@
     <string name="home_screen_pause_action">Pausar</string>
     <string name="home_screen_resume_action">Ativar</string>
     <string name="home_screen_choose_profile_action">Escolher perfil</string>
-    <string name="home_screen_clear_schedule_action">Limpar programação</string>
     <string name="home_screen_no_work_profile_title">Nenhum perfil de trabalho</string>
     <string name="home_screen_choose_work_profile_title">Escolha o perfil de trabalho</string>
     <string name="home_screen_work_profile_paused_title">Perfil de trabalho pausado</string>
@@ -82,8 +81,6 @@
     <string name="pause_warning_skip">Hoje não</string>
     <string name="pause_warning_blocked">Permita as notificações para ser avisado antes da pausa e poder adiá-la.</string>
     <string name="pause_warning_allow">Permitir notificações</string>
-    <string name="clear_schedule_title">Limpar a programação?</string>
-    <string name="clear_schedule_description">Os horários e os dias serão removidos. O perfil de trabalho continua como está.</string>
     <string name="permission_description">Para pausar o perfil de trabalho, o app precisa de uma permissão. O Android não tem um botão Permitir para ela, então você mesmo a concede, uma única vez.</string>
     <string name="shizuku_setup_title">Neste telefone, com o Shizuku</string>
     <string name="shizuku_not_installed_description">O Shizuku é outro app que pode conceder a permissão sem computador no Android 11 ou mais recente.</string>

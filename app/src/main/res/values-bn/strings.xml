@@ -35,7 +35,6 @@
     <string name="home_screen_pause_action">থামান</string>
     <string name="home_screen_resume_action">চালু করুন</string>
     <string name="home_screen_choose_profile_action">প্রোফাইল বাছুন</string>
-    <string name="home_screen_clear_schedule_action">সময়সূচি মুছুন</string>
     <string name="home_screen_no_work_profile_title">কোনো অফিস প্রোফাইল নেই</string>
     <string name="home_screen_choose_work_profile_title">অফিস প্রোফাইল বাছুন</string>
     <string name="home_screen_work_profile_paused_title">অফিস প্রোফাইল থামানো আছে</string>
@@ -82,8 +81,6 @@
     <string name="pause_warning_skip">আজ নয়</string>
     <string name="pause_warning_blocked">বিরতির আগে জানতে ও তা পিছাতে বিজ্ঞপ্তির অনুমতি দিন।</string>
     <string name="pause_warning_allow">বিজ্ঞপ্তির অনুমতি দিন</string>
-    <string name="clear_schedule_title">সময়সূচি মুছবেন?</string>
-    <string name="clear_schedule_description">সময় ও দিন মুছে যাবে। অফিস প্রোফাইল এখন যেমন আছে তেমনই থাকবে।</string>
     <string name="permission_description">অফিস প্রোফাইল থামাতে অ্যাপটির একটি অনুমতি দরকার। Android-এ এর জন্য কোনো ‘অনুমতি দিন’ বোতাম নেই, তাই আপনাকে নিজে একবার এটি দিতে হয়।</string>
     <string name="shizuku_setup_title">এই ফোনেই, Shizuku দিয়ে</string>
     <string name="shizuku_not_installed_description">Shizuku একটি আলাদা অ্যাপ, যা Android 11 ও তার পরের সংস্করণে কম্পিউটার ছাড়াই অনুমতি দিতে পারে।</string>

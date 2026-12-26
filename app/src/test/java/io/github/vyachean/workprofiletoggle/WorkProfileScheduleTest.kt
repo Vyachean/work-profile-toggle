@@ -82,23 +82,6 @@ class WorkProfileScheduleStoreTest {
     }
 
     @Test
-    fun clearsSavedSchedule() {
-        val store = WorkProfileScheduleStore(InMemoryKeyValueStore())
-        store.save(
-            WorkProfileSchedule(
-                enabled = true,
-                pauseAt = ScheduleTime(hour = 18, minute = 0),
-                resumeAt = ScheduleTime(hour = 9, minute = 0),
-                activeDays = setOf(ScheduleDay.MONDAY),
-            ),
-        )
-
-        store.clear()
-
-        assertEquals(WorkProfileSchedule(), store.load())
-    }
-
-    @Test
     fun ignoresCorruptedPersistedValues() {
         val keyValueStore = InMemoryKeyValueStore()
         keyValueStore.edit {

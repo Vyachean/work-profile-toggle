@@ -23,7 +23,6 @@ internal interface HomeScreenActions {
     fun openExactAlarmSettings()
     fun setPauseWarningLead(minutes: Int)
     fun allowPauseWarnings()
-    fun clearSchedule()
     fun copyScheduleDiagnostics()
     fun runProfileAction(profileIndex: Int, action: QuietModeAction)
     fun messageShown()

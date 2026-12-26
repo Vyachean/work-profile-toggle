@@ -35,7 +35,6 @@
     <string name="home_screen_pause_action">Pausieren</string>
     <string name="home_screen_resume_action">Aktivieren</string>
     <string name="home_screen_choose_profile_action">Profil wählen</string>
-    <string name="home_screen_clear_schedule_action">Zeitplan löschen</string>
     <string name="home_screen_no_work_profile_title">Kein Arbeitsprofil gefunden</string>
     <string name="home_screen_choose_work_profile_title">Arbeitsprofil wählen</string>
     <string name="home_screen_work_profile_paused_title">Arbeitsprofil pausiert</string>
@@ -82,8 +81,6 @@
     <string name="pause_warning_skip">Heute nicht</string>
     <string name="pause_warning_blocked">Erlaube Benachrichtigungen, um vor einer Pause gewarnt zu werden und sie zu verschieben.</string>
     <string name="pause_warning_allow">Benachrichtigungen erlauben</string>
-    <string name="clear_schedule_title">Zeitplan löschen?</string>
-    <string name="clear_schedule_description">Zeiten und Tage werden entfernt. Das Arbeitsprofil bleibt, wie es ist.</string>
     <string name="permission_description">Um dein Arbeitsprofil zu pausieren, braucht die App eine Berechtigung. Android hat dafür keine Schaltfläche „Zulassen“, deshalb erteilst du sie einmal selbst.</string>
     <string name="shizuku_setup_title">Auf diesem Telefon, mit Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku ist eine separate App, die die Berechtigung ab Android 11 ohne Computer erteilen kann.</string>

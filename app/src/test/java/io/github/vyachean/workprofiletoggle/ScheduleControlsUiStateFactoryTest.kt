@@ -15,7 +15,6 @@ class ScheduleControlsUiStateFactoryTest {
         assertEquals(ScheduleTime(hour = 9, minute = 0), state.resumeInitialTime)
         assertNull(state.enableToggle)
         assertFalse(state.showEnableRequirements)
-        assertFalse(state.canClear)
     }
 
     @Test
@@ -39,7 +38,6 @@ class ScheduleControlsUiStateFactoryTest {
 
         assertEquals(ScheduleEditorEnableToggleAction.ENABLE, state.enableToggle?.action)
         assertFalse(state.showEnableRequirements)
-        assertTrue(state.canClear)
     }
 
     @Test
@@ -48,7 +46,6 @@ class ScheduleControlsUiStateFactoryTest {
 
         assertEquals(ScheduleEditorEnableToggleAction.DISABLE, state.enableToggle?.action)
         assertFalse(state.showEnableRequirements)
-        assertTrue(state.canClear)
     }
 
     @Test
@@ -64,7 +61,6 @@ class ScheduleControlsUiStateFactoryTest {
 
         assertNull(state.enableToggle)
         assertTrue(state.showEnableRequirements)
-        assertTrue(state.canClear)
     }
 
     private fun completeSchedule(enabled: Boolean): WorkProfileSchedule {

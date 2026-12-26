@@ -35,7 +35,6 @@
     <string name="home_screen_pause_action">Приостановить</string>
     <string name="home_screen_resume_action">Включить</string>
     <string name="home_screen_choose_profile_action">Выбрать профиль</string>
-    <string name="home_screen_clear_schedule_action">Очистить расписание</string>
     <string name="home_screen_no_work_profile_title">Рабочий профиль не найден</string>
     <string name="home_screen_choose_work_profile_title">Выберите рабочий профиль</string>
     <string name="home_screen_work_profile_paused_title">Профиль на паузе</string>
@@ -82,8 +81,6 @@
     <string name="pause_warning_skip">Не сегодня</string>
     <string name="pause_warning_blocked">Разрешите уведомления, чтобы получать предупреждение перед приостановкой и откладывать её.</string>
     <string name="pause_warning_allow">Разрешить уведомления</string>
-    <string name="clear_schedule_title">Очистить расписание?</string>
-    <string name="clear_schedule_description">Время и дни будут удалены. Рабочий профиль останется в текущем состоянии.</string>
     <string name="permission_description">Чтобы приостанавливать рабочий профиль, приложению нужно одно разрешение. Кнопки «Разрешить» для него в Android нет, поэтому вы выдаёте его сами, один раз.</string>
     <string name="shizuku_setup_title">На этом телефоне через Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku — отдельное приложение, которое может выдать разрешение без компьютера на Android 11 и новее.</string>
