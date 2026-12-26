@@ -86,10 +86,10 @@
     <string name="setup_step_start">Jalankan Shizuku</string>
     <string name="setup_step_running">Shizuku sedang berjalan</string>
     <string name="setup_step_wifi">Anda memerlukan Wi-Fi.</string>
-    <string name="setup_step_developer">Di Tentang ponsel, ketuk Nomor build 7 kali.</string>
+    <string name="setup_step_developer">Di Tentang ponsel, cari Nomor build lalu ketuk 7 kali.</string>
     <string name="setup_step_debugging">Di Opsi developer, aktifkan Proses debug nirkabel.</string>
     <string name="setup_step_pair">Di Shizuku, lakukan penyambungan lalu ketuk mulai.</string>
-    <string name="setup_step_computer">Sebelum Android 11, Shizuku harus dijalankan dari komputer.</string>
+    <string name="setup_step_computer">Sebelum Android 11, Shizuku memerlukan komputer. Tanpa Shizuku, gunakan perintah komputer di bawah.</string>
     <string name="setup_step_grant">Izinkan akses</string>
     <string name="setup_step_grant_about">Shizuku akan menanyakan apakah aplikasi ini diizinkan. Setelahnya Shizuku boleh dihapus.</string>
     <string name="shizuku_get_action">Dapatkan Shizuku</string>

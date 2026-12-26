@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.vyachean.workprofiletoggle.R
@@ -68,7 +69,11 @@ private fun StartInstructions() {
     StepText(stringResource(R.string.setup_step_wifi))
     listOf(R.string.setup_step_developer, R.string.setup_step_debugging, R.string.setup_step_pair)
         .forEachIndexed { index, instruction ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // A screen reader reads the number together with its instruction.
+            Row(
+                modifier = Modifier.semantics(mergeDescendants = true) {},
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 StepText("${index + 1}.")
                 StepText(stringResource(instruction))
             }
@@ -86,7 +91,11 @@ private fun Step(
     val colors = MaterialTheme.colorScheme
     val done = number < current
     val open = number == current
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    // A closed step is one thing to a screen reader; the open one keeps its text and button apart.
+    Row(
+        modifier = if (open) Modifier else Modifier.semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         val circle = Modifier.size(28.dp).let {
             when {
                 done -> it.background(colors.primaryContainer, CircleShape)

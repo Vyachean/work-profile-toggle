@@ -86,10 +86,10 @@
     <string name="setup_step_start">Démarrez Shizuku</string>
     <string name="setup_step_running">Shizuku est démarré</string>
     <string name="setup_step_wifi">Le Wi-Fi est nécessaire.</string>
-    <string name="setup_step_developer">Dans À propos du téléphone, touchez 7 fois Numéro de build.</string>
+    <string name="setup_step_developer">Dans À propos du téléphone, trouvez Numéro de build et touchez-le 7 fois.</string>
     <string name="setup_step_debugging">Dans les options pour les développeurs, activez Débogage sans fil.</string>
     <string name="setup_step_pair">Dans Shizuku, faites l’association puis touchez démarrer.</string>
-    <string name="setup_step_computer">Avant Android 11, Shizuku doit être démarré depuis un ordinateur.</string>
+    <string name="setup_step_computer">Avant Android 11, Shizuku nécessite un ordinateur. Sans Shizuku, utilisez la commande pour ordinateur ci-dessous.</string>
     <string name="setup_step_grant">Autorisez l’accès</string>
     <string name="setup_step_grant_about">Shizuku demandera s’il faut autoriser cette application. Vous pourrez ensuite désinstaller Shizuku.</string>
     <string name="shizuku_get_action">Obtenir Shizuku</string>

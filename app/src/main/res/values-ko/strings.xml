@@ -86,10 +86,10 @@
     <string name="setup_step_start">Shizuku 시작</string>
     <string name="setup_step_running">Shizuku 실행 중</string>
     <string name="setup_step_wifi">Wi-Fi가 필요합니다.</string>
-    <string name="setup_step_developer">휴대전화 정보에서 \'빌드 번호\'를 7번 탭하세요.</string>
+    <string name="setup_step_developer">휴대전화 정보에서 \'빌드 번호\'를 찾아 7번 탭하세요.</string>
     <string name="setup_step_debugging">개발자 옵션에서 \'무선 디버깅\'을 켜세요.</string>
     <string name="setup_step_pair">Shizuku에서 페어링한 다음 시작을 탭하세요.</string>
-    <string name="setup_step_computer">Android 11 이전에는 컴퓨터에서 Shizuku를 시작해야 합니다.</string>
+    <string name="setup_step_computer">Android 11 이전에는 Shizuku에도 컴퓨터가 필요합니다. Shizuku 없이 하려면 아래의 컴퓨터용 명령어를 사용하세요.</string>
     <string name="setup_step_grant">액세스 허용</string>
     <string name="setup_step_grant_about">Shizuku가 이 앱을 허용할지 묻습니다. 이후에는 Shizuku를 삭제해도 됩니다.</string>
     <string name="shizuku_get_action">Shizuku 받기</string>

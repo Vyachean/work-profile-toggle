@@ -86,10 +86,10 @@
     <string name="setup_step_start">启动 Shizuku</string>
     <string name="setup_step_running">Shizuku 正在运行</string>
     <string name="setup_step_wifi">需要连接 Wi-Fi。</string>
-    <string name="setup_step_developer">在“关于手机”中连续点按“版本号”7 次。</string>
+    <string name="setup_step_developer">在“关于手机”中找到“版本号”，连续点按 7 次。</string>
     <string name="setup_step_debugging">在“开发者选项”中开启“无线调试”。</string>
     <string name="setup_step_pair">在 Shizuku 中完成配对，然后点按启动。</string>
-    <string name="setup_step_computer">Android 11 之前的版本需要通过电脑启动 Shizuku。</string>
+    <string name="setup_step_computer">Android 11 之前的版本，Shizuku 需要借助电脑。如不使用 Shizuku，请使用下方的电脑命令。</string>
     <string name="setup_step_grant">允许访问</string>
     <string name="setup_step_grant_about">Shizuku 会询问是否允许此应用。之后可以卸载 Shizuku。</string>
     <string name="shizuku_get_action">获取 Shizuku</string>

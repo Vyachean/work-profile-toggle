@@ -161,4 +161,4 @@ Diagnostics may expose:
 - last manual action result;
 - advanced per-profile Pause, Resume, and Toggle actions.
 
-Configured schedules provide a separate copyable schedule diagnostics payload. ADB setup guidance remains on the permission card only while the permission is missing.
+Configured schedules provide a separate copyable schedule diagnostics payload. Setup guidance, with the ADB command folded under **Or from a computer**, is shown only while the permission is missing.

@@ -86,10 +86,10 @@
     <string name="setup_step_start">Shizuku を起動</string>
     <string name="setup_step_running">Shizuku は起動中</string>
     <string name="setup_step_wifi">Wi-Fi が必要です。</string>
-    <string name="setup_step_developer">「デバイス情報」で「ビルド番号」を7回タップします。</string>
+    <string name="setup_step_developer">「デバイス情報」で「ビルド番号」を見つけて7回タップします。</string>
     <string name="setup_step_debugging">「開発者向けオプション」で「ワイヤレス デバッグ」をオンにします。</string>
     <string name="setup_step_pair">Shizuku でペア設定をしてから、起動をタップします。</string>
-    <string name="setup_step_computer">Android 11 より前では、Shizuku はパソコンから起動する必要があります。</string>
+    <string name="setup_step_computer">Android 11 より前では、Shizuku にもパソコンが必要です。Shizuku を使わない場合は、下のパソコン用コマンドを使ってください。</string>
     <string name="setup_step_grant">アクセスを許可</string>
     <string name="setup_step_grant_about">Shizuku がこのアプリを許可するか確認します。その後、Shizuku は削除できます。</string>
     <string name="shizuku_get_action">Shizukuを入手</string>

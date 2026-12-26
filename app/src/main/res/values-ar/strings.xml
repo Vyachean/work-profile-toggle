@@ -86,10 +86,10 @@
     <string name="setup_step_start">شغِّل Shizuku</string>
     <string name="setup_step_running">Shizuku قيد التشغيل</string>
     <string name="setup_step_wifi">تحتاج إلى Wi-Fi.</string>
-    <string name="setup_step_developer">في «لمحة عن الهاتف»، انقر على «رقم الإصدار» 7 مرات.</string>
+    <string name="setup_step_developer">في «لمحة عن الهاتف»، ابحث عن «رقم الإصدار» وانقر عليه 7 مرات.</string>
     <string name="setup_step_debugging">في «خيارات المطوّرين»، فعِّل «تصحيح الأخطاء اللاسلكي».</string>
     <string name="setup_step_pair">في Shizuku، أجرِ الإقران ثم انقر على التشغيل.</string>
-    <string name="setup_step_computer">قبل Android 11، يجب تشغيل Shizuku من حاسوب.</string>
+    <string name="setup_step_computer">قبل Android 11، يحتاج Shizuku إلى حاسوب. بدون Shizuku، استخدم أمر الحاسوب أدناه.</string>
     <string name="setup_step_grant">اسمح بالوصول</string>
     <string name="setup_step_grant_about">سيسألك Shizuku إن كنت تسمح لهذا التطبيق. يمكنك إزالة Shizuku بعد ذلك.</string>
     <string name="shizuku_get_action">الحصول على Shizuku</string>

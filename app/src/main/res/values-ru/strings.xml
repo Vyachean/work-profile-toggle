@@ -86,12 +86,12 @@
     <string name="setup_step_start">Запустите Shizuku</string>
     <string name="setup_step_running">Shizuku запущен</string>
     <string name="setup_step_wifi">Понадобится Wi-Fi.</string>
-    <string name="setup_step_developer">В сведениях о телефоне нажмите «Номер сборки» 7 раз.</string>
+    <string name="setup_step_developer">В сведениях о телефоне найдите «Номер сборки» и нажмите 7 раз.</string>
     <string name="setup_step_debugging">В параметрах разработчика включите «Отладку по Wi-Fi».</string>
     <string name="setup_step_pair">В Shizuku пройдите сопряжение и нажмите запуск.</string>
-    <string name="setup_step_computer">До Android 11 Shizuku запускается только с компьютера.</string>
+    <string name="setup_step_computer">До Android 11 для Shizuku нужен компьютер. Без Shizuku воспользуйтесь командой для компьютера ниже.</string>
     <string name="setup_step_grant">Выдайте разрешение</string>
-    <string name="setup_step_grant_about">Shizuku спросит, разрешить ли доступ. После этого его можно удалить.</string>
+    <string name="setup_step_grant_about">Shizuku спросит, разрешить ли доступ этому приложению. Потом Shizuku можно удалить.</string>
     <string name="shizuku_get_action">Скачать Shizuku</string>
     <string name="shizuku_open_action">Открыть Shizuku</string>
     <string name="shizuku_grant_action">Выдать через Shizuku</string>

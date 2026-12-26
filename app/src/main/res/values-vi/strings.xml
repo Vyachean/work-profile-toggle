@@ -86,10 +86,10 @@
     <string name="setup_step_start">Khởi động Shizuku</string>
     <string name="setup_step_running">Shizuku đang chạy</string>
     <string name="setup_step_wifi">Bạn cần có Wi-Fi.</string>
-    <string name="setup_step_developer">Trong phần Giới thiệu điện thoại, nhấn Số bản dựng 7 lần.</string>
+    <string name="setup_step_developer">Trong phần Giới thiệu điện thoại, tìm Số bản dựng rồi nhấn 7 lần.</string>
     <string name="setup_step_debugging">Trong Tùy chọn cho nhà phát triển, bật Gỡ lỗi qua Wi-Fi.</string>
     <string name="setup_step_pair">Trong Shizuku, hãy ghép nối rồi nhấn khởi động.</string>
-    <string name="setup_step_computer">Trước Android 11, phải khởi động Shizuku từ máy tính.</string>
+    <string name="setup_step_computer">Trước Android 11, Shizuku cần máy tính. Nếu không dùng Shizuku, hãy dùng lệnh cho máy tính bên dưới.</string>
     <string name="setup_step_grant">Cho phép truy cập</string>
     <string name="setup_step_grant_about">Shizuku sẽ hỏi có cho phép ứng dụng này không. Sau đó bạn có thể gỡ Shizuku.</string>
     <string name="shizuku_get_action">Tải Shizuku</string>

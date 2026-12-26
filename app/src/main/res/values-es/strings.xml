@@ -86,10 +86,10 @@
     <string name="setup_step_start">Inicia Shizuku</string>
     <string name="setup_step_running">Shizuku está en marcha</string>
     <string name="setup_step_wifi">Necesitas Wi-Fi.</string>
-    <string name="setup_step_developer">En Información del teléfono, toca 7 veces Número de compilación.</string>
+    <string name="setup_step_developer">En Información del teléfono, busca Número de compilación y tócalo 7 veces.</string>
     <string name="setup_step_debugging">En Opciones para desarrolladores, activa Depuración inalámbrica.</string>
     <string name="setup_step_pair">En Shizuku, haz la vinculación y después toca iniciar.</string>
-    <string name="setup_step_computer">Antes de Android 11, Shizuku debe iniciarse desde un ordenador.</string>
+    <string name="setup_step_computer">Antes de Android 11, Shizuku necesita un ordenador. Sin Shizuku, usa el comando para ordenador de abajo.</string>
     <string name="setup_step_grant">Permite el acceso</string>
     <string name="setup_step_grant_about">Shizuku preguntará si permites esta app. Después puedes desinstalar Shizuku.</string>
     <string name="shizuku_get_action">Obtener Shizuku</string>

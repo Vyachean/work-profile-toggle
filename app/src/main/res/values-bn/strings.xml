@@ -86,10 +86,10 @@
     <string name="setup_step_start">Shizuku চালু করুন</string>
     <string name="setup_step_running">Shizuku চলছে</string>
     <string name="setup_step_wifi">ওয়াই-ফাই লাগবে।</string>
-    <string name="setup_step_developer">\"ফোন সম্পর্কে\" বিভাগে বিল্ড নম্বরে ৭ বার ট্যাপ করুন।</string>
+    <string name="setup_step_developer">\"ফোন সম্পর্কে\" বিভাগে বিল্ড নম্বর খুঁজে ৭ বার ট্যাপ করুন।</string>
     <string name="setup_step_debugging">ডেভেলপার বিকল্পে ওয়্যারলেস ডিবাগিং চালু করুন।</string>
     <string name="setup_step_pair">Shizuku-তে পেয়ার করুন, তারপর চালু করতে ট্যাপ করুন।</string>
-    <string name="setup_step_computer">Android 11-এর আগে Shizuku কম্পিউটার থেকে চালু করতে হয়।</string>
+    <string name="setup_step_computer">Android 11-এর আগে Shizuku-র জন্য কম্পিউটার লাগে। Shizuku ছাড়া করতে নিচের কম্পিউটার কমান্ডটি ব্যবহার করুন।</string>
     <string name="setup_step_grant">অ্যাক্সেস দিন</string>
     <string name="setup_step_grant_about">এই অ্যাপকে অনুমতি দেবেন কিনা Shizuku জিজ্ঞাসা করবে। এরপর Shizuku সরিয়ে ফেলতে পারেন।</string>
     <string name="shizuku_get_action">Shizuku নিন</string>

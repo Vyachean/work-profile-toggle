@@ -86,10 +86,10 @@
     <string name="setup_step_start">Shizuku’yu başlatın</string>
     <string name="setup_step_running">Shizuku çalışıyor</string>
     <string name="setup_step_wifi">Kablosuz ağ (Wi-Fi) gerekir.</string>
-    <string name="setup_step_developer">Telefon hakkında bölümünde Derleme numarası’na 7 kez dokunun.</string>
+    <string name="setup_step_developer">Telefon hakkında bölümünde Derleme numarası’nı bulup 7 kez dokunun.</string>
     <string name="setup_step_debugging">Geliştirici seçenekleri’nde Kablosuz hata ayıklama’yı açın.</string>
     <string name="setup_step_pair">Shizuku’da eşleştirme yapıp başlat’a dokunun.</string>
-    <string name="setup_step_computer">Android 11 öncesinde Shizuku bir bilgisayardan başlatılmalıdır.</string>
+    <string name="setup_step_computer">Android 11 öncesinde Shizuku için bilgisayar gerekir. Shizuku olmadan, aşağıdaki bilgisayar komutunu kullanın.</string>
     <string name="setup_step_grant">Erişime izin verin</string>
     <string name="setup_step_grant_about">Shizuku bu uygulamaya izin verilip verilmeyeceğini soracak. Sonrasında Shizuku’yu kaldırabilirsiniz.</string>
     <string name="shizuku_get_action">Shizuku’yu edin</string>

@@ -86,10 +86,10 @@
     <string name="setup_step_start">Shizuku शुरू करें</string>
     <string name="setup_step_running">Shizuku चल रहा है</string>
     <string name="setup_step_wifi">आपको वाई-फ़ाई चाहिए.</string>
-    <string name="setup_step_developer">\"फ़ोन के बारे में\" सेक्शन में, बिल्ड नंबर पर 7 बार टैप करें.</string>
+    <string name="setup_step_developer">\"फ़ोन के बारे में\" सेक्शन में, बिल्ड नंबर ढूंढें और उस पर 7 बार टैप करें.</string>
     <string name="setup_step_debugging">डेवलपर विकल्पों में, वायरलेस डीबगिंग चालू करें.</string>
     <string name="setup_step_pair">Shizuku में पेयर करें और फिर शुरू करने के लिए टैप करें.</string>
-    <string name="setup_step_computer">Android 11 से पहले, Shizuku को कंप्यूटर से शुरू करना पड़ता है.</string>
+    <string name="setup_step_computer">Android 11 से पहले, Shizuku के लिए कंप्यूटर चाहिए. Shizuku के बिना, नीचे दिया गया कंप्यूटर वाला कमांड इस्तेमाल करें.</string>
     <string name="setup_step_grant">ऐक्सेस दें</string>
     <string name="setup_step_grant_about">Shizuku पूछेगा कि इस ऐप्लिकेशन को अनुमति देनी है या नहीं. इसके बाद Shizuku को हटाया जा सकता है.</string>
     <string name="shizuku_get_action">Shizuku पाएँ</string>

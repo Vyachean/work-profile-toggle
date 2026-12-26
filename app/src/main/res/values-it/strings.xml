@@ -86,10 +86,10 @@
     <string name="setup_step_start">Avvia Shizuku</string>
     <string name="setup_step_running">Shizuku è in esecuzione</string>
     <string name="setup_step_wifi">Serve il Wi-Fi.</string>
-    <string name="setup_step_developer">In Info telefono, tocca 7 volte Numero build.</string>
+    <string name="setup_step_developer">In Info telefono, trova Numero build e toccalo 7 volte.</string>
     <string name="setup_step_debugging">In Opzioni sviluppatore, attiva Debug wireless.</string>
     <string name="setup_step_pair">In Shizuku, esegui l’accoppiamento e poi tocca avvia.</string>
-    <string name="setup_step_computer">Prima di Android 11, Shizuku va avviato da un computer.</string>
+    <string name="setup_step_computer">Prima di Android 11, Shizuku richiede un computer. Senza Shizuku, usa il comando per computer qui sotto.</string>
     <string name="setup_step_grant">Consenti l’accesso</string>
     <string name="setup_step_grant_about">Shizuku chiederà se autorizzare questa app. Dopo puoi rimuovere Shizuku.</string>
     <string name="shizuku_get_action">Scarica Shizuku</string>

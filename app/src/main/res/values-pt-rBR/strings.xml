@@ -86,12 +86,12 @@
     <string name="setup_step_start">Inicie o Shizuku</string>
     <string name="setup_step_running">Shizuku em execução</string>
     <string name="setup_step_wifi">É preciso ter Wi-Fi.</string>
-    <string name="setup_step_developer">Em Sobre o telefone, toque 7 vezes em Número da versão.</string>
+    <string name="setup_step_developer">Em Sobre o telefone, encontre Número da versão e toque 7 vezes.</string>
     <string name="setup_step_debugging">Nas Opções do desenvolvedor, ative a Depuração por Wi-Fi.</string>
     <string name="setup_step_pair">No Shizuku, faça o pareamento e depois toque em iniciar.</string>
-    <string name="setup_step_computer">Antes do Android 11, o Shizuku precisa ser iniciado por um computador.</string>
+    <string name="setup_step_computer">Antes do Android 11, o Shizuku precisa de um computador. Sem o Shizuku, use o comando para computador abaixo.</string>
     <string name="setup_step_grant">Permita o acesso</string>
-    <string name="setup_step_grant_about">O Shizuku vai perguntar se você permite este app. Depois, você pode removê-lo.</string>
+    <string name="setup_step_grant_about">O Shizuku vai perguntar se você permite este app. Depois, você pode remover o Shizuku.</string>
     <string name="shizuku_get_action">Baixar o Shizuku</string>
     <string name="shizuku_open_action">Abrir o Shizuku</string>
     <string name="shizuku_grant_action">Conceder com o Shizuku</string>
