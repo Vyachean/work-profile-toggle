@@ -23,7 +23,7 @@ The screenshot prerequisites available are:
 - deterministic `HomeUiState` models;
 - a pure `HomeScreen` composable driven by state and typed events;
 - no requirement for a real work profile when rendering from fake state;
-- the official experimental Compose Preview Screenshot Testing plugin `0.0.1-alpha15`;
+- the official experimental Compose Preview Screenshot Testing plugin `0.0.1-alpha16`;
 - a dedicated `screenshotTest` source set that keeps fixtures out of debug and release APKs;
 - screenshot inputs passed through the production `HomeUiStateFactory`, so rendered output follows the same state derivation as the runtime UI.
 
