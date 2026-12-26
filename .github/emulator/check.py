@@ -266,7 +266,7 @@ def default_hours():
 def shortcut_picker():
     shell(f"am start -W -a android.intent.action.CREATE_SHORTCUT -n {PACKAGE}/.LegacyShortcutPickerActivity")
     wait_for("the picker", lambda: find("Choose shortcut action"))
-    screenshot("shortcut-picker")
+    screenshot("shortcut-picker-open")
     shell("input keyevent KEYCODE_BACK")
 
 
@@ -388,12 +388,6 @@ scenario("Schedule after reboot", reboot)
 scenario("Pause due around a restart", missed_boundary)
 for attempt in range(int(os.environ.get("PAUSE_REPEATS", "0"))):
     scenario(f"Scheduled pause, repeat {attempt + 1}", repeated_pause)
-
-for shot in ("default-hours", "time-picker", "warning-choices", "shortcut-picker"):
-    path = os.path.join(out, f"{shot}.png")
-    if os.path.exists(path):
-        with open(path, "rb") as file:
-            print(f"SHOT {shot} {__import__('base64').b64encode(file.read()).decode()}", flush=True)
 
 with open(os.path.join(out, "logcat.txt"), "w") as file:
     file.write(adb("logcat", "-d", check=False))
