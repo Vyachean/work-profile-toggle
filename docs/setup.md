@@ -32,8 +32,8 @@ Choose one way.
 [Shizuku](https://shizuku.rikka.app/) 11 or newer lets an app do this without root.
 
 1. Install and start Shizuku. On Android 11 or newer it can start through wireless debugging, without a computer.
-2. Open Work Profile Toggle and find **On this phone, with Shizuku** on the **Grant permission** card.
-3. Tap **Grant with Shizuku**. If Shizuku is not installed or not running, the app first shows **Get Shizuku** or **Open Shizuku**.
+2. Open Work Profile Toggle. It shows three steps and ticks the ones already done: **Install Shizuku**, **Start Shizuku**, **Allow access**.
+3. Do the open step with its button. On the last one tap **Grant with Shizuku**.
 4. Allow access in the Shizuku prompt.
 
 Shizuku has to be started again after a phone restart. The permission you granted stays.
@@ -104,7 +104,7 @@ Shortcuts made with version 0.1.5 or older no longer work. Create them again.
 
 **The permission command or Shizuku fails.** Some manufacturers need an extra developer option. On Xiaomi (MIUI) turn on **USB debugging (Security settings)**. Some phones do not allow this permission at all.
 
-**The app still says setup is required.** Tap **Check again**. To check from a computer, run the line below and look for `granted=true`:
+**The app still says setup is required.** Open **Or from a computer** and tap **Check again**. To check from a computer, run the line below and look for `granted=true`:
 
 ```sh
 adb shell "dumpsys package io.github.vyachean.workprofiletoggle | grep MODIFY_QUIET_MODE"

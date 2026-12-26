@@ -43,7 +43,6 @@
     <string name="home_screen_work_profile_unknown_title">Work profile status unknown</string>
     <string name="home_screen_no_work_profile_description">Create or enable a work profile, then check again.</string>
     <string name="home_screen_choose_work_profile_description">Select the profile that this app should control.</string>
-    <string name="home_screen_setup_required_description">One permission is missing.</string>
     <string name="home_screen_work_profile_paused_labeled_description">%1$s is paused.</string>
     <string name="home_screen_work_profile_active_labeled_description">%1$s is active.</string>
     <string name="home_screen_work_profile_unknown_description">The app could not tell whether it is active or paused.</string>
@@ -63,7 +62,6 @@
     <string name="action_resume_pending_message">Unlock the work profile if Android asks, to finish resuming it.</string>
     <string name="action_pause_rejected_message">Android did not pause the work profile.</string>
     <string name="adb_grant_command" translatable="false">adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE</string>
-    <string name="permission_card_title">Grant permission</string>
     <string name="copy_command">Copy command</string>
     <string name="copied">Copied.</string>
     <string name="details">Details</string>
@@ -89,11 +87,19 @@
     <string-array name="schedule_day_names">
         <item>Monday</item><item>Tuesday</item><item>Wednesday</item><item>Thursday</item><item>Friday</item><item>Saturday</item><item>Sunday</item>
     </string-array>
-    <string name="permission_description">To pause your work profile, the app needs one permission. Android has no Allow button for it, so you grant it yourself, once.</string>
-    <string name="shizuku_setup_title">On this phone, with Shizuku</string>
-    <string name="shizuku_not_installed_description">Shizuku is a separate app that can grant the permission without a computer on Android 11 and newer.</string>
-    <string name="shizuku_not_running_description">Start Shizuku, then come back here.</string>
-    <string name="shizuku_running_description">Shizuku is running. It will ask you to allow this app.</string>
+    <string name="setup_step_of">Step %1$d of 3. You only do this once.</string>
+    <string name="setup_step_install">Install Shizuku</string>
+    <string name="setup_step_installed">Shizuku installed</string>
+    <string name="setup_step_install_about">A free app that grants the permission. On Android 11 and newer it needs no computer.</string>
+    <string name="setup_step_start">Start Shizuku</string>
+    <string name="setup_step_running">Shizuku is running</string>
+    <string name="setup_step_wifi">You need Wi-Fi.</string>
+    <string name="setup_step_developer">In About phone, tap Build number 7 times.</string>
+    <string name="setup_step_debugging">In Developer options, turn on Wireless debugging.</string>
+    <string name="setup_step_pair">In Shizuku, pair and then tap start.</string>
+    <string name="setup_step_computer">Before Android 11, Shizuku has to be started from a computer.</string>
+    <string name="setup_step_grant">Allow access</string>
+    <string name="setup_step_grant_about">Shizuku will ask whether to allow this app. You can remove Shizuku afterwards.</string>
     <string name="shizuku_get_action">Get Shizuku</string>
     <string name="shizuku_open_action">Open Shizuku</string>
     <string name="shizuku_grant_action">Grant with Shizuku</string>

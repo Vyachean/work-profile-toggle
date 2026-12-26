@@ -48,7 +48,7 @@ Nine additional states are rendered in the normal phone-light configuration:
 - enabled schedule blocked by missing exact-alarm access;
 - Android rejecting a schedule runtime request.
 
-The current calibration set therefore contains thirteen reviewed PNG outputs.
+Further previews cover large font in German and Russian, a postponed pause, and the later two Shizuku setup steps. The current calibration set contains 19 reviewed PNG outputs.
 
 Every configuration also fixes:
 

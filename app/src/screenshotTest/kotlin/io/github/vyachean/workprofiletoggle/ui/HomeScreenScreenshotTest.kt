@@ -3,6 +3,7 @@ package io.github.vyachean.workprofiletoggle.ui
 import android.content.res.Configuration
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import io.github.vyachean.workprofiletoggle.ShizukuAvailability
 import com.android.tools.screenshot.PreviewTest
 
 @Preview(
@@ -123,6 +124,39 @@ fun HomeScreenDisabledScheduleScreenshot() {
 fun HomeScreenSetupRequiredScreenshot() {
     HomeScreenScreenshotFixture(
         state = HomeScreenScreenshotStates.setupRequired(),
+    )
+}
+
+@PreviewTest
+@PhoneLightScreenshot
+@Composable
+fun HomeScreenSetupStartShizukuScreenshot() {
+    HomeScreenScreenshotFixture(
+        state = HomeScreenScreenshotStates.setupRequired(ShizukuAvailability.NOT_RUNNING),
+    )
+}
+
+@PreviewTest
+@PhoneLightScreenshot
+@Composable
+fun HomeScreenSetupGrantScreenshot() {
+    HomeScreenScreenshotFixture(
+        state = HomeScreenScreenshotStates.setupRequired(ShizukuAvailability.RUNNING),
+    )
+}
+
+@PreviewTest
+@Preview(
+    name = "RuSetupLargeFont",
+    device = "spec:width=360dp,height=1100dp,dpi=420,orientation=portrait",
+    apiLevel = 30,
+    locale = "ru",
+    fontScale = 1.5f,
+)
+@Composable
+fun HomeScreenRuSetupScreenshot() {
+    HomeScreenScreenshotFixture(
+        state = HomeScreenScreenshotStates.setupRequired(ShizukuAvailability.NOT_RUNNING),
     )
 }
 

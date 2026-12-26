@@ -43,8 +43,8 @@ You need:
 
    **On the phone, with Shizuku:**
 
-   1. Install and start Shizuku. On Android 11 or newer it can start through wireless debugging.
-   2. In Work Profile Toggle, under **On this phone, with Shizuku**, tap **Grant with Shizuku**. The app first offers **Get Shizuku** or **Open Shizuku** if it is not installed or not running.
+   1. Open Work Profile Toggle. It shows three steps and ticks the ones already done: **Install Shizuku**, **Start Shizuku**, **Allow access**.
+   2. Do the open step with its button. Shizuku can start through wireless debugging on Android 11 or newer. On the last step tap **Grant with Shizuku**.
    3. Allow access in the Shizuku prompt.
 
    Shizuku has to be started again after a phone restart, but the permission you granted stays.
@@ -55,7 +55,7 @@ You need:
    adb shell pm grant io.github.vyachean.workprofiletoggle android.permission.MODIFY_QUIET_MODE
    ```
 
-4. If the setup card is still there, tap **Check again**. Pause and Resume now work.
+4. The setup card goes away when you come back to the app. If it stays, open **Or from a computer** and tap **Check again**. Pause and Resume now work.
 5. Under **Work hours**, set **Start**, **End** and the days, then turn the switch on. The profile follows the hours at once.
 6. If the app shows **Allow alarms**, tap it and allow access, so the schedule runs on time.
 7. To get the warning before a pause, allow notifications.

@@ -189,8 +189,11 @@ def setup():
 
 def permission():
     open_app()
-    wait_for("the setup screen", lambda: find("Check again"))
+    wait_for("the setup screen", lambda: find("Setup required"))
     screenshot("setup-screen")
+    # Android 10 and older open the computer section by themselves.
+    if find("Check again") is None:
+        tap("Or from a computer")
     shell(f"pm grant {PACKAGE} android.permission.MODIFY_QUIET_MODE")
     tap("Check again")
     wait_for("the Pause button", lambda: find("Pause"))

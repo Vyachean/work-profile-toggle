@@ -14,6 +14,7 @@ import io.github.vyachean.workprofiletoggle.ScheduleRuntimeProfileStatus
 import io.github.vyachean.workprofiletoggle.ScheduleRuntimeRequestedAction
 import io.github.vyachean.workprofiletoggle.ScheduleRuntimeResult
 import io.github.vyachean.workprofiletoggle.ScheduleTime
+import io.github.vyachean.workprofiletoggle.ShizukuAvailability
 import io.github.vyachean.workprofiletoggle.WorkProfileSchedule
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
@@ -115,9 +116,10 @@ internal object HomeScreenScreenshotStates {
         return createState(schedule = enabledSchedule.copy(enabled = false))
     }
 
-    fun setupRequired(): HomeUiState {
+    fun setupRequired(shizuku: ShizukuAvailability = ShizukuAvailability.NOT_INSTALLED): HomeUiState {
         return createState(
             permissionGranted = false,
+            shizuku = shizuku,
             schedule = WorkProfileSchedule(),
         )
     }
@@ -168,6 +170,7 @@ internal object HomeScreenScreenshotStates {
         at: ZonedDateTime = now,
         pausePostponement: PausePostponement? = null,
         pauseWarningsAllowed: Boolean = true,
+        shizuku: ShizukuAvailability = ShizukuAvailability.NOT_INSTALLED,
     ): HomeUiState {
         return HomeUiStateFactory.from(
             input = HomeUiStateInput(
@@ -182,6 +185,7 @@ internal object HomeScreenScreenshotStates {
                 profileOptions = profileOptions,
                 pausePostponement = pausePostponement,
                 pauseWarningsAllowed = pauseWarningsAllowed,
+                shizuku = shizuku,
             ),
             now = at,
         )
