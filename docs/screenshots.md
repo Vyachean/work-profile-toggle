@@ -12,6 +12,8 @@ docs/screenshots/
 
 README should link committed images, not temporary CI artifacts.
 
+The README banner and the link preview image in `docs/images/` are composed from those screenshots. After changing them, run `node docs/images/compose.js`.
+
 ## Current foundation
 
 The application uses a Compose Material 3 runtime Home screen.
