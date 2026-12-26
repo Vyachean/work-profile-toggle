@@ -1,12 +1,33 @@
-# Work Profile Toggle
+<p align="center">
+  <img src="docs/images/icon.png" alt="" width="96">
+</p>
 
-Turn your Android work profile off after work and back on in the morning, automatically.
+<h1 align="center">Work Profile Toggle</h1>
 
-| Active | Paused | Dark | First launch |
-| --- | --- | --- | --- |
-| ![Work profile active](docs/screenshots/active.png) | ![Work profile paused](docs/screenshots/paused.png) | ![Dark theme](docs/screenshots/dark.png) | ![Permission setup](docs/screenshots/setup.png) |
+<p align="center">
+  <b>Work profile schedule for Android.</b><br>
+  Set your work hours, and your work apps turn off after work and come back in the morning.
+</p>
 
-Some phones can schedule the work profile in Digital Wellbeing or in the manufacturer's settings. This app is for phones that cannot.
+<p align="center">
+  <a href="https://github.com/Vyachean/work-profile-toggle/releases/latest"><img src="https://img.shields.io/github/v/release/Vyachean/work-profile-toggle?label=release&color=00658E" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Android-9%2B-00658E" alt="Android 9 or newer">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-00658E" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.vyachean.workprofiletoggle%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FVyachean%2Fwork-profile-toggle%22%2C%22author%22%3A%22Vyachean%22%2C%22name%22%3A%22Work%20Profile%20Toggle%22%7D"><img src="docs/images/badge-obtainium.png" alt="Get it on Obtainium" width="180"></a>
+  <br>
+  <a href="https://github.com/Vyachean/work-profile-toggle/releases/latest">Download the APK</a> · <a href="docs/setup.md">Setup guide</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/hero.png" alt="Work Profile Toggle: work profile active, work profile paused and the dark theme, each with the work hours schedule" width="880">
+</p>
+
+Your phone has a work profile, and work notifications keep arriving in the evening and at the weekend. Android can pause the profile, but not every phone can do it on a schedule: many Samsung phones, for example, have no work profile schedule in Digital Wellbeing. Work Profile Toggle adds it. If your phone already has a schedule in Digital Wellbeing or in the manufacturer's settings, you may not need this app.
+
+No root. No internet access, ads or analytics. Free and open source.
 
 ## What you get
 
@@ -16,7 +37,6 @@ Some phones can schedule the work profile in Digital Wellbeing or in the manufac
 - **A Quick Settings tile** to pause or resume without opening the app.
 - **Shortcuts** for your launcher and for automation such as [Samsung Modes and Routines](docs/setup.md#shortcuts) or MacroDroid.
 - **Your language:** English, Arabic, Bengali, Chinese (Simplified), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish and Vietnamese.
-- **No network access, ads or analytics.**
 
 ## Before you start
 
@@ -32,9 +52,7 @@ You need:
 
 1. Install the app in one of two ways:
 
-   - **With [Obtainium](https://github.com/ImranR98/Obtainium)** (recommended, it tells you when a new version is out): tap the button below on your phone, or add `https://github.com/Vyachean/work-profile-toggle` in Obtainium.
-
-     [<img src="docs/images/badge-obtainium.png" alt="Get it on Obtainium" width="161">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.vyachean.workprofiletoggle%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FVyachean%2Fwork-profile-toggle%22%2C%22author%22%3A%22Vyachean%22%2C%22name%22%3A%22Work%20Profile%20Toggle%22%7D)
+   - **With [Obtainium](https://github.com/ImranR98/Obtainium)** (recommended, it tells you when a new version is out): tap the button at the top of this page on your phone, or add `https://github.com/Vyachean/work-profile-toggle` in Obtainium.
 
    - **By hand:** download the latest `work-profile-toggle-vX.Y.Z.apk` from [Releases](https://github.com/Vyachean/work-profile-toggle/releases) and open it.
 
@@ -49,6 +67,8 @@ You need:
 
    Shizuku has to be started again after a phone restart, but the permission you granted stays.
 
+   <img src="docs/screenshots/setup.png" alt="The three setup steps: Install Shizuku, Start Shizuku, Allow access" width="260">
+
    **From a computer:** turn on [USB debugging](https://developer.android.com/studio/debug/dev-options), connect the phone and run:
 
    ```sh
@@ -61,6 +81,18 @@ You need:
 7. To get the warning before a pause, allow notifications.
 
 Something not working? See the [setup guide and troubleshooting](docs/setup.md).
+
+## Questions
+
+**How do I turn off work apps after work automatically?** Set **Start**, **End** and the days under **Work hours** and turn the switch on. Outside those hours the work profile is paused, so its apps and notifications stop. If Android asks you to unlock the work profile in the morning, resume it from the app.
+
+**Does it work on Samsung?** It should, as it uses the standard Android work profile. But neither the schedule nor the shortcuts for [Samsung Modes and Routines](docs/setup.md#shortcuts) have been tried on a Samsung phone yet, so check them during the first days.
+
+**Does it work with a company work profile?** It only asks Android to pause or resume the profile. The one-time setup needs developer options, which some companies or phones do not allow.
+
+**Do I need root or a computer?** No root. With Shizuku you need no computer on Android 11 or newer.
+
+**Does it create a work profile?** No. See [how to get one](docs/setup.md#no-work-profile-yet).
 
 ## Good to know
 
