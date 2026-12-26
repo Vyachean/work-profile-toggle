@@ -327,7 +327,7 @@ Do not add these to the primary user path:
 ## Current screen layout
 
 - A status card shows the state and the one primary action.
-- A permission card appears only while the permission is missing. It offers Shizuku first, with the ADB command under **Or from a computer**.
+- While the permission is missing, a card lists three Shizuku steps (install, start, allow access), ticks the finished ones and opens the next. The ADB command is folded below under **Or from a computer**.
 - The **Work hours** card appears once setup is ready, or when a schedule is already saved. It has a switch, one block with the start and the end, seven day toggles, the warning setting, and a problem note when something blocks it.
 - The information button in the top bar opens Diagnostics. It replaces the Advanced section described above.
 

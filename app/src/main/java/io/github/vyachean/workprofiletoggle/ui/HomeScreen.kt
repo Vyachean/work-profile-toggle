@@ -99,7 +99,9 @@ internal fun HomeScreen(
             val cardWidth = Modifier.widthIn(max = 600.dp).fillMaxWidth()
             StatusCard(state, actions, onChooseProfile = { choosingProfile = true }, modifier = cardWidth)
             if (state.primary == HomePrimaryState.SETUP_REQUIRED) {
-                PermissionCard(state.setup.shizuku, actions, modifier = cardWidth)
+                SetupStepsCard(state.setup.shizuku, actions, modifier = cardWidth)
+                ComputerSetup(actions, modifier = cardWidth)
+                PermissionDetails(modifier = cardWidth)
             }
             if (state.primary == HomePrimaryState.NO_WORK_PROFILE) {
                 CreateProfileCard(actions, modifier = cardWidth)
@@ -228,48 +230,6 @@ private fun PrimaryButton(
     }
 }
 
-@Composable
-private fun PermissionCard(
-    shizuku: ShizukuAvailability,
-    actions: HomeScreenActions,
-    modifier: Modifier = Modifier,
-) {
-    SectionCard(modifier) {
-        Text(stringResource(R.string.permission_card_title), style = MaterialTheme.typography.titleLarge)
-        Text(stringResource(R.string.permission_description), style = MaterialTheme.typography.bodyMedium)
-        PermissionDetails()
-        Text(stringResource(R.string.shizuku_setup_title), style = MaterialTheme.typography.titleMedium)
-        Text(
-            stringResource(
-                when (shizuku) {
-                    ShizukuAvailability.NOT_INSTALLED -> R.string.shizuku_not_installed_description
-                    ShizukuAvailability.NOT_RUNNING -> R.string.shizuku_not_running_description
-                    ShizukuAvailability.RUNNING -> R.string.shizuku_running_description
-                },
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        Button(
-            onClick = if (shizuku == ShizukuAvailability.RUNNING) actions::grantWithShizuku else actions::openShizuku,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(
-                stringResource(
-                    when (shizuku) {
-                        ShizukuAvailability.NOT_INSTALLED -> R.string.shizuku_get_action
-                        ShizukuAvailability.NOT_RUNNING -> R.string.shizuku_open_action
-                        ShizukuAvailability.RUNNING -> R.string.shizuku_grant_action
-                    },
-                ),
-            )
-        }
-        ComputerSetup(actions)
-        TextButton(onClick = actions::checkAgain, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.check_again))
-        }
-    }
-}
-
 /** The app does not create profiles itself, so it points to what can. */
 @Composable
 private fun CreateProfileCard(actions: HomeScreenActions, modifier: Modifier = Modifier) {
@@ -297,14 +257,18 @@ private const val ISLAND_URL = "https://play.google.com/store/apps/details?id=co
 
 /** What is being granted and why, for those who want to know before granting it. */
 @Composable
-private fun PermissionDetails() {
+private fun PermissionDetails(modifier: Modifier = Modifier) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    SectionToggle(R.string.permission_details_title, expanded) { expanded = !expanded }
-    if (!expanded) return
+    Column(modifier) {
+        SectionToggle(R.string.permission_details_title, expanded) { expanded = !expanded }
+        if (!expanded) return@Column
 
-    Text(stringResource(R.string.permission_details_what), style = MaterialTheme.typography.bodyMedium)
-    Text(stringResource(R.string.permission_details_limits), style = MaterialTheme.typography.bodyMedium)
-    Text(stringResource(R.string.permission_details_shizuku), style = MaterialTheme.typography.bodyMedium)
+        SectionCard(Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.permission_details_what), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.permission_details_limits), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.permission_details_shizuku), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
 }
 
 @Composable
@@ -324,30 +288,38 @@ private fun SectionToggle(@StringRes title: Int, expanded: Boolean, onClick: () 
 
 /** The ADB path. It stays folded away unless Shizuku cannot work without a computer anyway. */
 @Composable
-private fun ComputerSetup(actions: HomeScreenActions) {
+private fun ComputerSetup(actions: HomeScreenActions, modifier: Modifier = Modifier) {
     // Before Android 11 Shizuku itself has to be started from a computer.
     var expanded by rememberSaveable { mutableStateOf(Build.VERSION.SDK_INT < Build.VERSION_CODES.R) }
-    SectionToggle(R.string.adb_setup_title, expanded) { expanded = !expanded }
-    if (!expanded) return
+    Column(modifier) {
+        SectionToggle(R.string.adb_setup_title, expanded) { expanded = !expanded }
+        if (!expanded) return@Column
 
-    Text(stringResource(R.string.adb_setup_description), style = MaterialTheme.typography.bodyMedium)
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-        shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        SelectionContainer {
-            Text(
-                text = stringResource(R.string.adb_grant_command),
-                // A shell command reads left to right in every language.
-                style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
-                fontFamily = FontFamily.Monospace,
-                modifier = Modifier.padding(12.dp),
-            )
+        SectionCard(Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.adb_setup_description), style = MaterialTheme.typography.bodyMedium)
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                SelectionContainer {
+                    Text(
+                        text = stringResource(R.string.adb_grant_command),
+                        // A shell command reads left to right in every language.
+                        style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
+                        fontFamily = FontFamily.Monospace,
+                        modifier = Modifier.padding(12.dp),
+                    )
+                }
+            }
+            OutlinedButton(onClick = actions::copySetupText, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.copy_command))
+            }
+            // The app looks again by itself when it comes back to the screen, not while it stays on it.
+            TextButton(onClick = actions::checkAgain, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.check_again))
+            }
         }
-    }
-    OutlinedButton(onClick = actions::copySetupText, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.copy_command))
     }
 }
 
@@ -416,7 +388,8 @@ private fun statusDescription(state: HomeUiState): String? {
     return when (state.primary) {
         HomePrimaryState.NO_WORK_PROFILE -> stringResource(R.string.home_screen_no_work_profile_description)
         HomePrimaryState.CHOOSE_WORK_PROFILE -> stringResource(R.string.home_screen_choose_work_profile_description)
-        HomePrimaryState.SETUP_REQUIRED -> stringResource(R.string.home_screen_setup_required_description)
+        HomePrimaryState.SETUP_REQUIRED ->
+            stringResource(R.string.setup_step_of, state.setup.shizuku.setupStep())
         HomePrimaryState.WORK_PROFILE_PAUSED ->
             stringResource(R.string.home_screen_work_profile_paused_labeled_description, label)
         HomePrimaryState.WORK_PROFILE_ACTIVE ->
