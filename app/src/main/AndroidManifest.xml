@@ -34,6 +34,17 @@
             android:taskAffinity="io.github.vyachean.workprofiletoggle.action"
             android:theme="@style/NoDisplayTheme" />
 
+        <!-- The target of the shortcuts in res/xml/shortcuts.xml. Closed to other apps. -->
+        <activity
+            android:name=".SelectedProfileActionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:finishOnTaskLaunch="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity="io.github.vyachean.workprofiletoggle.action"
+            android:theme="@style/NoDisplayTheme" />
+
         <activity
             android:name=".LegacyShortcutPickerActivity"
             android:exported="true"
@@ -71,6 +82,9 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
         <!-- Secondary surface: the tile is added by the user from the Quick Settings editor. -->

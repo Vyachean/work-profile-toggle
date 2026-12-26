@@ -276,6 +276,55 @@ def missed_boundary():
     return "caught up after start" if due < booted else "alarm fired after start"
 
 
+def bounds_of(node):
+    return tuple(map(int, re.findall(r"\d+", node.get("bounds"))))
+
+
+def launcher_shortcut(label):
+    """Long-presses the app icon and taps a shortcut, the way Android starts it for a person."""
+    shell("input keyevent KEYCODE_HOME")
+    time.sleep(3)
+    width, height = map(int, re.findall(r"(\d+)x(\d+)", shell("wm size"))[-1])
+
+    def app_icon():
+        shown = {n.get("text"): n for n in nodes()}
+        if "Work Profile Toggle" in shown:
+            return shown["Work Profile Toggle"]
+        if "Next" in shown or "Got it" in shown:
+            # The first time there is a work profile, Android 11's launcher explains its tabs in
+            # a popup that hides the list; its button is not always on screen.
+            shell("input keyevent KEYCODE_BACK")
+        else:
+            shell(f"input swipe {width // 2} {height * 4 // 5} {width // 2} {height // 5} 300")
+        return None
+
+    icon = wait_for("the app icon in the launcher", app_icon)
+    left, top, right, bottom = bounds_of(icon)
+    x, y = (left + right) // 2, (top + bottom) // 2
+    shell(f"input swipe {x} {y} {x} {y} 1500")
+    short = label.split()[0]
+    # A node without children is falsy, so `find(label) or find(short)` would drop a match.
+    item = wait_for(
+        f"the '{label}' shortcut",
+        lambda: next((n for n in nodes() if n.get("text") in (label, short)), None),
+    )
+    screenshot(f"shortcuts-{short.lower()}")
+    left, top, right, bottom = bounds_of(item)
+    shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+
+
+def shortcuts():
+    # No schedule: it must not switch the profile while this runs.
+    set_schedule(device_time(60), device_time(120), enabled=False)
+    if paused():
+        tap("Resume")
+        wait_paused(False)
+    launcher_shortcut("Pause work profile")
+    wait_paused(True)
+    launcher_shortcut("Resume work profile")
+    wait_paused(False)
+
+
 def repeated_pause():
     # A failed repeat must not make the following ones fail too.
     if paused():
@@ -294,6 +343,7 @@ scenario("Manual pause and resume", manual)
 scenario("Scheduled pause", scheduled_pause)
 scenario("Scheduled resume", scheduled_resume)
 scenario("Work hours apply at once", work_hours_apply_at_once)
+scenario("Launcher shortcuts", shortcuts)
 scenario("Schedule after reboot", reboot)
 scenario("Pause due around a restart", missed_boundary)
 for attempt in range(int(os.environ.get("PAUSE_REPEATS", "0"))):

@@ -14,7 +14,7 @@ Some phones can schedule the work profile in Digital Wellbeing or in the manufac
 - **Work hours:** choose when work starts, when it ends, and on which days. Inside them the profile is on, outside them it is paused.
 - **A warning before a scheduled pause,** 10 minutes ahead by default: postpone it by 30 minutes, or choose **Not today**.
 - **A Quick Settings tile** to pause or resume without opening the app.
-- **Shortcuts** for your launcher and for automation apps such as MacroDroid.
+- **Shortcuts** for your launcher and for automation such as [Samsung Modes and Routines](docs/setup.md#shortcuts) or MacroDroid.
 - **Your language:** English, Arabic, Bengali, Chinese (Simplified), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish and Vietnamese.
 - **No network access, ads or analytics.**
 

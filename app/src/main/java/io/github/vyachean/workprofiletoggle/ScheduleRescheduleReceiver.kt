@@ -3,6 +3,7 @@ package io.github.vyachean.workprofiletoggle
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ShortcutManager
 
 internal const val ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_CHANGED =
     "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"
@@ -28,7 +29,8 @@ class ScheduleRescheduleReceiver : BroadcastReceiver() {
 
         val handler = ScheduleRescheduleHandler(
             dependencies = WorkProfileAppDependencies(context.applicationContext),
-            updateShortcuts = intent.action == Intent.ACTION_MY_PACKAGE_REPLACED,
+            removePublishedShortcuts = intent.action == Intent.ACTION_MY_PACKAGE_REPLACED,
+            shortcutManager = context.getSystemService(ShortcutManager::class.java),
         )
         scheduleReceiverRunner.dispatch(
             pendingResult = AndroidScheduleReschedulePendingResult(asyncResult),
@@ -48,16 +50,14 @@ class ScheduleRescheduleReceiver : BroadcastReceiver() {
 
 private class ScheduleRescheduleHandler(
     private val dependencies: WorkProfileAppDependencies,
-    private val updateShortcuts: Boolean,
+    private val removePublishedShortcuts: Boolean,
+    private val shortcutManager: ShortcutManager?,
 ) : ScheduleBoundaryHandler {
     override fun handleBoundary() {
-        // Published shortcuts must carry the current token before they are used again.
-        if (updateShortcuts) {
-            val discovery = dependencies.workProfileRepository.discoverProfiles()
-            // A failed discovery must not remove the published shortcuts.
-            if (discovery.error == null) {
-                dependencies.shortcutController.updateShortcuts(discovery.labeledEntries)
-            }
+        // Versions up to 0.3.0 published shortcuts at run time. Left there, they would repeat the
+        // ones in the manifest. Shortcuts already pinned to the home screen keep working.
+        if (removePublishedShortcuts) {
+            shortcutManager?.removeAllDynamicShortcuts()
         }
         dependencies.scheduleResync.resync()
         // An edit may have been waiting when the process died.

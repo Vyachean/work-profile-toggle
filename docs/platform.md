@@ -81,11 +81,11 @@ Android background execution and work-profile behavior remain platform-dependent
 
 ## Shortcut behavior
 
-Shortcuts carry a per-install secret, because the shortcut activity has to be exported for automation apps. A request without it is ignored. `MainActivity` does not execute shortcut actions.
+There are two kinds of shortcut, and neither lets an arbitrary app switch the profile.
 
-Launcher shortcuts are best-effort Android integrations:
+- **Manifest shortcuts** (`res/xml/shortcuts.xml`): Pause, Resume and Toggle for the profile chosen in the app. Launchers show them on the app icon, and automation such as Samsung Modes and Routines can offer them as actions. Android starts them on behalf of this app, so their target, `SelectedProfileActionActivity`, is not exported. Without a chosen profile or the permission, it opens the app.
+- **Legacy shortcuts** from the picker, for automation apps that ask for one (`CREATE_SHORTCUT`): a chosen profile and action. The automation app starts them itself, so their target is exported and each shortcut carries a per-install secret. A request without it is ignored.
 
-- dynamic launcher shortcuts are shown only by launchers that support them;
-- the legacy Android shortcut picker exists for automation apps that do not expose dynamic launcher shortcuts;
-- shortcut actions use a no-display action activity and are intended to switch quiet mode without opening the main UI;
-- old shortcuts may need to be recreated after behavior or intent-contract changes.
+`MainActivity` does not execute shortcut actions. Both targets have no display and do not open the main UI. Samsung Modes and Routines has not been checked on a Samsung device.
+
+Versions up to 0.3.0 published launcher shortcuts at run time. An update removes them from the icon menu; ones already pinned keep working.

@@ -83,7 +83,6 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
         selectedProfile = selection.selected
 
         val schedule = dependencies.scheduleStore.load()
-        val shortcutUpdate = dependencies.shortcutController.updateShortcuts(discovery.labeledEntries)
         val newState = HomeUiStateFactory.from(
             input = HomeUiStateInput(
                 profilesAvailable = discovery.profilesAvailable,
@@ -106,7 +105,7 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
             now = ZonedDateTime.now(),
         )
         state = newState
-        diagnostics = buildDiagnostics(discovery, shortcutUpdate, newState.schedule.canCopyDiagnostics)
+        diagnostics = buildDiagnostics(discovery, newState.schedule.canCopyDiagnostics)
     }
 
     override fun checkAgain() = refresh()
@@ -305,17 +304,12 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
 
     private fun buildDiagnostics(
         discovery: ProfileDiscovery,
-        shortcutUpdate: Result<ShortcutUpdateState?>,
         canCopyScheduleDiagnostics: Boolean,
     ): DiagnosticsUiState {
         val summary = buildList {
             add(app.getString(R.string.last_result, lastResult))
             add(app.getString(R.string.profiles_found, discovery.profileEntries.size))
             discovery.error?.let { add(dependencies.formatFailure("getUserProfiles", it)) }
-            shortcutUpdate.getOrNull()?.let {
-                add(app.getString(R.string.shortcuts_updated, it.shortcutsCount, it.maxShortcuts))
-            }
-            shortcutUpdate.exceptionOrNull()?.let { add(dependencies.formatFailure("updateShortcuts", it)) }
             if (discovery.profileEntries.isEmpty()) add(app.getString(R.string.no_switchable_profiles))
         }
         return DiagnosticsUiState(

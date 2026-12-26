@@ -85,11 +85,20 @@ Open Quick Settings, choose to edit the tiles and add **Work profile**. Tap it t
 
 ## Shortcuts
 
-**Launcher.** Long-press the app icon to get **Pause**, **Resume** and **Toggle**, if your launcher supports shortcuts.
+**Launcher.** Long-press the app icon to get **Pause**, **Resume** and **Toggle**, if your launcher supports shortcuts. They act on the work profile chosen in the app.
+
+**Samsung Modes and Routines.** Use them if you want the profile to follow something other than work hours, for example a place or a Wi-Fi network. This has not been tried on a Samsung phone yet.
+
+1. Open **Settings → Modes and Routines → Routines** and add a routine.
+2. Under **If**, choose when it runs.
+3. Under **Then**, choose **Apps → Open an app or do an app action**, then Work Profile Toggle and **Pause work profile** or **Resume work profile**. The wording differs between One UI versions.
+4. Add a second routine for the opposite action.
+
+Resuming may need you to unlock the work profile, as the **Resume** button does. If work hours are on as well, a routine counts as a change by hand: it lasts until the next start or end of work.
 
 **MacroDroid and other automation apps.** Add an action that launches an Android shortcut, choose Work Profile Toggle, then pick the profile and action.
 
-Shortcuts made with version 0.1.5 or older no longer work. Create them again. Launcher shortcuts update by themselves.
+Shortcuts made with version 0.1.5 or older no longer work. Create them again.
 
 ## Troubleshooting
 

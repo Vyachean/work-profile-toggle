@@ -49,7 +49,7 @@ Keep these terms out of the default UI unless they appear in Advanced/Diagnostic
 - UserHandle
 - serial number
 - profile 0
-- dynamic shortcuts
+- shortcut internals
 - raw exception details
 
 ## First launch states
@@ -269,7 +269,7 @@ Allowed Advanced details:
 - profile serial numbers;
 - `UserHandle` values;
 - raw quiet-mode state;
-- shortcut counts and legacy shortcut picker;
+- the legacy shortcut picker;
 - last action result;
 - exception class and message;
 - Android API/device limitation notes.
