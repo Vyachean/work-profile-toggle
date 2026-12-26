@@ -111,7 +111,7 @@ Detect switchable work profiles
   -> grant it with Shizuku, or copy and run the ADB permission command
   -> show current active or paused state
   -> allow manual Pause or Resume
-  -> configure Resume time, Pause time, and Active days
+  -> configure Resume time, Pause time, and Active days (9:00, 18:00, Monday to Friday until changed)
   -> grant exact-alarm access when the configured schedule requires it
   -> enable the schedule
   -> show saved values, next action, and current issue
@@ -122,7 +122,7 @@ Exact-alarm access is schedule-specific. It should not block profile selection o
 ## Schedule flow
 
 ```text
-Configure Resume time
+Keep or change the default Resume time (9:00)
   -> configure Pause time
   -> choose Active days
   -> app shows exact-alarm access state

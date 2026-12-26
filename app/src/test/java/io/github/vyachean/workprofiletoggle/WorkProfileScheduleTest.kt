@@ -37,6 +37,20 @@ class ScheduleTimeTest {
 
 class ScheduleDayTest {
     @Test
+    fun defaultDaysAreTheWorkWeek() {
+        assertEquals(
+            setOf(
+                ScheduleDay.MONDAY,
+                ScheduleDay.TUESDAY,
+                ScheduleDay.WEDNESDAY,
+                ScheduleDay.THURSDAY,
+                ScheduleDay.FRIDAY,
+            ),
+            ScheduleDay.defaultSet,
+        )
+    }
+
+    @Test
     fun returnsDefaultDaysWhenStorageValueIsMissing() {
         assertEquals(ScheduleDay.defaultSet, ScheduleDay.fromStorageValues(null))
     }

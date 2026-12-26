@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">تعذّر فتح إعدادات التطبيق.</string>
     <string name="copy_schedule_diagnostics">نسخ تشخيص الجدول</string>
     <string name="schedule_diagnostics_clip_label">تشخيص الجدول</string>
-    <string name="schedule_time_not_set">لم يُضبط</string>
     <string name="diagnostics_title">التشخيص</string>
     <string name="adb_setup_description">شغّل هذا الأمر من كمبيوتر عليه ADB:</string>
     <string name="shortcut_pause_profile_label">إيقاف ملف العمل مؤقتًا</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">المعرّف: %1$s\nالرقم التسلسلي: %2$s\nالوضع الصامت: %3$s</string>
     <string name="schedule_switch_description">تشغيل الجدول</string>
     <string name="schedule_allow_alarms">السماح بالمنبّهات</string>
-    <string name="schedule_summary_not_set">حدّد البداية والنهاية لتشغيله.</string>
     <string name="schedule_summary_incomplete">حدّد البداية والنهاية ويومًا واحدًا على الأقل.</string>
     <string name="schedule_summary_off">متوقف</string>
     <string name="schedule_summary_blocked">في انتظار إذن المنبّهات</string>

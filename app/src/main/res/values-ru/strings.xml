@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">Не удалось открыть настройки приложения.</string>
     <string name="copy_schedule_diagnostics">Скопировать диагностику расписания</string>
     <string name="schedule_diagnostics_clip_label">Диагностика расписания</string>
-    <string name="schedule_time_not_set">Не задано</string>
     <string name="diagnostics_title">Диагностика</string>
     <string name="adb_setup_description">Выполните эту команду на компьютере с ADB:</string>
     <string name="shortcut_pause_profile_label">Приостановить рабочий профиль</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">Идентификатор: %1$s\nСерийный номер: %2$s\nТихий режим: %3$s</string>
     <string name="schedule_switch_description">Работа по расписанию</string>
     <string name="schedule_allow_alarms">Разрешить будильники</string>
-    <string name="schedule_summary_not_set">Укажите начало и конец, чтобы включить расписание.</string>
     <string name="schedule_summary_incomplete">Укажите начало, конец и хотя бы один день.</string>
     <string name="schedule_summary_off">Выключено</string>
     <string name="schedule_summary_blocked">Нужен доступ к будильникам</string>

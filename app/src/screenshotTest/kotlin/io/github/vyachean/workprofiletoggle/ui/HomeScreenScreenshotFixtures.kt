@@ -106,10 +106,15 @@ internal object HomeScreenScreenshotStates {
             schedule = WorkProfileSchedule(
                 enabled = false,
                 pauseAt = ScheduleTime(hour = 18, minute = 0),
-                resumeAt = null,
-                activeDays = activeDays,
+                resumeAt = ScheduleTime(hour = 9, minute = 0),
+                activeDays = emptySet(),
             ),
         )
+    }
+
+    /** What a new install offers: nothing saved yet, ready to be turned on. */
+    fun newInstall(): HomeUiState {
+        return createState(schedule = WorkProfileSchedule(), selectedProfileQuietMode = true)
     }
 
     fun disabledSchedule(): HomeUiState {

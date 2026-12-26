@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">Impossible d\'ouvrir les paramètres de l\'application.</string>
     <string name="copy_schedule_diagnostics">Copier le diagnostic du planning</string>
     <string name="schedule_diagnostics_clip_label">Diagnostic du planning</string>
-    <string name="schedule_time_not_set">Non définie</string>
     <string name="diagnostics_title">Diagnostic</string>
     <string name="adb_setup_description">Exécutez cette commande depuis un ordinateur avec ADB :</string>
     <string name="shortcut_pause_profile_label">Mettre en pause le profil pro</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">Identifiant : %1$s\nSérie : %2$s\nMode silencieux : %3$s</string>
     <string name="schedule_switch_description">Utiliser le planning</string>
     <string name="schedule_allow_alarms">Autoriser les alarmes</string>
-    <string name="schedule_summary_not_set">Indiquez le début et la fin pour l\'activer.</string>
     <string name="schedule_summary_incomplete">Indiquez le début, la fin et au moins un jour.</string>
     <string name="schedule_summary_off">Désactivé</string>
     <string name="schedule_summary_blocked">Accès aux alarmes requis</string>

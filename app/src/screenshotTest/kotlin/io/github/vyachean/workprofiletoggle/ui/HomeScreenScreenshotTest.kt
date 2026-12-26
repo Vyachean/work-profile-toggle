@@ -112,6 +112,30 @@ fun HomeScreenIncompleteScheduleScreenshot() {
 @PreviewTest
 @PhoneLightScreenshot
 @Composable
+fun HomeScreenNewInstallScreenshot() {
+    HomeScreenScreenshotFixture(
+        state = HomeScreenScreenshotStates.newInstall(),
+    )
+}
+
+@PreviewTest
+@PhoneLightScreenshot
+@Composable
+fun ShortcutPickerScreenshot() {
+    WorkProfileToggleTheme {
+        ShortcutPickerScreen(
+            profiles = listOf(
+                ShortcutChoices("Work", listOf("Pause work profile: Work", "Resume work profile: Work")),
+            ),
+            problem = null,
+            onPick = { _, _ -> },
+        )
+    }
+}
+
+@PreviewTest
+@PhoneLightScreenshot
+@Composable
 fun HomeScreenDisabledScheduleScreenshot() {
     HomeScreenScreenshotFixture(
         state = HomeScreenScreenshotStates.disabledSchedule(),

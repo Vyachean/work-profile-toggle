@@ -1,34 +1,40 @@
 package io.github.vyachean.workprofiletoggle.ui
 
-import android.app.TimePickerDialog
-import android.content.res.Configuration
-import android.os.Bundle
 import android.text.format.DateFormat
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimeInput
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TimePickerDefaults
+import androidx.compose.material3.TimePickerDialogDefaults
+import androidx.compose.material3.TimePickerDisplayMode
+import androidx.compose.material3.VibrantTimePickerDialog
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.vyachean.workprofiletoggle.HomeProfileOption
 import io.github.vyachean.workprofiletoggle.PAUSE_WARNING_LEAD_OPTIONS
@@ -36,64 +42,67 @@ import io.github.vyachean.workprofiletoggle.PAUSE_WARNING_OFF
 import io.github.vyachean.workprofiletoggle.R
 import io.github.vyachean.workprofiletoggle.ScheduleTime
 
-/**
- * Android's own time picker: the clock dial with a switch to typing, in the system's colors and
- * the phone's 12 or 24 hour format. It costs the APK nothing.
- */
+/** A dial that switches to typing, in the phone's 12 or 24 hour format. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun SystemTimePicker(
+internal fun WorkTimePicker(
     title: String,
     initialTime: ScheduleTime,
     onConfirm: (ScheduleTime) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val theme = if (isSystemInDarkTheme()) {
-        android.R.style.Theme_DeviceDefault_Dialog_Alert
-    } else {
-        android.R.style.Theme_DeviceDefault_Light_Dialog_Alert
-    }
-    val currentOnConfirm by rememberUpdatedState(onConfirm)
-    val currentOnDismiss by rememberUpdatedState(onDismiss)
-    val portrait = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
-    // What was dialled so far survives a rotation.
-    val picker = rememberSaveable(saver = PickerState.Saver) { PickerState(null) }
-    DisposableEffect(context, theme) {
-        val dialog = TimePickerDialog(
-            context,
-            theme,
-            { _, hour, minute -> currentOnConfirm(ScheduleTime(hour, minute)) },
-            initialTime.hour,
-            initialTime.minute,
-            DateFormat.is24HourFormat(context),
-        )
-        // In landscape a title would push the buttons off the screen; TalkBack still reads it.
-        if (portrait) dialog.setTitle(title) else dialog.window?.setTitle(title)
-        dialog.setOnDismissListener { currentOnDismiss() }
-        picker.saved?.let(dialog::onRestoreInstanceState)
-        picker.dialog = dialog
-        dialog.show()
-        onDispose {
-            // Closed by the screen going away, not by the user: keep it open for the next one.
-            dialog.setOnDismissListener(null)
-            picker.saved = dialog.onSaveInstanceState()
-            picker.dialog = null
-            dialog.dismiss()
+    val state = rememberTimePickerState(
+        initialHour = initialTime.hour,
+        initialMinute = initialTime.minute,
+        is24Hour = DateFormat.is24HourFormat(LocalContext.current),
+    )
+    var typing by rememberSaveable { mutableStateOf(false) }
+    // A phone on its side has no room for the dial under the title.
+    val dialFits = LocalWindowInfo.current.containerDpSize.height >= MIN_HEIGHT_FOR_DIAL
+    val mode = if (typing || !dialFits) TimePickerDisplayMode.Input else TimePickerDisplayMode.Picker
+
+    VibrantTimePickerDialog(
+        onDismissRequest = onDismiss,
+        // A screen reader names the dialog when it opens.
+        modifier = Modifier.semantics { paneTitle = title },
+        confirmButton = {
+            TextButton(
+                shapes = ButtonDefaults.shapes(),
+                onClick = { onConfirm(ScheduleTime(state.hour, state.minute)) },
+            ) { Text(stringResource(android.R.string.ok)) }
+        },
+        dismissButton = {
+            TextButton(shapes = ButtonDefaults.shapes(), onClick = onDismiss) {
+                Text(stringResource(android.R.string.cancel))
+            }
+        },
+        modeToggleButton = if (dialFits) {
+            {
+                TimePickerDialogDefaults.DisplayModeToggle(
+                    onDisplayModeChange = { typing = !typing },
+                    displayMode = mode,
+                )
+            }
+        } else {
+            null
+        },
+    ) {
+        Column(
+            modifier = Modifier.verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(title, style = MaterialTheme.typography.titleLargeEmphasized)
+            if (mode == TimePickerDisplayMode.Input) {
+                TimeInput(state = state, shapes = TimePickerDefaults.shapes())
+            } else {
+                TimePicker(state = state, shapes = TimePickerDefaults.shapes())
+            }
         }
     }
 }
 
-/** The open picker, asked for its state at the moment the screen saves its own. */
-private class PickerState(var saved: Bundle?) {
-    var dialog: TimePickerDialog? = null
-
-    companion object {
-        val Saver = Saver<PickerState, Bundle>(
-            save = { it.dialog?.onSaveInstanceState() ?: it.saved },
-            restore = { PickerState(it) },
-        )
-    }
-}
+private val MIN_HEIGHT_FOR_DIAL = 500.dp
 
 @Composable
 internal fun PauseWarningDialog(selected: Int, onSelect: (Int) -> Unit, onDismiss: () -> Unit) {
@@ -142,25 +151,27 @@ private fun <T> ChoiceDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                options.forEach { (value, label) ->
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+            ) {
+                options.forEachIndexed { index, (value, label) ->
                     val checked = value == selected
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .selectable(selected = checked, role = Role.RadioButton) { onSelect(value) }
-                            .padding(vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        RadioButton(selected = checked, onClick = null)
-                        Text(label)
-                    }
+                    SegmentedListItem(
+                        selected = checked,
+                        onClick = { onSelect(value) },
+                        shapes = ListItemDefaults.segmentedShapes(index = index, count = options.size),
+                        colors = ListItemDefaults.segmentedColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        ),
+                        modifier = Modifier.semantics { role = Role.RadioButton },
+                        leadingContent = { RadioButton(selected = checked, onClick = null) },
+                    ) { Text(label) }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
+            TextButton(shapes = ButtonDefaults.shapes(), onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
         },
     )
 }

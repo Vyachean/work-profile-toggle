@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">Uygulama ayarları açılamadı.</string>
     <string name="copy_schedule_diagnostics">Zamanlama tanılamasını kopyala</string>
     <string name="schedule_diagnostics_clip_label">Zamanlama tanılaması</string>
-    <string name="schedule_time_not_set">Ayarlanmadı</string>
     <string name="diagnostics_title">Tanılama</string>
     <string name="adb_setup_description">Bu komutu ADB kurulu bir bilgisayardan çalıştırın:</string>
     <string name="shortcut_pause_profile_label">İş profilini duraklat</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">Tanıtıcı: %1$s\nSeri no: %2$s\nSessiz mod: %3$s</string>
     <string name="schedule_switch_description">Zamanlamayı kullan</string>
     <string name="schedule_allow_alarms">Alarmlara izin ver</string>
-    <string name="schedule_summary_not_set">Açmak için başlangıç ve bitişi ayarlayın.</string>
     <string name="schedule_summary_incomplete">Başlangıç, bitiş ve en az bir gün ayarlayın.</string>
     <string name="schedule_summary_off">Kapalı</string>
     <string name="schedule_summary_blocked">Alarm erişimi bekleniyor</string>

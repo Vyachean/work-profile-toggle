@@ -9,7 +9,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">Could not open app settings.</string>
     <string name="copy_schedule_diagnostics">Copy schedule diagnostics</string>
     <string name="schedule_diagnostics_clip_label">Schedule diagnostics</string>
-    <string name="schedule_time_not_set">Not set</string>
     <string name="diagnostics_title">Diagnostics</string>
     <string name="adb_setup_description">Run this command from a computer with ADB:</string>
     <string name="shortcut_pause_profile_label">Pause work profile</string>
@@ -71,7 +70,6 @@
     <string name="profile_details">Handle: %1$s\nSerial: %2$s\nQuiet mode: %3$s</string>
     <string name="schedule_switch_description">Run schedule</string>
     <string name="schedule_allow_alarms">Allow alarms</string>
-    <string name="schedule_summary_not_set">Set the start and end to turn it on.</string>
     <string name="schedule_summary_incomplete">Set the start, the end and at least one day.</string>
     <string name="schedule_summary_off">Off</string>
     <string name="schedule_summary_blocked">Waiting for alarm access</string>

@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">アプリの設定を開けませんでした。</string>
     <string name="copy_schedule_diagnostics">スケジュールの診断情報をコピー</string>
     <string name="schedule_diagnostics_clip_label">スケジュールの診断情報</string>
-    <string name="schedule_time_not_set">未設定</string>
     <string name="diagnostics_title">診断</string>
     <string name="adb_setup_description">ADBが使えるパソコンで次のコマンドを実行してください:</string>
     <string name="shortcut_pause_profile_label">仕事用プロファイルを一時停止</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">ハンドル: %1$s\nシリアル: %2$s\nQuiet mode: %3$s</string>
     <string name="schedule_switch_description">スケジュールを使う</string>
     <string name="schedule_allow_alarms">アラームを許可</string>
-    <string name="schedule_summary_not_set">開始と終了を設定するとオンにできます。</string>
     <string name="schedule_summary_incomplete">開始、終了と曜日を1つ以上設定してください。</string>
     <string name="schedule_summary_off">オフ</string>
     <string name="schedule_summary_blocked">アラームの権限待ち</string>

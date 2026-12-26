@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">无法打开应用设置。</string>
     <string name="copy_schedule_diagnostics">复制定时诊断信息</string>
     <string name="schedule_diagnostics_clip_label">定时诊断信息</string>
-    <string name="schedule_time_not_set">未设置</string>
     <string name="diagnostics_title">诊断</string>
     <string name="adb_setup_description">在装有 ADB 的电脑上运行此命令：</string>
     <string name="shortcut_pause_profile_label">暂停工作资料</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">句柄：%1$s\n序列号：%2$s\n静默模式：%3$s</string>
     <string name="schedule_switch_description">启用定时</string>
     <string name="schedule_allow_alarms">允许闹钟</string>
-    <string name="schedule_summary_not_set">设置开始和结束时间后即可开启。</string>
     <string name="schedule_summary_incomplete">请设置开始、结束时间和至少一天。</string>
     <string name="schedule_summary_off">已关闭</string>
     <string name="schedule_summary_blocked">等待闹钟权限</string>

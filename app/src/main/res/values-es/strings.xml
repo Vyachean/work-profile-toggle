@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">No se pudieron abrir los ajustes de la aplicación.</string>
     <string name="copy_schedule_diagnostics">Copiar diagnóstico del horario</string>
     <string name="schedule_diagnostics_clip_label">Diagnóstico del horario</string>
-    <string name="schedule_time_not_set">Sin definir</string>
     <string name="diagnostics_title">Diagnóstico</string>
     <string name="adb_setup_description">Ejecuta este comando desde un ordenador con ADB:</string>
     <string name="shortcut_pause_profile_label">Pausar perfil de trabajo</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">Identificador: %1$s\nSerie: %2$s\nModo silencioso: %3$s</string>
     <string name="schedule_switch_description">Usar horario</string>
     <string name="schedule_allow_alarms">Permitir alarmas</string>
-    <string name="schedule_summary_not_set">Indica el inicio y el fin para activarlo.</string>
     <string name="schedule_summary_incomplete">Indica el inicio, el fin y al menos un día.</string>
     <string name="schedule_summary_off">Desactivado</string>
     <string name="schedule_summary_blocked">Falta acceso a las alarmas</string>

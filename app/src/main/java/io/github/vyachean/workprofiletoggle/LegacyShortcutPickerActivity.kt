@@ -1,26 +1,23 @@
 package io.github.vyachean.workprofiletoggle
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.UserManager
-import android.view.ViewGroup
-import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.TextView
-import kotlin.math.roundToInt
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import io.github.vyachean.workprofiletoggle.ui.ShortcutChoices
+import io.github.vyachean.workprofiletoggle.ui.ShortcutPickerScreen
+import io.github.vyachean.workprofiletoggle.ui.WorkProfileToggleTheme
 
-class LegacyShortcutPickerActivity : Activity() {
-    private lateinit var workProfileRepository: WorkProfileRepository
-    private lateinit var content: LinearLayout
-
+class LegacyShortcutPickerActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         val userManager = getSystemService(Context.USER_SERVICE) as UserManager
-        workProfileRepository = WorkProfileRepository(
+        val discovery = WorkProfileRepository(
             userManager = userManager,
             preferences = getSharedPreferences(WORK_PROFILE_PREFERENCES_NAME, Context.MODE_PRIVATE),
             profileLabel = { ordinal, serialNumber ->
@@ -28,64 +25,29 @@ class LegacyShortcutPickerActivity : Activity() {
             },
             invalidSerialDiagnostic = getString(R.string.profile_serial_invalid),
             formatFailure = ::formatFailure,
-        )
-        content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(16.dp, 16.dp, 16.dp, 16.dp)
-        }
+        ).discoverProfiles()
+        val profiles = discovery.labeledEntries.map { it.profile }
+        val problem = discovery.error?.let { formatFailure("discoverProfiles", it) }
+            ?: if (profiles.isEmpty()) getString(R.string.legacy_shortcut_picker_empty) else null
 
-        setContentView(
-            ScrollView(this).apply {
-                addView(
-                    content,
-                    ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ),
-                )
-            },
-        )
-
-        render()
-    }
-
-    private fun render() {
-        val discovery = workProfileRepository.discoverProfiles()
-        val profiles = discovery.labeledEntries
-
-        content.removeAllViews()
-        content.addView(textView(getString(R.string.legacy_shortcut_picker_title), textSize = 20f))
-        content.addView(textView(getString(R.string.legacy_shortcut_picker_description)))
-
-        discovery.error?.let { error ->
-            content.addView(textView(formatFailure("discoverProfiles", error)))
-            return
-        }
-
-        if (profiles.isEmpty()) {
-            content.addView(textView(getString(R.string.legacy_shortcut_picker_empty)))
-            return
-        }
-
-        profiles.forEach { profileEntry ->
-            content.addView(profileView(profileEntry.profile))
-        }
-    }
-
-    private fun profileView(profile: DiscoveredProfile): LinearLayout {
-        return LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(0, 16.dp, 0, 16.dp)
-
-            addView(textView(profile.label))
-            QuietModeAction.entries.forEach { action ->
-                addView(
-                    button(shortcutLongLabel(action, profile.label)) {
-                        finishWithShortcut(action, profile)
+        setContent {
+            WorkProfileToggleTheme {
+                ShortcutPickerScreen(
+                    profiles = profiles.map { profile ->
+                        ShortcutChoices(
+                            profile = profile.label,
+                            labels = QuietModeAction.entries.map { shortcutLongLabel(it, profile.label) },
+                        )
+                    },
+                    problem = problem,
+                    onPick = { profileIndex, actionIndex ->
+                        finishWithShortcut(QuietModeAction.entries[actionIndex], profiles[profileIndex])
                     },
                 )
             }
         }
+        // Another app's overlay must not be able to steer the choice of shortcut.
+        window.decorView.filterTouchesWhenObscured = true
     }
 
     private fun finishWithShortcut(action: QuietModeAction, profile: DiscoveredProfile) {
@@ -138,25 +100,4 @@ class LegacyShortcutPickerActivity : Activity() {
             detail,
         )
     }
-
-    private fun textView(text: String, textSize: Float = 14f): TextView {
-        return TextView(this).apply {
-            this.text = text
-            this.textSize = textSize
-            setTextIsSelectable(true)
-            setPadding(0, 8.dp, 0, 8.dp)
-        }
-    }
-
-    private fun button(text: String, onClick: () -> Unit): Button {
-        return Button(this).apply {
-            this.text = text
-            // Another app's overlay must not be able to steer the choice of shortcut.
-            filterTouchesWhenObscured = true
-            setOnClickListener { onClick() }
-        }
-    }
-
-    private val Int.dp: Int
-        get() = (this * resources.displayMetrics.density).roundToInt()
 }

@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">অ্যাপের সেটিংস খোলা যায়নি।</string>
     <string name="copy_schedule_diagnostics">সময়সূচির ডায়াগনস্টিক তথ্য কপি করুন</string>
     <string name="schedule_diagnostics_clip_label">সময়সূচির ডায়াগনস্টিক তথ্য</string>
-    <string name="schedule_time_not_set">সেট করা নেই</string>
     <string name="diagnostics_title">ডায়াগনস্টিক্স</string>
     <string name="adb_setup_description">ADB আছে এমন কম্পিউটার থেকে এই কমান্ডটি চালান:</string>
     <string name="shortcut_pause_profile_label">অফিস প্রোফাইল থামান</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">হ্যান্ডেল: %1$s\nসিরিয়াল: %2$s\nনীরব মোড: %3$s</string>
     <string name="schedule_switch_description">সময়সূচি চালান</string>
     <string name="schedule_allow_alarms">অ্যালার্মের অনুমতি দিন</string>
-    <string name="schedule_summary_not_set">চালু করতে শুরু ও শেষ দিন।</string>
     <string name="schedule_summary_incomplete">শুরু, শেষ ও অন্তত একটি দিন দিন।</string>
     <string name="schedule_summary_off">বন্ধ</string>
     <string name="schedule_summary_blocked">অ্যালার্মের অনুমতির অপেক্ষায়</string>

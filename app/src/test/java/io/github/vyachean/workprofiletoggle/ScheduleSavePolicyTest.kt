@@ -8,7 +8,7 @@ import org.junit.Test
 class ScheduleSavePolicyTest {
     @Test
     fun treatsScheduleAsCompleteOnlyWhenPauseResumeAndDaysAreSet() {
-        assertFalse(ScheduleSavePolicy.isComplete(WorkProfileSchedule()))
+        assertTrue(ScheduleSavePolicy.isComplete(WorkProfileSchedule()))
         assertFalse(
             ScheduleSavePolicy.isComplete(
                 completeSchedule().copy(pauseAt = null),

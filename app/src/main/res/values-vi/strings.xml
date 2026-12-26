@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">Không mở được phần cài đặt ứng dụng.</string>
     <string name="copy_schedule_diagnostics">Sao chép thông tin chẩn đoán lịch</string>
     <string name="schedule_diagnostics_clip_label">Chẩn đoán lịch</string>
-    <string name="schedule_time_not_set">Chưa đặt</string>
     <string name="diagnostics_title">Chẩn đoán</string>
     <string name="adb_setup_description">Chạy lệnh này trên máy tính có ADB:</string>
     <string name="shortcut_pause_profile_label">Tạm dừng hồ sơ công việc</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">Mã định danh: %1$s\nSố sê-ri: %2$s\nChế độ yên lặng: %3$s</string>
     <string name="schedule_switch_description">Chạy theo lịch</string>
     <string name="schedule_allow_alarms">Cho phép chuông báo</string>
-    <string name="schedule_summary_not_set">Đặt giờ bắt đầu và kết thúc để bật.</string>
     <string name="schedule_summary_incomplete">Đặt giờ bắt đầu, kết thúc và ít nhất một ngày.</string>
     <string name="schedule_summary_off">Tắt</string>
     <string name="schedule_summary_blocked">Đang chờ quyền chuông báo</string>

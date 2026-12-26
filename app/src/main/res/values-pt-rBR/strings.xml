@@ -8,7 +8,6 @@
     <string name="schedule_exact_alarm_settings_unavailable">Não foi possível abrir as configurações do app.</string>
     <string name="copy_schedule_diagnostics">Copiar diagnóstico da programação</string>
     <string name="schedule_diagnostics_clip_label">Diagnóstico da programação</string>
-    <string name="schedule_time_not_set">Não definido</string>
     <string name="diagnostics_title">Diagnóstico</string>
     <string name="adb_setup_description">Execute este comando em um computador com ADB:</string>
     <string name="shortcut_pause_profile_label">Pausar perfil de trabalho</string>
@@ -69,7 +68,6 @@
     <string name="profile_details">Identificador: %1$s\nSérie: %2$s\nModo silencioso: %3$s</string>
     <string name="schedule_switch_description">Usar programação</string>
     <string name="schedule_allow_alarms">Permitir alarmes</string>
-    <string name="schedule_summary_not_set">Defina o início e o fim para ativar.</string>
     <string name="schedule_summary_incomplete">Defina o início, o fim e pelo menos um dia.</string>
     <string name="schedule_summary_off">Desativada</string>
     <string name="schedule_summary_blocked">Falta acesso a alarmes</string>
