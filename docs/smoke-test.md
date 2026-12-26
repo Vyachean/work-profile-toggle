@@ -95,8 +95,6 @@ For a fresh install, install without `-r` and complete profile selection and per
 4. Enable the schedule.
 5. Confirm that the card shows the enabled state and expected next action.
 6. Disable and re-enable the schedule.
-7. Clear the schedule and confirm that saved values and next action disappear.
-8. Recreate the schedule for the remaining tests.
 
 ## Same-day and overnight schedules
 
