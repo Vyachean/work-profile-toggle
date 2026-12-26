@@ -213,15 +213,6 @@ internal class HomeViewModel(application: Application) : AndroidViewModel(applic
         message = HomeMessage(R.string.schedule_exact_alarm_settings_unavailable)
     }
 
-    override fun clearSchedule() {
-        delayedApply.forget()
-        dependencies.scheduleChange.discard()
-        dependencies.scheduleStore.clear()
-        dependencies.pausePostponementStore.clear()
-        dependencies.scheduleBoundaryPlanner.cancel()
-        refresh()
-    }
-
     override fun copyScheduleDiagnostics() {
         copy(
             app.getString(R.string.schedule_diagnostics_clip_label),

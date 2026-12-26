@@ -35,7 +35,6 @@
     <string name="home_screen_pause_action">일시중지</string>
     <string name="home_screen_resume_action">다시 시작</string>
     <string name="home_screen_choose_profile_action">프로필 선택</string>
-    <string name="home_screen_clear_schedule_action">일정 삭제</string>
     <string name="home_screen_no_work_profile_title">직장 프로필이 없습니다</string>
     <string name="home_screen_choose_work_profile_title">직장 프로필 선택</string>
     <string name="home_screen_work_profile_paused_title">직장 프로필 일시중지됨</string>
@@ -82,8 +81,6 @@
     <string name="pause_warning_skip">오늘은 안 함</string>
     <string name="pause_warning_blocked">일시중지 전에 알림을 받고 미루려면 알림을 허용하세요.</string>
     <string name="pause_warning_allow">알림 허용</string>
-    <string name="clear_schedule_title">일정을 삭제할까요?</string>
-    <string name="clear_schedule_description">시간과 요일이 삭제됩니다. 직장 프로필은 현재 상태로 유지됩니다.</string>
     <string name="permission_description">직장 프로필을 일시중지하려면 권한 하나가 필요합니다. Android에는 이 권한의 ‘허용’ 버튼이 없어 직접 한 번 부여해야 합니다.</string>
     <string name="shizuku_setup_title">이 휴대전화에서 Shizuku로</string>
     <string name="shizuku_not_installed_description">Shizuku는 Android 11 이상에서 컴퓨터 없이 권한을 부여할 수 있는 별도의 앱입니다.</string>

@@ -164,20 +164,3 @@ private fun <T> ChoiceDialog(
         },
     )
 }
-
-@Composable
-internal fun ClearScheduleDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.clear_schedule_title)) },
-        text = { Text(stringResource(R.string.clear_schedule_description)) },
-        confirmButton = {
-            TextButton(onClick = onConfirm) {
-                Text(stringResource(R.string.home_screen_clear_schedule_action))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
-        },
-    )
-}

@@ -5,7 +5,6 @@ internal data class ScheduleEditorUiState(
     val resumeInitialTime: ScheduleTime,
     val enableToggle: ScheduleEditorEnableToggle?,
     val showEnableRequirements: Boolean,
-    val canClear: Boolean,
 )
 
 internal data class ScheduleEditorEnableToggle(
@@ -39,7 +38,6 @@ internal object ScheduleEditorUiStateFactory {
                 null
             },
             showEnableRequirements = configured && !complete,
-            canClear = configured,
         )
     }
 }

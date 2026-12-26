@@ -22,7 +22,6 @@ internal object NoOpHomeScreenActions : HomeScreenActions {
     override fun openExactAlarmSettings() = Unit
     override fun setPauseWarningLead(minutes: Int) = Unit
     override fun allowPauseWarnings() = Unit
-    override fun clearSchedule() = Unit
     override fun copyScheduleDiagnostics() = Unit
     override fun runProfileAction(profileIndex: Int, action: QuietModeAction) = Unit
     override fun messageShown() = Unit

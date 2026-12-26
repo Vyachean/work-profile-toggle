@@ -35,7 +35,6 @@
     <string name="home_screen_pause_action">रोकें</string>
     <string name="home_screen_resume_action">चालू करें</string>
     <string name="home_screen_choose_profile_action">प्रोफ़ाइल चुनें</string>
-    <string name="home_screen_clear_schedule_action">शेड्यूल हटाएँ</string>
     <string name="home_screen_no_work_profile_title">कोई वर्क प्रोफ़ाइल नहीं मिली</string>
     <string name="home_screen_choose_work_profile_title">वर्क प्रोफ़ाइल चुनें</string>
     <string name="home_screen_work_profile_paused_title">वर्क प्रोफ़ाइल रुकी हुई है</string>
@@ -82,8 +81,6 @@
     <string name="pause_warning_skip">आज नहीं</string>
     <string name="pause_warning_blocked">रोकने से पहले सूचना पाने और उसे टालने के लिए नोटिफ़िकेशन की अनुमति दें।</string>
     <string name="pause_warning_allow">नोटिफ़िकेशन की अनुमति दें</string>
-    <string name="clear_schedule_title">शेड्यूल हटाएँ?</string>
-    <string name="clear_schedule_description">समय और दिन हटा दिए जाएँगे। वर्क प्रोफ़ाइल जैसी है वैसी रहेगी।</string>
     <string name="permission_description">वर्क प्रोफ़ाइल रोकने के लिए ऐप को एक अनुमति चाहिए। Android में इसके लिए ‘अनुमति दें’ बटन नहीं है, इसलिए आप इसे खुद, एक बार देते हैं।</string>
     <string name="shizuku_setup_title">इसी फ़ोन पर, Shizuku से</string>
     <string name="shizuku_not_installed_description">Shizuku एक अलग ऐप है, जो Android 11 और उससे नए वर्शन पर बिना कंप्यूटर के अनुमति दे सकता है।</string>

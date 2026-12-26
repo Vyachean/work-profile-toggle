@@ -26,7 +26,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -60,7 +59,7 @@ import java.util.Calendar
 
 private const val STACKED_FONT_SCALE = 1.3f
 
-private enum class ScheduleDialog { NONE, RESUME_TIME, PAUSE_TIME, WARNING, CLEAR }
+private enum class ScheduleDialog { NONE, RESUME_TIME, PAUSE_TIME, WARNING }
 
 @Composable
 internal fun ScheduleCard(
@@ -121,12 +120,6 @@ internal fun ScheduleCard(
                 Text(stringResource(R.string.pause_warning_allow))
             }
         }
-
-        if (schedule.editor.canClear) {
-            TextButton(onClick = { dialog = ScheduleDialog.CLEAR }, modifier = Modifier.align(Alignment.End)) {
-                Text(stringResource(R.string.home_screen_clear_schedule_action))
-            }
-        }
     }
 
     if (dialog == ScheduleDialog.RESUME_TIME || dialog == ScheduleDialog.PAUSE_TIME) {
@@ -161,13 +154,6 @@ internal fun ScheduleCard(
             onSelect = {
                 dialog = ScheduleDialog.NONE
                 actions.setPauseWarningLead(it)
-            },
-            onDismiss = { dialog = ScheduleDialog.NONE },
-        )
-        ScheduleDialog.CLEAR -> ClearScheduleDialog(
-            onConfirm = {
-                dialog = ScheduleDialog.NONE
-                actions.clearSchedule()
             },
             onDismiss = { dialog = ScheduleDialog.NONE },
         )

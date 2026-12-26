@@ -35,7 +35,6 @@
     <string name="home_screen_pause_action">Duraklat</string>
     <string name="home_screen_resume_action">Devam ettir</string>
     <string name="home_screen_choose_profile_action">Profil seç</string>
-    <string name="home_screen_clear_schedule_action">Zamanlamayı temizle</string>
     <string name="home_screen_no_work_profile_title">İş profili bulunamadı</string>
     <string name="home_screen_choose_work_profile_title">İş profilini seçin</string>
     <string name="home_screen_work_profile_paused_title">İş profili duraklatıldı</string>
@@ -82,8 +81,6 @@
     <string name="pause_warning_skip">Bugün değil</string>
     <string name="pause_warning_blocked">Duraklatmadan önce uyarılmak ve onu ertelemek için bildirimlere izin verin.</string>
     <string name="pause_warning_allow">Bildirimlere izin ver</string>
-    <string name="clear_schedule_title">Zamanlama temizlensin mi?</string>
-    <string name="clear_schedule_description">Saatler ve günler silinecek. İş profili şu anki durumunda kalır.</string>
     <string name="permission_description">Uygulamanın iş profilini duraklatmak için bir izne ihtiyacı var. Android’de bu izin için bir İzin ver düğmesi yok, bu yüzden izni bir kez kendiniz verirsiniz.</string>
     <string name="shizuku_setup_title">Bu telefonda, Shizuku ile</string>
     <string name="shizuku_not_installed_description">Shizuku, Android 11 ve sonrasında izni bilgisayarsız verebilen ayrı bir uygulamadır.</string>

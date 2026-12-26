@@ -36,7 +36,6 @@
     <string name="home_screen_pause_action">Pause</string>
     <string name="home_screen_resume_action">Resume</string>
     <string name="home_screen_choose_profile_action">Choose profile</string>
-    <string name="home_screen_clear_schedule_action">Clear schedule</string>
     <string name="home_screen_no_work_profile_title">No work profile found</string>
     <string name="home_screen_choose_work_profile_title">Choose work profile</string>
     <string name="home_screen_work_profile_paused_title">Work profile paused</string>
@@ -84,8 +83,6 @@
     <string name="pause_warning_skip">Not today</string>
     <string name="pause_warning_blocked">Allow notifications to be warned before a pause and postpone it.</string>
     <string name="pause_warning_allow">Allow notifications</string>
-    <string name="clear_schedule_title">Clear schedule?</string>
-    <string name="clear_schedule_description">Times and days will be removed. The work profile stays as it is now.</string>
     <string-array name="schedule_day_initials">
         <item>Mo</item><item>Tu</item><item>We</item><item>Th</item><item>Fr</item><item>Sa</item><item>Su</item>
     </string-array>

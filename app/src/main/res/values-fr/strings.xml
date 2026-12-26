@@ -35,7 +35,6 @@
     <string name="home_screen_pause_action">Mettre en pause</string>
     <string name="home_screen_resume_action">Reprendre</string>
     <string name="home_screen_choose_profile_action">Choisir un profil</string>
-    <string name="home_screen_clear_schedule_action">Effacer le planning</string>
     <string name="home_screen_no_work_profile_title">Aucun profil professionnel</string>
     <string name="home_screen_choose_work_profile_title">Choisissez le profil professionnel</string>
     <string name="home_screen_work_profile_paused_title">Profil professionnel en pause</string>
@@ -82,8 +81,6 @@
     <string name="pause_warning_skip">Pas aujourd\'hui</string>
     <string name="pause_warning_blocked">Autorisez les notifications pour être prévenu avant une pause et la reporter.</string>
     <string name="pause_warning_allow">Autoriser les notifications</string>
-    <string name="clear_schedule_title">Effacer le planning ?</string>
-    <string name="clear_schedule_description">Les heures et les jours seront supprimés. Le profil professionnel reste en l\'état.</string>
     <string name="permission_description">Pour mettre en pause votre profil professionnel, l\'application a besoin d\'une autorisation. Android n\'a pas de bouton Autoriser pour elle : vous l\'accordez vous-même, une seule fois.</string>
     <string name="shizuku_setup_title">Sur ce téléphone, avec Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku est une application distincte qui peut accorder l\'autorisation sans ordinateur à partir d\'Android 11.</string>

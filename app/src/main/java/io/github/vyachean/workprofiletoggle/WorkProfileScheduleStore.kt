@@ -30,13 +30,4 @@ internal class WorkProfileScheduleStore(
             )
         }
     }
-
-    fun clear() {
-        keyValueStore.edit {
-            remove(PREF_SCHEDULE_ENABLED)
-            remove(PREF_SCHEDULE_PAUSE_AT)
-            remove(PREF_SCHEDULE_RESUME_AT)
-            remove(PREF_SCHEDULE_ACTIVE_DAYS)
-        }
-    }
 }

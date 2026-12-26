@@ -164,7 +164,7 @@ Before a scheduled pause (10 minutes by default; the user can choose 5, 15 or 30
 - **Postpone 30 min** moves this pause 30 minutes later. It can be used again on the next warning.
 - **Not today** keeps the profile on until 04:00 after the day of the pause, a pause planned at or before 04:00 counting for the previous day, and for at least 30 minutes. It is then paused without a warning, or stays on if a scheduled resume comes first.
 
-The saved schedule does not change. The moved pause is stored next to it, so it survives a reboot, an app update and resynchronization, and it is shown in the status card. A pause moved to or past the next resume is dropped. Turning off or clearing the schedule discards it. An edit that keeps the planned pause keeps it too; any other edit discards it and applies the new hours at once. A time zone change that moves the planned pause off the schedule discards it too.
+The saved schedule does not change. The moved pause is stored next to it, so it survives a reboot, an app update and resynchronization, and it is shown in the status card. A pause moved to or past the next resume is dropped. Turning off the schedule discards it. An edit that keeps the planned pause keeps it too; any other edit discards it and applies the new hours at once. A time zone change that moves the planned pause off the schedule discards it too.
 
 A swiped warning is not shown again for the same pause.
 

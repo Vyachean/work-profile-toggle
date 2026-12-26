@@ -141,7 +141,6 @@ internal object HomeUiStateFactory {
                 editor.copy(
                     pauseInitialTime = offered.pauseInitialTime,
                     resumeInitialTime = offered.resumeInitialTime,
-                    canClear = configured,
                 )
             },
             pauseWarningsBlocked = input.schedule.enabled && !input.pauseWarningsAllowed &&

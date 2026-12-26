@@ -35,7 +35,6 @@
     <string name="home_screen_pause_action">Tạm dừng</string>
     <string name="home_screen_resume_action">Bật lại</string>
     <string name="home_screen_choose_profile_action">Chọn hồ sơ</string>
-    <string name="home_screen_clear_schedule_action">Xóa lịch</string>
     <string name="home_screen_no_work_profile_title">Không có hồ sơ công việc</string>
     <string name="home_screen_choose_work_profile_title">Chọn hồ sơ công việc</string>
     <string name="home_screen_work_profile_paused_title">Hồ sơ công việc đang tạm dừng</string>
@@ -82,8 +81,6 @@
     <string name="pause_warning_skip">Bỏ qua hôm nay</string>
     <string name="pause_warning_blocked">Cho phép thông báo để được nhắc trước khi tạm dừng và có thể hoãn.</string>
     <string name="pause_warning_allow">Cho phép thông báo</string>
-    <string name="clear_schedule_title">Xóa lịch?</string>
-    <string name="clear_schedule_description">Giờ và ngày sẽ bị xóa. Hồ sơ công việc giữ nguyên trạng thái hiện tại.</string>
     <string name="permission_description">Để tạm dừng hồ sơ công việc, ứng dụng cần một quyền. Android không có nút Cho phép cho quyền này nên bạn tự cấp, chỉ một lần.</string>
     <string name="shizuku_setup_title">Ngay trên điện thoại, bằng Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku là một ứng dụng riêng, có thể cấp quyền mà không cần máy tính trên Android 11 trở lên.</string>

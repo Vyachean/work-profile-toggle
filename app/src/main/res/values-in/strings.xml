@@ -35,7 +35,6 @@
     <string name="home_screen_pause_action">Jeda</string>
     <string name="home_screen_resume_action">Lanjutkan</string>
     <string name="home_screen_choose_profile_action">Pilih profil</string>
-    <string name="home_screen_clear_schedule_action">Hapus jadwal</string>
     <string name="home_screen_no_work_profile_title">Profil kerja tidak ditemukan</string>
     <string name="home_screen_choose_work_profile_title">Pilih profil kerja</string>
     <string name="home_screen_work_profile_paused_title">Profil kerja dijeda</string>
@@ -82,8 +81,6 @@
     <string name="pause_warning_skip">Jangan hari ini</string>
     <string name="pause_warning_blocked">Izinkan notifikasi agar diperingatkan sebelum jeda dan bisa menundanya.</string>
     <string name="pause_warning_allow">Izinkan notifikasi</string>
-    <string name="clear_schedule_title">Hapus jadwal?</string>
-    <string name="clear_schedule_description">Waktu dan hari akan dihapus. Profil kerja tetap seperti sekarang.</string>
     <string name="permission_description">Untuk menjeda profil kerja, aplikasi memerlukan satu izin. Android tidak punya tombol Izinkan untuk izin ini, jadi Anda memberikannya sendiri, sekali saja.</string>
     <string name="shizuku_setup_title">Di ponsel ini, dengan Shizuku</string>
     <string name="shizuku_not_installed_description">Shizuku adalah aplikasi terpisah yang bisa memberikan izin tanpa komputer di Android 11 dan yang lebih baru.</string>
